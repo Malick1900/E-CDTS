@@ -20,6 +20,18 @@
 
 ---
 
+## ADR-0051 — À l'import XML, la machine propose tout ce qu'elle peut : l'intervention manuelle est l'exception — 2026-11-30
+**Statut :** Acceptée — **remplace ADR-0038**, **consacre ADR-0045 §6**. Arbitrage du porteur du 2026-11-30.
+**Contexte :** deux décisions se contredisaient. ADR-0038 (26/08) interdisait de deviner sec ou frigo d'après la description et voulait l'état « à déterminer » ; elle écartait même le défaut « sec ». ADR-0045 §6 (27/08), et le code depuis `5ddfc56`, font l'inverse : la boîte est pré-qualifiée par la taille du fichier et par le froid lu dans les mots de la description (`sentLeFroid()`). Sans mot de froid, elle est proposée **sèche**. La contradiction n'avait jamais été actée.
+**Décision :**
+1. **ADR-0045 fait foi.** Le sec ou frigo se **propose** par mots-clés ; l'absence de mot de froid propose « sec ».
+2. **Principe directeur de l'import XML : le moins d'intervention manuelle possible.** Le système pré-qualifie tout ce qu'il sait déduire du fichier (taille, froid, bois — `boisDepuis()`) ; l'humain ne tranche que ce que la machine ne peut pas proposer. « À qualifier » reste réservé à l'indécidable (taille absente, marchandise qu'aucune règle ne reconnaît).
+3. **Une proposition n'est pas une décision.** Elle reste corrigible par le consignataire avant transmission et par le CGC au dépouillement (ADR-0007) ; c'est ce double regard qui rend la proposition acceptable.
+**Alternatives écartées :** *« à déterminer » systématique (ADR-0038)* — fait qualifier à la main chaque boîte d'un manifeste de 500+ BL, alors que la très grande majorité est sèche ; contraire à l'objectif.
+**Conséquences :** risque assumé : un frigo dont la description ne dit pas le froid part proposé sec (−75 % sur un 20'). Le contrôle du dépouillement est le filet. Les prochaines pré-qualifications suivent ce principe.
+
+---
+
 ## ADR-0050 — Un connaissement sans désignation se signale à la lecture — 2026-09-08
 **Statut :** Acceptée — **complète ADR-0048** (« ce qui désigne le dossier rejette, le reste se signale »).
 **Contexte :** le manifeste réel `GRANDE GHANA · GGH0426` — 19 connaissements de bois en conventionnel — porte un BL (`S330118834`) dont la `Goods_description` est **vide**. Le fichier est par ailleurs irréprochable : 19 BL annoncés pour 19 lus, une masse annoncée qui vaut au kilo près la somme des connaissements, aucun conteneur. Le parseur le lisait donc sans une seule anomalie, et la ligne muette arrivait dans le tableau de dépouillement comme les autres. Or la désignation n'entre dans aucun calcul mais c'est **sur elle que l'agent s'appuie** pour dire de quelle marchandise il s'agit, donc à quel tarif elle se liquide. Vide, la ligne est à qualifier sans que rien n'aide à la qualifier : l'agent doit retourner à son BL papier — et il ne le découvrait qu'en butant dessus, ligne par ligne.
@@ -204,7 +216,7 @@ La question laissée ouverte ci-dessus est tranchée : un navire dont le référ
 - Les codes de poste amorcés viennent de la maquette, pas du document réel d'Owendo : à remplacer une fois la liste officielle obtenue.
 
 ## ADR-0038 — La nature du conteneur n'est pas devinée : « à déterminer » est un état de plein droit — 2026-08-26
-**Statut :** Acceptée — **corrige un fait erroné d'ADR-0004** (« taille + sec/réfrigéré, présents dans le XML AWMDS » : la nature ne l'est pas).
+**Statut :** ~~Acceptée~~ **Remplacée par ADR-0051** (2026-11-30) — la pré-qualification par mots-clés d'ADR-0045 §6 fait foi. _(Corrigeait un fait erroné d'ADR-0004 : la nature n'est pas présente dans le XML AWMDS — ce constat reste vrai.)_
 **Contexte :** le barème sépare les conteneurs secs des réfrigérés, avec un écart de +75 % sur le 20' (16 372,68 → 28 652,19 F) et +14 % sur le 40'. Or `Type_of_container` ne transmet que la taille dans le profil gabonais (`20`, `40`), jamais le code ISO 6346 complet qui porterait la nature. Aucun champ de repli n'existe : `Empty_Full` vaut `1/1` partout, `Temp_min`/`Temp_max` ne sont jamais renseignés, `Package_type_code` est constant par émetteur et `Bol_type_code` affiche `CNT` y compris sur un navire sans aucun conteneur. Reste la description en texte libre, où la détection par mots-clés (`FROZEN`, `REEFER`…) retrouve 17 conteneurs sur l'escale GINA — soit 69 584 FCFA non facturés — mais n'y trouve aucun 20' frigo sur 55, ce qui est douteux pour un import de congelé.
 **Décision :** quand la nature ne peut pas être **lue**, la ligne porte l'état **« à déterminer »** et attend une qualification humaine. Le parseur ne tranche pas sec/frigo par mots-clés.
 **Alternatives écartées :** déduction par mots-clés de la description — rejetée : elle fabrique une facture sur une devinette, sur-facture le sec qualifié à tort (contestation du consignataire) et sous-facture le frigo non détecté, sans qu'on sache distinguer les deux cas après coup ; défaut « sec » — rejetée, c'est le tarif le plus bas, donc une perte silencieuse systématique ; défaut « frigo » — rejetée, indéfendable devant l'administré.
