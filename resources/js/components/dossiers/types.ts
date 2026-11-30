@@ -209,6 +209,11 @@ export type LigneManifeste = {
     volumeManquant: boolean;
     /** Le volume affiché vient du consignataire, pas du fichier XML. */
     volumeSaisi: boolean;
+    /**
+     * Déclarée mais facturée sur une autre ligne du même connaissement : la
+     * boîte groupée déjà comptée, ou la jumelle d'une boîte de bois (ADR-0049).
+     */
+    porteeAilleurs: boolean;
     colis: number | null;
     /** Véhicules comptés sur les châssis de la désignation — le roulier annonce zéro colis. */
     vehicules: number | null;

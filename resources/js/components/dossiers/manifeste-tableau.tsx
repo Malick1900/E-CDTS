@@ -466,7 +466,10 @@ export default function ManifesteTableauEcran({
                     </thead>
                     <tbody>
                         {manifeste.lignes.map((l, i) => {
-                            const aQualifier = l.montant === null;
+                            // Sans montant n'est pas « à qualifier » quand une
+                            // autre ligne du BL porte déjà la facture (ADR-0049).
+                            const aQualifier =
+                                l.montant === null && !l.porteeAilleurs;
                             const vrac = l.conteneur === null;
 
                             return (
@@ -801,7 +804,11 @@ export default function ManifesteTableauEcran({
                                         cette maille. On ne devine pas. */}
                                         {l.type !== null && aQualifier ? (
                                             <div
-                                                title="Ce type ne se facture pas sur cette ligne : son assiette appartient au connaissement, pas à la boîte."
+                                                title={
+                                                    l.volumeManquant
+                                                        ? 'Le fichier ne donne pas de volume : saisissez-le pour chiffrer la ligne.'
+                                                        : 'Ce type ne se facture pas sur cette ligne : son assiette appartient au connaissement, pas à la boîte.'
+                                                }
                                                 style={{
                                                     fontSize: 10.5,
                                                     fontWeight: 600,
@@ -809,7 +816,9 @@ export default function ManifesteTableauEcran({
                                                     marginTop: 3,
                                                 }}
                                             >
-                                                Aucune assiette pour ce type
+                                                {l.volumeManquant
+                                                    ? 'Volume à saisir'
+                                                    : 'Aucune assiette pour ce type'}
                                             </div>
                                         ) : null}
                                     </td>
@@ -821,7 +830,19 @@ export default function ManifesteTableauEcran({
                                             fontWeight: 700,
                                         }}
                                     >
-                                        {l.montant === null ? (
+                                        {l.montant === null &&
+                                        l.porteeAilleurs ? (
+                                            <span
+                                                title="Facturée une seule fois, sur une autre ligne du même connaissement"
+                                                style={{
+                                                    fontSize: 11,
+                                                    fontWeight: 600,
+                                                    color: '#8A94A6',
+                                                }}
+                                            >
+                                                porté par le BL
+                                            </span>
+                                        ) : l.montant === null ? (
                                             <span style={{ color: '#B4BCC9' }}>
                                                 —
                                             </span>

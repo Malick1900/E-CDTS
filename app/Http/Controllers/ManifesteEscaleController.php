@@ -355,6 +355,7 @@ class ManifesteEscaleController extends Controller
             'volumeM3' => $l->volumeM3,
             'volumeManquant' => $l->volumeManquant,
             'volumeSaisi' => $l->volumeSaisi,
+            'porteeAilleurs' => $l->porteeAilleurs,
             'colis' => $l->colis,
             'vehicules' => $l->vehicules,
             'type' => $l->type?->value,
