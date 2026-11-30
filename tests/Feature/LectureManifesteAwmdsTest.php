@@ -108,7 +108,10 @@ function reserves(ManifesteLu $lu): array
 {
     return array_values(array_filter(
         $lu->anomalies,
-        static fn (string $reserve): bool => ! str_contains($reserve, 'groupé'),
+        static fn (string $reserve): bool => ! str_contains($reserve, 'groupé')
+            // Le bitume de la fixture pèse une tonne : le signal du vrac trop
+            // léger lui revient en propre (ADR-0054), testé plus bas.
+            && ! str_contains($reserve, 'moins de 100 t'),
     ));
 }
 
@@ -276,10 +279,15 @@ it('refuse un fichier dont le compte de connaissements ne tombe pas juste', func
 // peut annoncer l'un OU l'autre chiffre sans être en faute.
 
 it('signale le groupage, qui change le nombre de boîtes réellement manutentionnées', function () {
-    $lu = lire();
+    // Le seul signal de comptage : celui du bitume trop léger porte sur la
+    // masse, et il a son propre test (ADR-0054).
+    $comptage = array_values(array_filter(
+        lire()->anomalies,
+        static fn (string $a): bool => ! str_contains($a, 'moins de 100 t'),
+    ));
 
-    expect($lu->anomalies)->toHaveCount(1)
-        ->and($lu->anomalies[0])->toContain('groupé');
+    expect($comptage)->toHaveCount(1)
+        ->and($comptage[0])->toContain('groupé');
 });
 
 it('accepte un transporteur qui annonce ses boîtes distinctes', function () {
@@ -572,4 +580,43 @@ it('ne relève sur ce manifeste que sa seule désignation absente', function () 
 
     expect($anomalies)->toHaveCount(1)
         ->and($anomalies[0])->toContain('Un connaissement ne porte aucune désignation');
+});
+
+// ────────────────────────────────────────────────────────────────────────────
+// Les assiettes douteuses — signalées, jamais corrigées (ADR-0054).
+// ────────────────────────────────────────────────────────────────────────────
+
+it('signale le bois qui n’annonce pas de volume', function () {
+    // Le profil SAGA du GFS RHEA tait le volume de presque tout son bois ; le
+    // bois se facture au seul mètre cube. On rejoue le cas sur GGH0426.
+    $sansVolume = preg_replace(
+        '#<Volume_in_cubic_meters>[^<]*</Volume_in_cubic_meters>#',
+        '<Volume_in_cubic_meters>0</Volume_in_cubic_meters>',
+        manifesteConventionnel(),
+    );
+
+    $lu = lire($sansVolume, dossierDe(SensTrafic::Export, 'GRANDE GHANA', 'GGH0426'));
+
+    // Dix-huit BL de bois ; le dix-neuvième, sans désignation, n'est pas du bois.
+    expect($lu->anomalies)->toContain(
+        '18 connaissements de bois n’annoncent pas de volume : le bois se facture au mètre cube, il faudra les saisir.',
+    );
+});
+
+it('ne dit rien du volume quand le fichier le donne', function () {
+    expect(implode(' ', lireLeConventionnel()->anomalies))->not->toContain('volume');
+});
+
+it('signale un vrac qui pèse moins de 100 t', function () {
+    // Le BITUMEN BULK de la fixture pèse 1 000 kg — comme le BITU RIVER réel,
+    // dont la masse a sans doute été saisie en tonnes dans un champ en kilos.
+    expect(lire()->anomalies)->toContain(
+        'Un connaissement de vrac annonce moins de 100 t : sa masse est-elle déclarée en tonnes plutôt qu’en kilos ?',
+    );
+});
+
+it('laisse en paix un vrac de masse vraisemblable', function () {
+    $lourd = str_replace('<Gross_mass>1000.00', '<Gross_mass>2500000.00', manifesteXml());
+
+    expect(implode(' ', lire($lourd)->anomalies))->not->toContain('moins de 100 t');
 });

@@ -205,6 +205,10 @@ export type LigneManifeste = {
     description: string | null;
     poidsKg: number | null;
     volumeM3: number | null;
+    /** Le fichier tait le volume d'une ligne qui en a besoin : il se saisit (ADR-0054). */
+    volumeManquant: boolean;
+    /** Le volume affiché vient du consignataire, pas du fichier XML. */
+    volumeSaisi: boolean;
     colis: number | null;
     /** Véhicules comptés sur les châssis de la désignation — le roulier annonce zéro colis. */
     vehicules: number | null;

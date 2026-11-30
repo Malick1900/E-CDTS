@@ -65,6 +65,10 @@ final readonly class LigneManifeste
         public bool $porteeAilleurs = false,
         /** Les véhicules comptés sur les châssis de la désignation (ADR-0052). */
         public ?int $vehicules = null,
+        /** Le volume manque à une ligne qui en a besoin : il se saisit (ADR-0054). */
+        public bool $volumeManquant = false,
+        /** Le volume affiché vient du consignataire, pas du fichier. */
+        public bool $volumeSaisi = false,
     ) {}
 
     /** La ligne attend-elle encore qu'on dise ce qu'elle est ? */

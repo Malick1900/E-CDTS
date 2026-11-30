@@ -7,6 +7,7 @@ use App\DataTransferObjects\ConteneurLu;
 use App\DataTransferObjects\EnTeteLu;
 use App\DataTransferObjects\ManifesteLu;
 use App\Enums\SensTrafic;
+use App\Enums\TypeMarchandise;
 use App\Models\Escale;
 use Illuminate\Validation\ValidationException;
 use SimpleXMLElement;
@@ -53,6 +54,9 @@ final class LitUnManifesteAwmds
     /** Les tailles que le barème CDTS connaît. Toute autre valeur est refusée. */
     private const TAILLES = [20, 40, 45];
 
+    /** Sous ce poids, un connaissement de vrac est invraisemblable (ADR-0054). */
+    private const VRAC_MINIMUM_KG = 100_000;
+
     /**
      * @param  string  $xml  Le contenu brut du fichier déposé.
      * @param  Escale  $dossier  Le dossier d'accueil — le fichier doit lui correspondre.
@@ -87,6 +91,7 @@ final class LitUnManifesteAwmds
             anomalies: [
                 ...$this->controler($enTete, $bls),
                 ...$this->lacunes($bls),
+                ...$this->assiettesDouteuses($bls, $dossier->sens),
                 ...$this->reserves($enTete, $dossier),
             ],
         );
@@ -578,6 +583,74 @@ final class LitUnManifesteAwmds
             $muets,
             ['count' => $muets],
         )];
+    }
+
+    /**
+     * Les assiettes que le fichier ne permet pas de facturer telles quelles —
+     * signalées, jamais corrigées (ADR-0054).
+     *
+     * **Le bois sans volume.** Il se facture au seul mètre cube : sans
+     * volume, la ligne ne se chiffre pas. Les manifestes SAGA du GFS RHEA
+     * n'en donnent pas sur 54 connaissements de bois sur 56. Le consignataire
+     * le saisit ; autant le prévenir dès l'aperçu.
+     *
+     * **Le vrac trop léger.** Un connaissement de vrac sous 100 t est
+     * invraisemblable : le BITU RIVER déclare 7 t pour tout un citernier, le
+     * MT DOLPHIN 3 t par lot d'huile de palme. La masse a sans doute été saisie
+     * en tonnes dans un champ en kilos — un facteur mille sur le montant. On
+     * ne la multiplie pas d'office : on ne devine pas, on montre.
+     *
+     * @param  list<BlLu>  $bls
+     * @return list<string>
+     */
+    private function assiettesDouteuses(array $bls, SensTrafic $sens): array
+    {
+        $boisSansVolume = 0;
+        $vracLeger = 0;
+
+        foreach ($bls as $bl) {
+            $type = TypeMarchandise::connaissementDepuis(
+                $bl->description,
+                $sens,
+                $bl->conteneurs !== [],
+                $bl->poidsBrutKg,
+                $bl->vehicules,
+            );
+
+            if (in_array($type, [TypeMarchandise::BoisConventionnel, TypeMarchandise::BoisConteneurise], true)
+                && ($bl->volumeM3 ?? 0.0) <= 0.0) {
+                $boisSansVolume++;
+            }
+
+            if ($bl->conteneurs === []
+                && in_array($type, [TypeMarchandise::VracLiquide, TypeMarchandise::VracSolide], true)
+                && $bl->poidsBrutKg !== null
+                && $bl->poidsBrutKg < self::VRAC_MINIMUM_KG) {
+                $vracLeger++;
+            }
+        }
+
+        $signaux = [];
+
+        if ($boisSansVolume > 0) {
+            $signaux[] = trans_choice(
+                '{1}Un connaissement de bois n’annonce pas de volume : le bois se facture au mètre cube, il faudra le saisir.'
+                    .'|[2,*]:count connaissements de bois n’annoncent pas de volume : le bois se facture au mètre cube, il faudra les saisir.',
+                $boisSansVolume,
+                ['count' => $boisSansVolume],
+            );
+        }
+
+        if ($vracLeger > 0) {
+            $signaux[] = trans_choice(
+                '{1}Un connaissement de vrac annonce moins de 100 t : sa masse est-elle déclarée en tonnes plutôt qu’en kilos ?'
+                    .'|[2,*]:count connaissements de vrac annoncent moins de 100 t : leur masse est-elle déclarée en tonnes plutôt qu’en kilos ?',
+                $vracLeger,
+                ['count' => $vracLeger],
+            );
+        }
+
+        return $signaux;
     }
 
     /**

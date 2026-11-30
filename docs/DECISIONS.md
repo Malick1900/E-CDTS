@@ -20,6 +20,18 @@
 
 ---
 
+## ADR-0054 — Le volume que le fichier tait se saisit ; la masse invraisemblable se signale — 2026-11-30
+**Statut :** Acceptée — complète ADR-0048 (« le reste se signale ») et ADR-0045 §9 (pièce probante). Arbitrages du porteur du 2026-11-30.
+**Contexte :** les 12 manifestes réels, importés puis liquidés de bout en bout, ont montré deux trous que les règles de classement ne comblent pas. (1) Les deux escales SAGA du **GFS RHEA** ne donnent **aucun volume** pour 50 et 23 connaissements de bois, 213 lignes en tout : le bois se facture au seul mètre cube, et ces lignes, bien reconnues comme du bois, ne se chiffraient pas. (2) Le **BITU RIVER** déclare 7 t pour tout un citernier, le **MT DOLPHIN** 3 t par lot d'huile de palme : des montants dérisoires (9 972 F, 11 867 F), sans doute une masse saisie en tonnes dans un champ en kilos.
+**Décision :**
+1. **Le consignataire saisit le volume** d'un connaissement dont le fichier ne donne pas de volume (null ou zéro). C'est le **seul champ d'un BL importé qui se touche** ; un volume que le fichier donne ne se réécrit pas (403). Le volume saisi est marqué (`manifeste_bls.volume_saisi`) : l'agent CGC rejoue le dépouillement sur le XML, il doit pouvoir distinguer un chiffre lu d'un chiffre déclaré à côté.
+2. **L'aperçu prévient** : « N connaissements de bois n'annoncent pas de volume ». Tant que le volume manque, la ligne reste à qualifier, donc la transmission reste bloquée, sans règle de plus.
+3. **La masse invraisemblable se signale, jamais ne se corrige** : un connaissement de vrac, sans boîte, sous **100 t** lève « sa masse est-elle déclarée en tonnes plutôt qu'en kilos ? ». On ne multiplie pas d'office par mille : on ne devine pas.
+**Alternatives écartées :** *convertir le poids du bois en volume par une densité* — aucune règle du CGC ne la fixe ; *facturer le bois au conteneur faute de volume* — interdit par ADR-0047 ; *ouvrir toute la correction du BL importé* — défairait la pièce probante.
+**Conséquences :** une colonne et une route de plus (`PATCH …/connaissements/{bl}/volume`) ; dans le tableau, la case du volume devient saisissable quand il manque. Le seuil de 100 t est une constante (`LitUnManifesteAwmds::VRAC_MINIMUM_KG`).
+
+---
+
 ## ADR-0053 — Le hors-conteneur se lit comme l'arrêté : par conditionnement, avec le conventionnel pour reste — 2026-11-30
 **Statut :** Acceptée — **complète ADR-0052** (§2 véhicules et §4 vrac liquide amendés) ; **tranche Q21**. Arbitrages du porteur du 2026-11-30.
 **Contexte :** après ADR-0052, il restait 16 connaissements hors conteneur à qualifier à la main sur les 13 manifestes réels : le citernier BITU RIVER (bitume, acide, additif), des marchandises diverses (tôles, fers, condenseurs, matériel de boulangerie, socles en acier), un malt, et trois lots de véhicules. Le porteur a renvoyé au texte : l'arrêté 00187 range ses catégories **par conditionnement** — conteneur, sacherie (« sucre, farine, céréales »), autres emballages, matériel roulant, **autres** marchandises en conventionnel, vrac solide, vrac liquide.

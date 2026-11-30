@@ -214,11 +214,13 @@ class ManifesteRenseignementTest extends TestCase
             ->assertSessionHas($cle.'.contenu.conteneurs', 3)
             // La fixture porte un conteneur groupé — 4 lignes pour 3 boîtes.
             // Le fichier est conforme ; le groupage se dit quand même, parce
-            // qu'il change ce qui sera facturé (ADR-0049).
+            // qu'il change ce qui sera facturé (ADR-0049). Son bitume pèse
+            // une tonne : invraisemblable pour du vrac, et dit aussi (ADR-0054).
             ->assertSessionHas(
                 $cle.'.reserves',
-                fn (array $reserves): bool => count($reserves) === 1
-                    && str_contains($reserves[0], 'groupé'),
+                fn (array $reserves): bool => count($reserves) === 2
+                    && str_contains($reserves[0], 'groupé')
+                    && str_contains($reserves[1], 'moins de 100 t'),
             );
 
         $this->assertNull($escale->fresh()->manifeste);
@@ -256,9 +258,9 @@ class ManifesteRenseignementTest extends TestCase
             ->assertSessionHasNoErrors()
             ->assertSessionHas(
                 'inertia.flash_data.apercuManifeste.reserves',
-                // Deux réserves : le groupage que la fixture porte, et l'écart
-                // d'arrivée que ce test examine.
-                fn (array $reserves): bool => count($reserves) === 2
+                // Trois réserves : le groupage et le bitume trop léger que la
+                // fixture porte, et l'écart d'arrivée que ce test examine.
+                fn (array $reserves): bool => count($reserves) === 3
                     && str_contains(implode(' ', $reserves), '22/08/2026'),
             );
     }
@@ -361,6 +363,44 @@ class ManifesteRenseignementTest extends TestCase
         // Le colis déclaré reste ce qu'il est ; le compte vit à côté.
         $this->assertSame(366, (int) $bls->sum('vehicules'));
         $this->assertSame(0, (int) $bls->sum('colis'));
+    }
+
+    /**
+     * Le volume que le fichier tait se saisit, et lui seul (ADR-0054).
+     *
+     * Le bois se facture au mètre cube : sans volume, la ligne ne se chiffre
+     * jamais. Le consignataire le complète ; le volume que le fichier donne,
+     * lui, ne se réécrit pas — le XML reste la pièce probante.
+     */
+    public function test_le_consignataire_complete_le_volume_que_le_fichier_tait(): void
+    {
+        $escale = $this->dossier(SensTrafic::Export, nomDuNavire: 'GRANDE GHANA');
+        $this->actingAs($this->agent)->post("/dossiers/{$escale->id}/manifeste/xml", [
+            'fichier' => $this->fichierBois($escale),
+        ]);
+
+        [$muet, $renseigne] = $escale->fresh()->manifeste->bls->whereNotNull('type_marchandise')->values()->all();
+        // Le profil SAGA du GFS RHEA : du bois, et pas de volume.
+        $muet->update(['volume_m3' => 0]);
+        $url = "/dossiers/{$escale->id}/manifeste/connaissements";
+
+        $this->actingAs($this->agent)
+            ->patch("{$url}/{$muet->id}/volume", ['volume_m3' => 0])
+            ->assertSessionHasErrors('volume_m3');
+
+        $this->actingAs($this->agent)
+            ->patch("{$url}/{$muet->id}/volume", ['volume_m3' => 46.1])
+            ->assertSessionHasNoErrors();
+
+        $muet->refresh();
+        $this->assertSame('46.100', $muet->volume_m3);
+        $this->assertTrue($muet->volume_saisi);
+
+        // Un volume que le fichier donne n'est pas à la main du déclarant.
+        $this->actingAs($this->agent)
+            ->patch("{$url}/{$renseigne->id}/volume", ['volume_m3' => 1])
+            ->assertForbidden();
+        $this->assertFalse($renseigne->fresh()->volume_saisi);
     }
 
     /**

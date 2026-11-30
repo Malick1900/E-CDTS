@@ -89,6 +89,70 @@ const nombre: CSSProperties = {
 };
 
 /** Une case d'assiette vide n'est pas une donnée manquante — c'est la règle. */
+/**
+ * Le volume que le fichier tait — le bois se facture au seul mètre cube, et
+ * certains transporteurs n'en donnent pas (ADR-0054). Le consignataire le
+ * saisit ici ; c'est le seul champ d'un BL importé qui se touche.
+ */
+function VolumeASaisir({ ligne, url }: { ligne: LigneManifeste; url: string }) {
+    const [valeur, setValeur] = useState(
+        ligne.volumeSaisi && ligne.volumeM3 !== null
+            ? String(ligne.volumeM3)
+            : '',
+    );
+
+    const envoyer = () => {
+        const nombre = Number(valeur.replace(',', '.'));
+
+        if (
+            valeur.trim() === '' ||
+            !(nombre > 0) ||
+            nombre === ligne.volumeM3
+        ) {
+            return;
+        }
+
+        router.patch(
+            `${url}/connaissements/${ligne.blId}/volume`,
+            { volume_m3: nombre },
+            { preserveState: true, preserveScroll: true },
+        );
+    };
+
+    return (
+        <input
+            type="text"
+            inputMode="decimal"
+            aria-label="Volume en mètres cubes"
+            title={
+                ligne.volumeSaisi
+                    ? 'Volume saisi — absent du fichier XML'
+                    : 'Le fichier ne donne pas de volume : saisissez-le en m³'
+            }
+            placeholder="m³ ?"
+            value={valeur}
+            onChange={(e) => setValeur(e.target.value)}
+            onBlur={envoyer}
+            onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                    e.currentTarget.blur();
+                }
+            }}
+            style={{
+                width: 76,
+                padding: '2px 6px',
+                textAlign: 'right',
+                fontSize: 13,
+                borderRadius: 4,
+                border: ligne.volumeSaisi
+                    ? '1px solid #D8DEE9'
+                    : '1px solid #E8A33D',
+                background: ligne.volumeSaisi ? '#FFFFFF' : '#FFF8EC',
+            }}
+        />
+    );
+}
+
 function Assiette({ valeur }: { valeur: string | null }) {
     return valeur === null ? (
         <span
@@ -643,13 +707,30 @@ export default function ManifesteTableauEcran({
                                         />
                                     </td>
                                     <td style={nombre}>
-                                        <Assiette
-                                            valeur={
-                                                l.volumeM3 === null
-                                                    ? null
-                                                    : formatNombre(l.volumeM3)
-                                            }
-                                        />
+                                        {(l.volumeManquant || l.volumeSaisi) &&
+                                        peutQualifier &&
+                                        manifeste.modifiable ? (
+                                            <VolumeASaisir
+                                                key={`${l.cle}-${l.volumeM3}`}
+                                                ligne={l}
+                                                url={url}
+                                            />
+                                        ) : l.volumeManquant ? (
+                                            <span
+                                                title="Le fichier ne donne pas de volume"
+                                                style={{ color: '#C77700' }}
+                                            >
+                                                manque
+                                            </span>
+                                        ) : (
+                                            <Assiette
+                                                valeur={
+                                                    l.volumeM3 === null
+                                                        ? null
+                                                        : `${formatNombre(l.volumeM3)}${l.volumeSaisi ? '*' : ''}`
+                                                }
+                                            />
+                                        )}
                                     </td>
                                     <td style={nombre}>
                                         <Assiette

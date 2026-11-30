@@ -206,6 +206,10 @@ final class LiquideLeManifeste
             porteeAilleurs: $auForfait
                 ? $dejaFacturee
                 : ! $porte && $liquidationBl !== null,
+            // La boîte au forfait n'a que faire du volume ; celle qui porte
+            // l'assiette du BL, si.
+            volumeManquant: $porte && ! $auForfait && $bl->volumeManquant(),
+            volumeSaisi: $porte && $bl->volume_saisi,
         );
     }
 
@@ -238,6 +242,8 @@ final class LiquideLeManifeste
             type: $type,
             liquidation: $liquidationBl,
             vehicules: $bl->vehicules,
+            volumeManquant: $bl->volumeManquant(),
+            volumeSaisi: $bl->volume_saisi,
         );
     }
 

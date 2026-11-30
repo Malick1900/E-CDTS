@@ -109,6 +109,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::patch('dossiers/{escale}/manifeste/qualification', [ManifesteEscaleController::class, 'qualifier'])
             ->name('dossiers.manifeste.qualification');
 
+        // Compléter le volume qu'un connaissement importé ne donne pas — le
+        // seul champ d'un BL importé qui se touche (ADR-0054).
+        Route::patch('dossiers/{escale}/manifeste/connaissements/{connaissement}/volume', [ManifesteEscaleController::class, 'completerVolume'])
+            ->name('dossiers.manifeste.connaissements.volume');
+
         // Les deux voies de renseignement (WF4). Même garde que la
         // qualification : c'est d'avoir une société qui autorise le geste.
         // Regarder avant d'écrire : le fichier est lu et résumé sans rien

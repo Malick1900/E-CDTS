@@ -33,6 +33,7 @@ use Illuminate\Support\Carbon;
  * @property string|null $description
  * @property int|null $poids_brut_kg
  * @property string|null $volume_m3
+ * @property bool $volume_saisi
  * @property int|null $colis
  * @property int|null $vehicules
  * @property int $conteneurs_annonces
@@ -57,6 +58,7 @@ use Illuminate\Support\Carbon;
     'description',
     'poids_brut_kg',
     'volume_m3',
+    'volume_saisi',
     'colis',
     'vehicules',
     'conteneurs_annonces',
@@ -73,6 +75,7 @@ class ManifesteBl extends Model
         return [
             'poids_brut_kg' => 'integer',
             'volume_m3' => 'decimal:3',
+            'volume_saisi' => 'boolean',
             'colis' => 'integer',
             'vehicules' => 'integer',
             'conteneurs_annonces' => 'integer',
@@ -101,6 +104,15 @@ class ManifesteBl extends Model
     public function volume(): ?float
     {
         return $this->volume_m3 === null ? null : (float) $this->volume_m3;
+    }
+
+    /**
+     * Le fichier tait-il le volume ? Zéro vaut absence (MANIFESTE-XML.md) : un
+     * BL de bois à 0 m³ n'est pas gratuit, il est incomplet.
+     */
+    public function volumeManquant(): bool
+    {
+        return ($this->volume() ?? 0.0) <= 0.0;
     }
 
     /** @return BelongsTo<Manifeste, $this> */

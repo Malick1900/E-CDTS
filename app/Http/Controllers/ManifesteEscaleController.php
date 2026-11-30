@@ -147,6 +147,34 @@ class ManifesteEscaleController extends Controller
     }
 
     /**
+     * Compléter le volume qu'un connaissement ne donne pas (ADR-0054).
+     *
+     * Le bois se facture au seul mètre cube, et certains transporteurs n'en
+     * transmettent pas : sans ce geste, la ligne ne se chiffre jamais. C'est le
+     * seul champ d'un BL importé qu'on touche — le XML reste la pièce
+     * probante, et un volume que le fichier DONNE ne se réécrit pas.
+     */
+    public function completerVolume(Request $request, Escale $escale, ManifesteBl $connaissement): RedirectResponse
+    {
+        $this->assureLeDossier($request, $escale);
+        $manifeste = $this->manifesteModifiable($escale);
+
+        abort_unless($connaissement->manifeste_id === $manifeste->id, 404);
+        abort_unless($connaissement->volumeManquant() || $connaissement->volume_saisi, 403);
+
+        $valide = $request->validate([
+            'volume_m3' => ['required', 'numeric', 'gt:0', 'max:999999.999'],
+        ]);
+
+        $connaissement->update([
+            'volume_m3' => $valide['volume_m3'],
+            'volume_saisi' => true,
+        ]);
+
+        return back();
+    }
+
+    /**
      * Reprendre le manifeste à zéro (WF4).
      *
      * Avant transmission, la correction est **libre** : le consignataire qui
@@ -325,6 +353,8 @@ class ManifesteEscaleController extends Controller
             'description' => $l->description,
             'poidsKg' => $l->poidsKg,
             'volumeM3' => $l->volumeM3,
+            'volumeManquant' => $l->volumeManquant,
+            'volumeSaisi' => $l->volumeSaisi,
             'colis' => $l->colis,
             'vehicules' => $l->vehicules,
             'type' => $l->type?->value,
