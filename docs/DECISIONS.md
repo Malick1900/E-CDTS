@@ -28,7 +28,8 @@
 2. **L'aperçu prévient** : « N connaissements de bois n'annoncent pas de volume ». Tant que le volume manque, la ligne reste à qualifier, donc la transmission reste bloquée, sans règle de plus.
 3. **La masse invraisemblable se signale, jamais ne se corrige** : un connaissement de vrac, sans boîte, sous **100 t** lève « sa masse est-elle déclarée en tonnes plutôt qu'en kilos ? ». On ne multiplie pas d'office par mille : on ne devine pas.
 **Alternatives écartées :** *convertir le poids du bois en volume par une densité* — aucune règle du CGC ne la fixe ; *facturer le bois au conteneur faute de volume* — interdit par ADR-0047 ; *ouvrir toute la correction du BL importé* — défairait la pièce probante.
-**Conséquences :** une colonne et une route de plus (`PATCH …/connaissements/{bl}/volume`) ; dans le tableau, la case du volume devient saisissable quand il manque. Le seuil de 100 t est une constante (`LitUnManifesteAwmds::VRAC_MINIMUM_KG`).
+4. **La case n'apparaît que là où le volume compte** — quand le type a une ligne de barème au m³ (porteur, 2026-11-30). **Obligatoire** pour le bois, qui n'a pas d'autre assiette (la ligne reste à qualifier) ; **facultative** pour le vrac, déjà chiffré à la tonne, où un volume peut relever le montant (on retient le plus élevé) ; **absente** pour le conventionnel, le tourisme ou le conteneur, où il ne change rien.
+**Conséquences :** une colonne et une route de plus (`PATCH …/connaissements/{bl}/volume`) ; dans le tableau, la case du volume devient saisissable quand il compte. Le seuil de 100 t est une constante (`LitUnManifesteAwmds::VRAC_MINIMUM_KG`).
 
 ---
 

@@ -119,6 +119,10 @@ function VolumeASaisir({ ligne, url }: { ligne: LigneManifeste; url: string }) {
         );
     };
 
+    // Sans volume, le bois n'a pas de montant : la case est obligatoire. Le
+    // vrac, déjà chiffré à la tonne, la propose sans l'exiger (ADR-0054).
+    const obligatoire = ligne.montant === null && !ligne.volumeSaisi;
+
     return (
         <input
             type="text"
@@ -127,9 +131,11 @@ function VolumeASaisir({ ligne, url }: { ligne: LigneManifeste; url: string }) {
             title={
                 ligne.volumeSaisi
                     ? 'Volume saisi — absent du fichier XML'
-                    : 'Le fichier ne donne pas de volume : saisissez-le en m³'
+                    : obligatoire
+                      ? 'Le fichier ne donne pas de volume : saisissez-le en m³ pour chiffrer la ligne'
+                      : 'Facultatif — la ligne est chiffrée à la tonne ; un volume peut augmenter le montant (on retient le plus élevé)'
             }
-            placeholder="m³ ?"
+            placeholder={obligatoire ? 'm³ ?' : 'm³'}
             value={valeur}
             onChange={(e) => setValeur(e.target.value)}
             onBlur={envoyer}
@@ -144,10 +150,8 @@ function VolumeASaisir({ ligne, url }: { ligne: LigneManifeste; url: string }) {
                 textAlign: 'right',
                 fontSize: 13,
                 borderRadius: 4,
-                border: ligne.volumeSaisi
-                    ? '1px solid #D8DEE9'
-                    : '1px solid #E8A33D',
-                background: ligne.volumeSaisi ? '#FFFFFF' : '#FFF8EC',
+                border: obligatoire ? '1px solid #E8A33D' : '1px solid #D8DEE9',
+                background: obligatoire ? '#FFF8EC' : '#FFFFFF',
             }}
         />
     );

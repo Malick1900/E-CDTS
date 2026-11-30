@@ -122,6 +122,21 @@ final class LiquideUneLigne
     }
 
     /**
+     * Ce type a-t-il, dans ce sens, une ligne de barème au mètre cube ?
+     *
+     * C'est là seulement que le volume change le montant — obligatoire pour
+     * le bois, qui n'a que cela, facultatif pour le vrac, qui se rabat sur la
+     * tonne (ADR-0054). Le barème se lit en base : il se modifie depuis
+     * l'administration, la réponse suit.
+     */
+    public function seFactureAuVolume(TypeMarchandise $type, SensTrafic $sens): bool
+    {
+        return $this->duType($type, $sens)->contains(
+            static fn (BaremeLigne $ligne): bool => $ligne->unite === UniteBareme::MetreCube,
+        );
+    }
+
+    /**
      * @return Collection<int, BaremeLigne>
      */
     private function duType(TypeMarchandise $type, SensTrafic $sens): Collection

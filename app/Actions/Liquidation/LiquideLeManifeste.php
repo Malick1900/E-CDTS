@@ -103,7 +103,7 @@ final class LiquideLeManifeste
 
             if ($bl->hors_conteneur) {
                 $numero++;
-                $lignes[] = $this->ligneVrac($bl, $numero, $liquidationBl);
+                $lignes[] = $this->ligneVrac($bl, $numero, $liquidationBl, $sens);
             }
 
             // Une fois par BL, quoi qu'il arrive — c'est la règle 1.
@@ -208,7 +208,7 @@ final class LiquideLeManifeste
                 : ! $porte && $liquidationBl !== null,
             // La boîte au forfait n'a que faire du volume ; celle qui porte
             // l'assiette du BL, si.
-            volumeManquant: $porte && ! $auForfait && $bl->volumeManquant(),
+            volumeManquant: $porte && ! $auForfait && $this->volumeAttendu($bl, $type, $sens),
             volumeSaisi: $porte && $bl->volume_saisi,
         );
     }
@@ -218,6 +218,7 @@ final class LiquideLeManifeste
         ManifesteBl $bl,
         int $numero,
         ?Liquidation $liquidationBl,
+        SensTrafic $sens,
     ): LigneManifeste {
         $type = $bl->type_marchandise;
 
@@ -242,9 +243,21 @@ final class LiquideLeManifeste
             type: $type,
             liquidation: $liquidationBl,
             vehicules: $bl->vehicules,
-            volumeManquant: $bl->volumeManquant(),
+            volumeManquant: $this->volumeAttendu($bl, $type, $sens),
             volumeSaisi: $bl->volume_saisi,
         );
+    }
+
+    /**
+     * Le volume manque-t-il là où il compte ? Seulement si le fichier le tait
+     * ET que le type a un tarif au m³ : obligatoire pour le bois, facultatif
+     * pour le vrac, sans objet pour le conventionnel (ADR-0054).
+     */
+    private function volumeAttendu(ManifesteBl $bl, ?TypeMarchandise $type, SensTrafic $sens): bool
+    {
+        return $type !== null
+            && $bl->volumeManquant()
+            && $this->liquideUneLigne->seFactureAuVolume($type, $sens);
     }
 
     /**
