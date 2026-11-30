@@ -396,6 +396,78 @@ class LiquidationBaremeTest extends TestCase
         );
     }
 
+    /**
+     * Le bois se reconnaît à l'essence ou à la forme du produit.
+     *
+     * Le jeu ci-dessous n'est pas inventé : ce sont des descriptions prises
+     * telles quelles dans les manifestes réels WG523R (export conteneurisé) et
+     * GGH0426 (export conventionnel), séparateurs mangés compris.
+     */
+    public function test_le_bois_se_reconnait_aux_essences_et_aux_formes(): void
+    {
+        foreach (self::descriptionsDeBois() as [$description, $bois]) {
+            $this->assertSame(
+                $bois,
+                TypeMarchandise::sentLeBois($description),
+                "La description « {$description} » est mal classée.",
+            );
+        }
+    }
+
+    /**
+     * @return list<array{string, bool}>
+     */
+    private static function descriptionsDeBois(): array
+    {
+        return [
+            // Les essences, que le chargeur nomme presque toujours.
+            ['OKOUME PLYWOOD', true],
+            ['OKOUME FACE VENEER H.S.CODE-44083990', true],
+            ['AZOBE (LOPHIRA ALATA)HS CODE : 44072995/44072998', true],
+            ['OKAN (CYLICODISCUS GABUNENSIS)HS CODE 44072995', true],
+            ['BOIS DEBITES PADOUK (Pterocarpus soyauxii) FAS KD', true],
+            // Le séparateur avalé : « AZOBE-OKANLAMES » reste lisible parce
+            // que les motifs longs gardent leur fin libre.
+            ['AZOBE-OKANLAMES ET PROFILES AZOBE-OKAN TALI', true],
+            ['SAWN TIMBER OKOUME KD FSC 100%', true],
+            ['AVIVES BRUTS AZOBE-OKAN', true],
+            // Les faux amis. « BOISSONS » a failli coûter cher : un mot de
+            // quatre lettres se borne des deux côtés, et lui seul l'évite.
+            ['BOISSON ALCOOLISEES BIETC 0593716', false],
+            ['BOISSONS GAZEUSES EN CARTONS', false],
+            // Les vrais non-bois du même manifeste d'export, qui doivent
+            // rester des conteneurs au forfait.
+            ['COPPER INGOTS TOTAL NET WEIGHT : 25.495 MT', false],
+            ['ECHANTILLONS DE FER', false],
+            ['Ferro-silico-manganese', false],
+            ['FROZEN CHICKEN DRUMSTICKS', false],
+            ['', false],
+        ];
+    }
+
+    /**
+     * Le bois l'emporte sur la boîte — c'est tout l'enjeu.
+     *
+     * Une boîte de grumes qualifiée « conteneur 40′ sec » facturerait un
+     * forfait là où le CGC réclame le mètre cube (ADR-0047). Sur l'exemple du
+     * barème, l'écart est de 81 863 F contre 190 900 F.
+     */
+    public function test_le_bois_l_emporte_sur_la_taille_de_la_boite(): void
+    {
+        $this->assertSame(
+            TypeMarchandise::BoisConteneurise,
+            TypeMarchandise::boisDepuis('OKOUME PLYWOOD', conteneurise: true),
+        );
+        $this->assertSame(
+            TypeMarchandise::BoisConventionnel,
+            TypeMarchandise::boisDepuis('AZOBE SAWN TIMBER', conteneurise: false),
+        );
+
+        // Ce qui n'est pas du bois ne réclame rien : la boîte reprend la main.
+        $this->assertNull(TypeMarchandise::boisDepuis('COPPER INGOTS', conteneurise: true));
+        $this->assertNull(TypeMarchandise::boisDepuis(null, conteneurise: false));
+    }
+
     public function test_un_conteneur_refrigere_coute_bien_plus_qu_un_sec(): void
     {
         $sec = $this->liquide->handle(

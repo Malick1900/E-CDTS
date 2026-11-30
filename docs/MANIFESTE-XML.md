@@ -139,6 +139,7 @@ Le n° de manifeste **n'apparaît pas** dans le résumé : aucune balise ne le p
 | Colis du BL > somme des boîtes déclarantes | résidu → part hors conteneur |
 | Pavillon en 3 lettres (`LBR`) | **non comparé** — le référentiel ne connaît que l'alpha-2 |
 | `Registration_number` qui n'est pas un OMI (`5LCQ4`) | **non comparé** — indicatif d'appel, autre nature |
+| `Goods_description` vide | **signalée** en comptant les BL muets, sans les nommer (ADR-0050) ; hors `controler()`, donc dite même sans `Totals_segment` |
 | Pavillon / OMI / émetteur / arrivée divergents | **réserve**, jamais rejet (ADR-0048) |
 | Entités XML externes | non résolues (`LIBXML_NONET`) |
 
@@ -149,11 +150,26 @@ Le n° de manifeste n'est lu **nulle part** : aucune balise ne le porte — `Por
 ## Règles de codage (pas des colonnes)
 - **Sens (import / export)** : lisible dans `Bol_id/Bol_nature` — **`22` = export, `23` = import** (vérifié : voyages export GALBV→étranger tout en `22` ; imports étranger→GALBV/GAPOG tout en `23`). Cohérent avec le sens du voyage (`General_segment/Load_unload_place`) et avec « un dossier par sens ».
 - **Sec / réfrigéré** _(corrigé 2026-07-09)_ : **ne se déduit PAS du type conteneur**. Le profil gabonais ne transmet que la **taille** (`20`/`40`/`45`), jamais le code ISO 6346 frigo. La distinction sec/frigo se fait par **mots-clés de la description** (`FROZEN`, `REEFER`, `RF`, `CONGELÉ`, `HI-CUBE REEFER`, `-18C`…), avec la **tare en indice secondaire** (un 40' frigo pèse ~4 400–4 800 kg à vide contre ~3 700–3 900 pour un 40' sec). Ce n'est **pas** une colonne du tableau.
+- **`Bol_type_code` : constant, donc sans information** _(mesuré 2026-09-20)_. Il vaut `CNT` sur les **321 connaissements des six manifestes réels** en notre possession — y compris les **25 qui ne portent aucun conteneur** (les 19 grumes du GGH0426, les 4 huiles de palme du MT DOLPHIN 19, 2 lignes hors conteneur des manifestes mixtes). Le schéma qui fait autorité l'explique : [`Awmds-SVG.xsd:310`](../Awmds-SVG.xsd) le définit en **chaîne libre de 1 à 3 caractères, sans énumération**, et **obligatoire** — les émetteurs doivent le remplir sans que rien ne contraigne la valeur, ils y mettent donc une constante. Un champ constant ne discrimine rien : celui-ci ne dira jamais si la marchandise est conteneurisée, ni quoi que ce soit d'autre. Les deux seuls signaux réels sont les **`ctn_segment` effectivement décrits** et le **rapprochement des colis** (BL contre somme des boîtes) qui révèle la part hors conteneur. Le parseur ne lit pas cette balise, et ne doit pas commencer.
 - **Code HS : exclu.** Il varie d'un pays à l'autre, n'entre pas dans la catégorisation, et n'est de toute façon **pas un champ structuré** (parfois noyé dans la description).
 - **BIETC / BESC** _(constat 2026-07-09, nuancé le 2026-07-28)_ : **l'emplacement dépend du profil transporteur.** Sur MSC/DELMAS il est **noyé dans `Goods_description`** (ex. `BIETC NO.: 0632858`) → à parser depuis le texte. Sur le profil **SAGA LIBREVILLE** il est porté par une **balise dédiée `Shipping_marks`** (ex. `BIETC:0675165`). Le parseur doit donc chercher aux **deux endroits** selon le profil.
 
 ## Ignoré à ce stade
 `Notify` (notify party), `Marks1/2/3` (marques & scellés), `Sealing_Party`, `Value_segment` (fret/valeurs à 0 dans le profil), mode de transport : sans intérêt pour la liquidation.
+
+## Le manifeste conventionnel — ce qu'un export bois ne renseigne pas _(constat 2026-09-08)_
+
+Le manifeste réel **GRANDE GHANA · GGH0426** (`tests/Fixtures/manifestes/export-bois-conventionnel.xml`, seeder `EscaleGgh0426Seeder`) est le troisième cas de figure, à côté de l'export conteneurisé (WG523R) et de l'import de masse (WG528A) : **19 connaissements de bois, aucune boîte, aucun colis**. 3 639,695 m³ pour 3 746 809 kg, tout sur `TERRE-PLEIN`.
+
+Ce qu'il enseigne :
+
+- **Une seule des trois grandeurs est renseignée.** `Number_of_packages` vaut 0 sur les 19 BL et `Total_number_of_packages` vaut 0 : le compte de colis n'existe pas. La seule assiette facturable que le fichier porte est le **cubage**. Toute règle qui exigerait un nombre de colis bloquerait le manifeste entier.
+- **`Bol_type_code` = `CNT` sur les 19 BL alors qu'aucun conteneur n'existe.** Confirmation en conditions réelles que cette balise ment et ne doit jamais qualifier le mode de traitement : seuls les `ctn_segment` réels et `Num_of_ctn_for_this_bol` font foi.
+- **La masse est parfois le volume recopié.** Sur 5 BL (lignes 3, 4, 6, 7, 8), `Gross_mass` vaut exactement `Volume_in_cubic_meters` × 1000 — densité 1,0000 au kilo près, cinq fois de suite. Ces BL pèsent **54 % du volume du manifeste**. Sans conséquence tant que le bois se liquide au m³ ; **faux le jour où une catégorie se facture au tonnage**. C'est aussi ce qui fait tomber `Total_gross_mass` pile sur la somme : le total est calculé sur les mêmes chiffres.
+- **Une densité hors bande signale une saisie douteuse.** Le BL `S330118576` donne 26 979 kg pour 35,219 m³, soit 0,766 t/m³ d'okan — un bois à ~1,05. Les 18 autres lignes tiennent entre 0,99 et 1,20. Le parseur ne contrôle pas les densités ; l'écart se voit à l'œil.
+- **`Shipping_Agent_name` peut manquer.** L'émetteur retombe alors sur `Carrier_name` (ici `AGL LIBREVILLE`) : le **sigle** du consignataire du dossier doit s'y réduire, sans quoi une réserve d'émetteur se lève à chaque import.
+- **Les dates de l'en-tête ne sont pas fiables.** Départ annoncé le 2026-08-12 pour une arrivée le 2026-08-17, sur un Libreville–Hambourg qui demande douze jours. Seule `Date_of_arrival` est opposée au dossier ; `Date_of_departure` n'est retenue nulle part.
+- **Ni OMI ni indicatif d'appel.** Le rapprochement du navire ne tient qu'au **nom** et au **voyage**.
 
 ## Points de vigilance parseur
 - **Noms de balises variables entre transporteurs** : MSC donne `Type_of_container=40` ; un vieux DELMAS donne `20G1` (code ISO partiel) et nomme le poids conteneur `Goods_weight` au lieu de `Empty_weight`. Le parseur doit tolérer ces variantes de profil.

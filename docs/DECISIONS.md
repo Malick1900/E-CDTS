@@ -20,6 +20,18 @@
 
 ---
 
+## ADR-0050 — Un connaissement sans désignation se signale à la lecture — 2026-09-08
+**Statut :** Acceptée — **complète ADR-0048** (« ce qui désigne le dossier rejette, le reste se signale »).
+**Contexte :** le manifeste réel `GRANDE GHANA · GGH0426` — 19 connaissements de bois en conventionnel — porte un BL (`S330118834`) dont la `Goods_description` est **vide**. Le fichier est par ailleurs irréprochable : 19 BL annoncés pour 19 lus, une masse annoncée qui vaut au kilo près la somme des connaissements, aucun conteneur. Le parseur le lisait donc sans une seule anomalie, et la ligne muette arrivait dans le tableau de dépouillement comme les autres. Or la désignation n'entre dans aucun calcul mais c'est **sur elle que l'agent s'appuie** pour dire de quelle marchandise il s'agit, donc à quel tarif elle se liquide. Vide, la ligne est à qualifier sans que rien n'aide à la qualifier : l'agent doit retourner à son BL papier — et il ne le découvrait qu'en butant dessus, ligne par ligne.
+**Décision :**
+1. **Le manque se signale et laisse passer.** Un manifeste par ailleurs complet ne se refuse pas sur un libellé absent : c'est une lacune du déclarant, pas une troncature du fichier.
+2. **On compte sans nommer**, comme pour le groupage. Sur un manifeste de deux cents lignes la liste serait illisible, là où le tableau montre déjà la case vide.
+3. **Le contrôle vit hors de `controler()`.** Celui-ci abandonne dès que le fichier n'a pas de `Totals_segment` ; une désignation manquante n'a rien à voir avec des comptes qui ne tombent pas, et un fichier sans totaux masquerait alors ses trous.
+**Alternatives écartées :** *refuser le fichier* — punirait le consignataire d'un manque du déclarant, sur un champ qui n'entre dans aucun calcul. *Nommer chaque connaissement muet* — illisible au-delà de quelques lignes, et redondant avec le tableau. *Ne rien dire* — c'était l'état de fait : l'agent découvrait le trou au moment de qualifier.
+**Conséquences :** une anomalie de plus sur les fichiers concernés, dont la fixture `export-bois-conventionnel.xml` qui l'exerce en conditions réelles. Le repli `texte()` rendant déjà nulle une balise vide, le cas « présente mais blanche » y retombe sans traitement à part.
+
+---
+
 ## ADR-0049 — Le groupage n'est ni une troncature ni une double manutention : deux comptes de conteneurs sont admis, et une boîte partagée ne paie qu'une fois — 2026-08-28
 **Statut :** Acceptée — **corrige ADR-0048 §2** (le compte de conteneurs rejetait trop large) et **complète la règle 3** de MANIFESTE-XML.md. Arbitrage du porteur du 2026-08-28.
 **Contexte :** le contrôle des totaux comparait `Total_number_of_containers` au seul compte de références **distinctes**. Or les transporteurs n'ont pas la même convention : certains annoncent leurs boîtes, d'autres leurs **lignes** `ctn_segment`. Dès qu'un conteneur est groupé — la même boîte sous plusieurs connaissements, cas normal du LCL — les deux comptes divergent, et le second profil se faisait **rejeter alors que son fichier est complet**. Le contrôle confondait deux causes d'écart opposées : le groupage, qui ne perd rien, et la troncature, qui perd de la marchandise. En creusant, un second défaut est apparu, plus coûteux : la liquidation produisait **un forfait par ligne**, donc facturait deux fois une boîte groupée — 30 017 F de trop sur un conteneur 40' à l'import — alors que le « TOTAL TC » la comptait déjà une seule fois. Les deux points étaient restés ouverts faute de groupage dans l'échantillon de référence (MANIFESTE-XML.md).

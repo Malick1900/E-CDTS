@@ -86,6 +86,7 @@ final class LitUnManifesteAwmds
             bls: $bls,
             anomalies: [
                 ...$this->controler($enTete, $bls),
+                ...$this->lacunes($bls),
                 ...$this->reserves($enTete, $dossier),
             ],
         );
@@ -504,6 +505,50 @@ final class LitUnManifesteAwmds
         }
 
         return $anomalies;
+    }
+
+    /**
+     * Les connaissements qui ne disent pas ce qu'ils transportent.
+     *
+     * La désignation n'entre dans aucun calcul : elle est ce sur quoi l'agent
+     * s'appuie pour dire de quelle marchandise il s'agit, et donc à quel tarif
+     * elle se liquide. Vide, la ligne arrive à qualifier sans que rien n'aide
+     * à la qualifier — l'agent doit retourner à son BL papier. Autant le lui
+     * dire à la lecture plutôt qu'il ne le découvre ligne par ligne.
+     *
+     * Le manque **se signale et laisse passer** : un manifeste par ailleurs
+     * complet ne se refuse pas sur un libellé absent.
+     *
+     * Le contrôle est délibérément hors de `controler()` : celui-ci abandonne
+     * quand le fichier n'a pas de totaux, et une désignation manquante n'a rien
+     * à voir avec des comptes qui ne tombent pas.
+     *
+     * On compte sans nommer, comme pour le groupage : sur un manifeste de deux
+     * cents lignes, la liste serait illisible là où le tableau, lui, montre
+     * déjà la case vide.
+     *
+     * @param  list<BlLu>  $bls
+     * @return list<string>
+     */
+    private function lacunes(array $bls): array
+    {
+        // `texte()` rend déjà nulle une balise vide : le cas « présente mais
+        // blanche » du BL S330118834 y retombe sans traitement à part.
+        $muets = count(array_filter(
+            $bls,
+            static fn (BlLu $bl): bool => $bl->description === null,
+        ));
+
+        if ($muets === 0) {
+            return [];
+        }
+
+        return [trans_choice(
+            '{1}Un connaissement ne porte aucune désignation de marchandise : rien n’aide à le qualifier.'
+                .'|[2,*]:count connaissements ne portent aucune désignation de marchandise : rien n’aide à les qualifier.',
+            $muets,
+            ['count' => $muets],
+        )];
     }
 
     /**

@@ -1,0 +1,827 @@
+<Awmds>
+<General_segment>
+<General_segment_id>
+<Customs_office_code>OW110</Customs_office_code>
+<Voyage_number>GGH0426</Voyage_number>
+<Date_of_departure>2026-08-12</Date_of_departure>
+<Date_of_arrival>2026-08-17</Date_of_arrival>
+</General_segment_id>
+<Totals_segment>
+<Total_number_of_bols>19</Total_number_of_bols>
+<Total_number_of_packages>0</Total_number_of_packages>
+<Total_number_of_containers>0</Total_number_of_containers>
+<Total_gross_mass>3746809</Total_gross_mass>
+</Totals_segment>
+<Transport_information>
+<Carrier>
+<Carrier_code>790851C</Carrier_code>
+<Carrier_name>AGL LIBREVILLE</Carrier_name>
+</Carrier>
+<Mode_of_transport_code>10</Mode_of_transport_code>
+<Identity_of_transporter>GRANDE GHANA</Identity_of_transporter>
+<Nationality_of_transporter_code>IT</Nationality_of_transporter_code>
+</Transport_information>
+<Load_unload_place>
+<Place_of_departure_code>GALBV</Place_of_departure_code>
+<Place_of_destination_code>DEHAM</Place_of_destination_code>
+</Load_unload_place>
+</General_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329908226</Bol_reference>
+<Line_number>1</Line_number>
+<Bol_nature>22</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>GALBV</Place_of_loading_code>
+<Place_of_unloading_code>BEANR</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>SOMIVAB SA</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>DUURZAAM HOUT B.V.</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>TO ORDER</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>318286</Gross_mass>
+<Shipping_marks></Shipping_marks>
+<Goods_description>AZOBE-OKAN   MOVINGUIPIQUETS AZOBE-OKANHS CODE 44072995</Goods_description>
+<Volume_in_cubic_meters>320.264</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329908643</Bol_reference>
+<Line_number>2</Line_number>
+<Bol_nature>22</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>GALBV</Place_of_loading_code>
+<Place_of_unloading_code>BEANR</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>SOMIVAB SA</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>DUURZAAM HOUT B.V.</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>TO ORDER</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>327331</Gross_mass>
+<Shipping_marks></Shipping_marks>
+<Goods_description>COLIS BOIS MOULURESAZOBE -OKANLAMES ET PROFILES AZOBE-OKANMOVINGUIHS CODES : 44072998/44072995/44099200</Goods_description>
+<Volume_in_cubic_meters>329.686</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329956462</Bol_reference>
+<Line_number>3</Line_number>
+<Bol_nature>22</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>GALBV</Place_of_loading_code>
+<Place_of_unloading_code>BEANR</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>SOMIVAB SA</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>RAIL EUROPE</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>TO ORDER RAIL EUROPE</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>943517</Gross_mass>
+<Shipping_marks></Shipping_marks>
+<Goods_description>AVIVES BRUTS AZOBE-OKANHS CODES 44072995/44072998/</Goods_description>
+<Volume_in_cubic_meters>943.517</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329956524</Bol_reference>
+<Line_number>4</Line_number>
+<Bol_nature>22</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>GALBV</Place_of_loading_code>
+<Place_of_unloading_code>BEANR</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>SOMIVAB SA</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>DUURZAAM HOUT B.V.</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>TO ORDER</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>298256</Gross_mass>
+<Shipping_marks></Shipping_marks>
+<Goods_description>COLIS BOIS MOULURESAZOBE-OKANLAMES ET PRFILES AZOBE-OKANHS CODE 44072995        44072998        44072200</Goods_description>
+<Volume_in_cubic_meters>298.256</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329956715</Bol_reference>
+<Line_number>5</Line_number>
+<Bol_nature>22</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>GALBV</Place_of_loading_code>
+<Place_of_unloading_code>BEANR</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>S.E.R.N.</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>BAREC GROUP BV</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>BAREC GROUP BV</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>207265</Gross_mass>
+<Shipping_marks>SERN</Shipping_marks>
+<Goods_description>AZOBE SAWN TIMBERHS CODE 44072995</Goods_description>
+<Volume_in_cubic_meters>193.706</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S330024894</Bol_reference>
+<Line_number>6</Line_number>
+<Bol_nature>22</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>GALBV</Place_of_loading_code>
+<Place_of_unloading_code>BEANR</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>SOMIVAB SA</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>RAIL EUROPE</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>TO ORDER RAIL EUROPE</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>500553</Gross_mass>
+<Shipping_marks></Shipping_marks>
+<Goods_description>AVIVES BRUTS AZOBE-OKANHS CODE 44072995/44072998/44072200</Goods_description>
+<Volume_in_cubic_meters>500.553</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S330024980</Bol_reference>
+<Line_number>7</Line_number>
+<Bol_nature>22</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>GALBV</Place_of_loading_code>
+<Place_of_unloading_code>BEANR</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>SOMIVAB SA</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>DUURZAAM HOUT</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>TO ORDER</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>181490</Gross_mass>
+<Shipping_marks></Shipping_marks>
+<Goods_description>AZOBE-OKANLAMES ET PROFILES AZOBE-OKAN   TALIHS CODE : 44072995/44072998/          44072200</Goods_description>
+<Volume_in_cubic_meters>181.490</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S330033847</Bol_reference>
+<Line_number>8</Line_number>
+<Bol_nature>22</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>GALBV</Place_of_loading_code>
+<Place_of_unloading_code>BEANR</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>TTIB</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>CALLENS HOUT N.V.</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>TO ORDER</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>38293</Gross_mass>
+<Shipping_marks></Shipping_marks>
+<Goods_description>OKAN SAWN TIMBERHS CODE 44072998</Goods_description>
+<Volume_in_cubic_meters>38.293</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S330034028</Bol_reference>
+<Line_number>9</Line_number>
+<Bol_nature>22</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>GALBV</Place_of_loading_code>
+<Place_of_unloading_code>BEANR</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>WOOD VALUE GABON</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>BAREC GROUP BV</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>BAREC GROUP BV</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>157705</Gross_mass>
+<Shipping_marks></Shipping_marks>
+<Goods_description>AZOBE SAWN TIMBERHS CODE 44072995</Goods_description>
+<Volume_in_cubic_meters>137.302</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S330118252</Bol_reference>
+<Line_number>10</Line_number>
+<Bol_nature>22</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>GALBV</Place_of_loading_code>
+<Place_of_unloading_code>BEANR</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>VISION WOOD GABON</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>HUPKES WIJMA B.V.</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>TO ORDER</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>264651</Gross_mass>
+<Shipping_marks></Shipping_marks>
+<Goods_description>AZOBE (LOPHIRA ALATAoHS CODE 44072995</Goods_description>
+<Volume_in_cubic_meters>220.560</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S330118365</Bol_reference>
+<Line_number>11</Line_number>
+<Bol_nature>22</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>GALBV</Place_of_loading_code>
+<Place_of_unloading_code>BEANR</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>VISION WOOD WOOD</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>STOCKMANS WOOD PRODUCT BV</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>TO ORDER</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>39560</Gross_mass>
+<Shipping_marks></Shipping_marks>
+<Goods_description>OKAN (CYLICODISCUS GABUNENSIS)HS CODE 44072995</Goods_description>
+<Volume_in_cubic_meters>37.674</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S330118525</Bol_reference>
+<Line_number>12</Line_number>
+<Bol_nature>22</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>GALBV</Place_of_loading_code>
+<Place_of_unloading_code>BEANR</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>VISION WOOD GABON</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>STOCKMANS WOOD PRODUCTS BVBA</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>TO ORDER</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>68026</Gross_mass>
+<Shipping_marks></Shipping_marks>
+<Goods_description>OKAN (CYLICODISCUS GABUNENSIS)HS CODE 44072998</Goods_description>
+<Volume_in_cubic_meters>64.787</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S330118576</Bol_reference>
+<Line_number>13</Line_number>
+<Bol_nature>22</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>GALBV</Place_of_loading_code>
+<Place_of_unloading_code>BEANR</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>VISION WOOD GABON</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>F.W. BARTH   CO</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>TO ORDER</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>26979</Gross_mass>
+<Shipping_marks></Shipping_marks>
+<Goods_description>OKAN (CYLICODISCUS GABUNENSIS)HS CODE 44072998</Goods_description>
+<Volume_in_cubic_meters>35.219</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S330118653</Bol_reference>
+<Line_number>14</Line_number>
+<Bol_nature>22</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>GALBV</Place_of_loading_code>
+<Place_of_unloading_code>BEANR</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>VISION WOOD GABON</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>F.W. BARTH   CO GMBH</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>TO ORDER</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>166137</Gross_mass>
+<Shipping_marks></Shipping_marks>
+<Goods_description>AZOBE (LOPHIRA ALATA)HS CODE : 44072995/44072998</Goods_description>
+<Volume_in_cubic_meters>152.023</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S330118754</Bol_reference>
+<Line_number>15</Line_number>
+<Bol_nature>22</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>GALBV</Place_of_loading_code>
+<Place_of_unloading_code>BEANR</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>VISION WOOD GABON</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>STOCKMANS WOOD PRODUCTS BVBA</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>TO ORDER</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>48860</Gross_mass>
+<Shipping_marks></Shipping_marks>
+<Goods_description>AZOBE (LOPHIRA ALATA)HS CODEE 44072995</Goods_description>
+<Volume_in_cubic_meters>40.721</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S330118834</Bol_reference>
+<Line_number>16</Line_number>
+<Bol_nature>22</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>GALBV</Place_of_loading_code>
+<Place_of_unloading_code>BEANR</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>VISION WOOD GABON</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>P.W. BARTH   CO GMBH</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>TO ORDER</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>26945</Gross_mass>
+<Shipping_marks></Shipping_marks>
+<Goods_description></Goods_description>
+<Volume_in_cubic_meters>22.457</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S330129149</Bol_reference>
+<Line_number>17</Line_number>
+<Bol_nature>22</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>GALBV</Place_of_loading_code>
+<Place_of_unloading_code>BEANR</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>VISION WOOD GABON</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>BELIGNUM WOOD IMPORT</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>TO ORDER</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>51858</Gross_mass>
+<Shipping_marks></Shipping_marks>
+<Goods_description>OKAN (CYLICODISCUS GABUNENSIS)HS CODE 44072998</Goods_description>
+<Volume_in_cubic_meters>49.394</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S330129168</Bol_reference>
+<Line_number>18</Line_number>
+<Bol_nature>22</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>GALBV</Place_of_loading_code>
+<Place_of_unloading_code>BEANR</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>VISION WOOD GABON</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>STOCKMANS WOOD PRODUCTS BVBA</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>TO ORDER</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>39560</Gross_mass>
+<Shipping_marks></Shipping_marks>
+<Goods_description>OKAN (CYLICODISCUS GABUNENSIS)HS CODE 44072998</Goods_description>
+<Volume_in_cubic_meters>37.674</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S330033587</Bol_reference>
+<Line_number>19</Line_number>
+<Bol_nature>22</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>GALBV</Place_of_loading_code>
+<Place_of_unloading_code>DEHAM</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>SBK - SOCIETE BOIS DE KOULAMOUTOU</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>F. W. BARTH   CO GMBH</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>TO ORDER</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>41537</Gross_mass>
+<Shipping_marks></Shipping_marks>
+<Goods_description>SAWN TIMBER IROKO(MILICIA EXCELSA)HS CODE 44072995/44075998</Goods_description>
+<Volume_in_cubic_meters>36.119</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+</Awmds>

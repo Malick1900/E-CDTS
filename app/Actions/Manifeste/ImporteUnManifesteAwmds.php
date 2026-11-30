@@ -5,6 +5,7 @@ namespace App\Actions\Manifeste;
 use App\DataTransferObjects\BlLu;
 use App\DataTransferObjects\ConteneurLu;
 use App\Enums\ModeSaisieManifeste;
+use App\Enums\SensTrafic;
 use App\Enums\TypeMarchandise;
 use App\Models\Escale;
 use App\Models\Manifeste;
@@ -61,7 +62,7 @@ final class ImporteUnManifesteAwmds
             ]);
 
             foreach ($lu->bls as $blLu) {
-                $this->ecrireLeBl($manifeste, $blLu);
+                $this->ecrireLeBl($manifeste, $blLu, $escale->sens);
             }
 
             // Le manifeste est acquis d'un coup : il reçoit son numéro tout de
@@ -80,8 +81,22 @@ final class ImporteUnManifesteAwmds
      * attente. Le lot impose de poser les horodatages à la main — `insert` ne
      * passe pas par le modèle.
      */
-    private function ecrireLeBl(Manifeste $manifeste, BlLu $lu): void
+    private function ecrireLeBl(Manifeste $manifeste, BlLu $lu, SensTrafic $sens): void
     {
+        // Le bois l'emporte sur la boîte (ADR-0047) : un connaissement de
+        // grumes se paie au mètre cube, jamais au forfait conteneur. Le test
+        // passe donc avant la taille, et seulement à l'export — le bois est
+        // mono-sens.
+        //
+        // **Un seul type de bois par connaissement.** Un BL qui porte des
+        // boîtes ET un résidu hors conteneur les qualifie tous deux
+        // « conteneurisé » : deux types réclamant la même assiette ne
+        // factureraient rien du tout, et les deux lignes de barème portent de
+        // toute façon le même tarif.
+        $bois = $sens === SensTrafic::Export
+            ? TypeMarchandise::boisDepuis($lu->description, $lu->conteneurs !== [])
+            : null;
+
         $bl = ManifesteBl::query()->create([
             'manifeste_id' => $manifeste->id,
             'reference' => $lu->reference,
@@ -97,6 +112,7 @@ final class ImporteUnManifesteAwmds
             'colis' => $lu->colis,
             'conteneurs_annonces' => $lu->conteneursAnnonces,
             'hors_conteneur' => $lu->horsConteneur,
+            'type_marchandise' => $bois?->value,
         ]);
 
         if ($lu->conteneurs === []) {
@@ -113,10 +129,13 @@ final class ImporteUnManifesteAwmds
                 'colis' => $c->colis,
                 'plein' => $c->plein,
                 'tare_kg' => $c->tareKg,
-                // Toute la pré-qualification automatique tient là : la taille
-                // vient du fichier, le froid des mots de la description. Une
-                // taille absente laisse la ligne à qualifier plutôt que devinée.
-                'type_marchandise' => TypeMarchandise::conteneurDepuis($c->taille, $lu->description)?->value,
+                // Toute la pré-qualification automatique tient là : le bois
+                // aux mots de la description, sinon la taille du fichier et le
+                // froid de ces mêmes mots. Une boîte de bois ne porte pas de
+                // type conteneur — la liquidation la bascule alors sur
+                // l'assiette du connaissement. Une taille absente laisse la
+                // ligne à qualifier plutôt que devinée.
+                'type_marchandise' => ($bois ?? TypeMarchandise::conteneurDepuis($c->taille, $lu->description))?->value,
                 'created_at' => $maintenant,
                 'updated_at' => $maintenant,
             ],

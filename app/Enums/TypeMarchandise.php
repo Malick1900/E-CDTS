@@ -181,32 +181,117 @@ enum TypeMarchandise: string
      */
     public static function sentLeFroid(?string $description): bool
     {
-        if ($description === null || trim($description) === '') {
-            return false;
-        }
-
         $motifs = [
             'FROZEN', 'REEFER', 'RF', 'CONGELE', 'CONGELÉ',
             'REFRIGERE', 'RÉFRIGÉRÉ', 'SURGELE', 'SURGELÉ', 'CHILLED',
         ];
 
-        $texte = mb_strtoupper($description);
-
-        foreach ($motifs as $motif) {
-            // Les sigles courts se bornent des deux côtés — sans quoi « RF »
-            // ferait passer un conteneur de puces « RFID » pour un frigo. Les
-            // mots longs gardent leur fin libre, pour attraper les pluriels et
-            // les formes accordées (« CONGELES », « REFRIGEREE »).
-            $borne = mb_strlen($motif) <= 3 ? '\\b' : '';
-
-            if (preg_match('/\\b'.preg_quote($motif, '/').$borne.'/u', $texte) === 1) {
-                return true;
-            }
+        if (self::porte($description, $motifs, court: 3)) {
+            return true;
         }
 
         // « -18C », « -18°C », « - 18 °C » : la température de consigne, qui ne
         // s'écrit jamais deux fois pareil d'un transporteur à l'autre.
-        return preg_match('/-\\s?\\d{1,2}\\s?°?\\s?C\\b/u', $texte) === 1;
+        return preg_match('/-\s?\d{1,2}\s?°?\s?C\b/u', mb_strtoupper($description)) === 1;
+    }
+
+    /**
+     * Le bois, quand la description le nomme — et il l'emporte sur la boîte.
+     *
+     * Le CGC l'a tranché le 2026-08-27 (ADR-0047, BAREME-CDTS §4) : **le bois
+     * ne se facture JAMAIS au conteneur**, il se paie au mètre cube du
+     * connaissement. Sur l'exemple du document — trois boîtes de 40′, 100 m³ en
+     * tramping — le forfait donnerait 81 863 F là où le volume en réclame
+     * 190 900. Ce test passe donc AVANT `conteneurDepuis()`, et la boîte de
+     * grumes ne reçoit pas de type conteneur : la liquidation la bascule alors
+     * sur l'assiette du connaissement, facturée une seule fois, ses jumelles
+     * marquées « portées par le connaissement ».
+     *
+     * **Mono-sens** : l'appelant ne consulte ce test qu'à l'export. Un
+     * contreplaqué importé tombe en « autres marchandises en conventionnel »,
+     * et le lexique ne court donc aucun risque sur un manifeste d'import.
+     */
+    public static function boisDepuis(?string $description, bool $conteneurise): ?self
+    {
+        if (! self::sentLeBois($description)) {
+            return null;
+        }
+
+        return $conteneurise ? self::BoisConteneurise : self::BoisConventionnel;
+    }
+
+    /**
+     * La marchandise est-elle du bois ou un produit dérivé ?
+     *
+     * Deux familles de mots, et elles suffisent : le nom de l'essence, que le
+     * chargeur écrit presque toujours, et la forme du produit. Mesuré sur les
+     * 97 connaissements d'export réels (WG523R conteneurisé, GGH0426
+     * conventionnel) : **91 détectés, et les 6 restants ne sont pas du bois** —
+     * lingots de cuivre, échantillons de fer, ferro-silico-manganèse, un
+     * déménagement de particulier, une description vide. Ni faux positif, ni
+     * faux négatif.
+     *
+     * Le code SH du chapitre 44 a été essayé puis retiré : sur ce corpus il
+     * n'attrape aucune ligne que les mots ne donnaient déjà, et l'export réel
+     * ne le porte qu'une fois sur deux.
+     *
+     * ⚠ Les descriptions réelles arrivent collées, séparateurs mangés
+     * (« AZOBE (LOPHIRA ALATA)HS CODE », « AZOBE-OKANLAMES ET PROFILES ») : les
+     * motifs longs gardent donc leur fin libre, et seuls les courts se bornent
+     * des deux côtés — « BOIS » ne doit pas attraper « BOISSONS ».
+     *
+     * @see docs/BAREME-CDTS.md §Arbitrages du CGC du 2026-08-27
+     */
+    public static function sentLeBois(?string $description): bool
+    {
+        $essences = [
+            'OKOUME', 'AUCOUMEA', 'AZOBE', 'LOPHIRA', 'OKAN', 'CYLICODISCUS',
+            'PADOUK', 'PTEROCARPUS', 'MOVINGUI', 'TALI', 'IROKO', 'DOUSSIE',
+            'KEVAZINGO', 'BILINGA', 'NIANGON', 'OZIGO', 'AYOUS', 'SAPELLI',
+            'SIPO', 'WENGE', 'ANDOUNG', 'DIBETOU', 'FRAMIRE', 'LIMBA', 'ILOMBA',
+            'EMIEN', 'ABURA', 'MUKULUNGU', 'EKOP', 'ETIMOE', 'BERI',
+        ];
+
+        $formes = [
+            'PLYWOOD', 'VENEER', 'SAWN TIMBER', 'SAWNWOOD', 'TIMBER', 'LUMBER',
+            'LOGS', 'GRUMES', 'BOIS DEBITE', 'AVIVES', 'MOULURES',
+            'LAMES ET PROFILES', 'PIQUETS', 'CONTREPLAQUE', 'PLACAGE',
+            'DEROULAGE', 'SCIAGES', 'BILLES DE BOIS', 'BOIS', 'WOOD',
+        ];
+
+        return self::porte($description, [...$essences, ...$formes], court: 4);
+    }
+
+    /**
+     * La description porte-t-elle l'un de ces mots ?
+     *
+     * Le bornage est toute la subtilité, et il est asymétrique : tous les
+     * motifs se bornent à gauche, seuls les courts (`court` caractères ou
+     * moins) se bornent aussi à droite. Sans la borne droite, « RF » ferait
+     * d'un conteneur de puces « RFID » un frigo et « BOIS » ferait du bois des
+     * « BOISSONS » ; avec elle partout, on perdrait les pluriels et les formes
+     * accordées (« CONGELES », « REFRIGEREE ») que les chargeurs écrivent sans
+     * prévenir.
+     *
+     * @param  list<string>  $motifs
+     */
+    private static function porte(?string $description, array $motifs, int $court): bool
+    {
+        if ($description === null || trim($description) === '') {
+            return false;
+        }
+
+        $texte = mb_strtoupper($description);
+
+        foreach ($motifs as $motif) {
+            $borne = mb_strlen($motif) <= $court ? '\b' : '';
+
+            if (preg_match('/\b'.preg_quote($motif, '/').$borne.'/u', $texte) === 1) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

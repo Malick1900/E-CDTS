@@ -464,3 +464,112 @@ it('ne résout pas les entités externes d’un fichier reçu d’un tiers', fun
 
     expect($description)->not->toContain('root:');
 });
+
+// ────────────────────────────────────────────────────────────────────────────
+// Les désignations manquantes
+//
+// Un libellé absent n'entre dans aucun calcul, mais c'est sur lui que l'agent
+// s'appuie pour dire de quelle marchandise il s'agit. Vide, la ligne arrive à
+// qualifier sans que rien n'aide à la qualifier.
+// ────────────────────────────────────────────────────────────────────────────
+
+/** Le même manifeste, dont une désignation a été effacée. */
+function sansDesignation(string $libelle): string
+{
+    return str_replace(
+        "<Goods_description>{$libelle}</Goods_description>",
+        '<Goods_description></Goods_description>',
+        manifesteXml(),
+    );
+}
+
+it('ne relève rien quand tous les connaissements disent ce qu’ils transportent', function () {
+    expect(reserves(lire()))->toBe([]);
+});
+
+it('signale un connaissement qui ne porte aucune désignation', function () {
+    $lu = lire(sansDesignation('MACHINERY PARTS AND SPARES'));
+
+    expect(reserves($lu))->toHaveCount(1)
+        ->and(reserves($lu)[0])->toContain('Un connaissement ne porte aucune désignation');
+});
+
+it('compte les désignations absentes plutôt que de les nommer une à une', function () {
+    $xml = str_replace(
+        ['<Goods_description>TEXTILES AND GARMENTS</Goods_description>'],
+        ['<Goods_description></Goods_description>'],
+        sansDesignation('MACHINERY PARTS AND SPARES'),
+    );
+
+    expect(reserves(lire($xml))[0])->toContain('2 connaissements ne portent aucune désignation');
+});
+
+it('signale la désignation absente même sans totaux de contrôle', function () {
+    // `controler()` abandonne faute de totaux : la lacune se compte ailleurs,
+    // sinon un fichier sans `Totals_segment` masquerait ses trous.
+    $xml = preg_replace(
+        '#<Totals_segment>.*?</Totals_segment>#s',
+        '',
+        sansDesignation('MACHINERY PARTS AND SPARES'),
+    );
+
+    expect(reserves(lire((string) $xml)))
+        ->toContain('Un connaissement ne porte aucune désignation de marchandise : rien n’aide à le qualifier.');
+});
+
+// ────────────────────────────────────────────────────────────────────────────
+// Le manifeste conventionnel réel — GRANDE GHANA · GGH0426
+//
+// 19 connaissements de bois, aucune boîte, aucun colis déclaré : la seule
+// assiette que le fichier porte est le cubage. C'est le cas qu'aucune autre
+// fixture n'exerce, et le parseur ne doit ni le refuser ni l'inventer.
+// ────────────────────────────────────────────────────────────────────────────
+
+function manifesteConventionnel(): string
+{
+    return (string) file_get_contents(base_path('tests/Fixtures/manifestes/export-bois-conventionnel.xml'));
+}
+
+function lireLeConventionnel(): ManifesteLu
+{
+    return lire(manifesteConventionnel(), dossierDe(SensTrafic::Export, 'GRANDE GHANA', 'GGH0426'));
+}
+
+it('accepte un manifeste sans une seule boîte', function () {
+    $lu = lireLeConventionnel();
+
+    expect($lu->bls)->toHaveCount(19)
+        ->and(array_sum(array_map(fn ($bl) => count($bl->conteneurs), $lu->bls)))->toBe(0);
+});
+
+it('traite chacun des 19 connaissements comme entièrement hors conteneur', function () {
+    $horsConteneur = array_filter(lireLeConventionnel()->bls, fn ($bl) => $bl->horsConteneur);
+
+    expect($horsConteneur)->toHaveCount(19);
+});
+
+it('porte le cubage, seule assiette que le fichier renseigne', function () {
+    $bls = lireLeConventionnel()->bls;
+
+    expect(round(array_sum(array_map(fn ($bl) => $bl->volumeM3 ?? 0.0, $bls)), 3))->toBe(3639.695)
+        ->and(array_sum(array_map(fn ($bl) => $bl->poidsBrutKg ?? 0, $bls)))->toBe(3746809)
+        // Les colis sont à zéro sur les 19 lignes : c'est une donnée absente,
+        // pas un compte, et rien ne doit s'en déduire.
+        ->and(array_sum(array_map(fn ($bl) => $bl->colis ?? 0, $bls)))->toBe(0);
+});
+
+it('ne prend pas un `Bol_type_code` à « CNT » pour une boîte', function () {
+    // Les 19 BL s'annoncent conteneurisés sans qu'aucun conteneur n'existe.
+    // Seuls les `ctn_segment` réels et `Num_of_ctn_for_this_bol` font foi.
+    expect(manifesteConventionnel())->toContain('<Bol_type_code>CNT</Bol_type_code>')
+        ->and(lireLeConventionnel()->bls[0]->conteneursAnnonces)->toBe(0);
+});
+
+it('ne relève sur ce manifeste que sa seule désignation absente', function () {
+    // Les comptes tombent tous juste — 19 BL annoncés, 0 conteneur, et une
+    // masse annoncée qui vaut au kilo près la somme des connaissements.
+    $anomalies = lireLeConventionnel()->anomalies;
+
+    expect($anomalies)->toHaveCount(1)
+        ->and($anomalies[0])->toContain('Un connaissement ne porte aucune désignation');
+});

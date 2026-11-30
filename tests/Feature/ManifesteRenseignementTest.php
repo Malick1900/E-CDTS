@@ -92,8 +92,9 @@ class ManifesteRenseignementTest extends TestCase
     private function dossier(
         SensTrafic $sens = SensTrafic::Import,
         bool $verrouOuvert = false,
+        string $nomDuNavire = 'MSC LIPSIA III',
     ): Escale {
-        $navire = Navire::factory()->create(['name' => 'MSC LIPSIA III']);
+        $navire = Navire::factory()->create(['name' => $nomDuNavire]);
         $voyage = '26-'.fake()->unique()->numerify('###').'S';
 
         if ($verrouOuvert) {
@@ -133,6 +134,22 @@ class ManifesteRenseignementTest extends TestCase
                 '<Voyage_number>26-114S</Voyage_number>',
                 '<Voyage_number>'.$escale->voyage.'</Voyage_number>',
                 (string) file_get_contents(base_path('tests/Fixtures/manifestes/import-mixte.xml')),
+            ),
+        );
+    }
+
+    /**
+     * La fixture d'export de bois conventionnel (GRANDE GHANA · GGH0426),
+     * calée sur le voyage du dossier comme la précédente.
+     */
+    private function fichierBois(Escale $escale): UploadedFile
+    {
+        return UploadedFile::fake()->createWithContent(
+            'GGH0426MDS.xml',
+            str_replace(
+                '<Voyage_number>GGH0426</Voyage_number>',
+                '<Voyage_number>'.$escale->voyage.'</Voyage_number>',
+                (string) file_get_contents(base_path('tests/Fixtures/manifestes/export-bois-conventionnel.xml')),
             ),
         );
     }
@@ -256,6 +273,60 @@ class ManifesteRenseignementTest extends TestCase
         $this->assertSame($manifeste->numero, $escale->numero_affiche);
         $this->assertNotNull($escale->numero_fige_le);
         $this->assertSame(EtapeDossier::Manifeste, $escale->etape);
+    }
+
+    /**
+     * Un manifeste de bois d'export part qualifié, sans qu'on y touche.
+     *
+     * C'était le dépouillement le plus coûteux du lot : dix-neuf
+     * connaissements hors conteneur, donc dix-neuf qualifications à la main,
+     * alors que chacun nomme son essence en toutes lettres. Le lexique les lit
+     * (ADR-0047) et ne laisse que ce que le fichier tait vraiment.
+     */
+    public function test_l_import_xml_qualifie_seul_le_bois_a_l_export(): void
+    {
+        $escale = $this->dossier(SensTrafic::Export, nomDuNavire: 'GRANDE GHANA');
+
+        $this->actingAs($this->agent)
+            ->post("/dossiers/{$escale->id}/manifeste/xml", [
+                'fichier' => $this->fichierBois($escale),
+            ])
+            ->assertRedirect("/dossiers/{$escale->id}/manifeste");
+
+        $bls = $escale->fresh()->manifeste->bls;
+        $this->assertCount(19, $bls);
+
+        // Dix-huit nomment leur essence ou la forme du produit. Le
+        // dix-neuvième n'a pas de description du tout : le fichier ne dit pas
+        // ce que c'est, et on ne le devine pas.
+        $qualifies = $bls->whereNotNull('type_marchandise');
+        $this->assertCount(18, $qualifies);
+        $this->assertTrue(
+            $qualifies->every(
+                fn (ManifesteBl $bl): bool => $bl->type_marchandise === TypeMarchandise::BoisConventionnel,
+            ),
+            'Un connaissement de bois conventionnel a reçu un autre type.',
+        );
+    }
+
+    /**
+     * Le bois est mono-sens : le lexique ne doit jamais courir à l'import.
+     *
+     * Un contreplaqué importé tombe en « autres marchandises en
+     * conventionnel » (BAREME-CDTS §Règles de la liste) — le qualifier « bois »
+     * le rattacherait à des lignes qui n'existent pas dans ce sens.
+     */
+    public function test_l_import_ne_qualifie_jamais_de_bois_a_l_entree(): void
+    {
+        $escale = $this->dossier();
+
+        $this->actingAs($this->agent)->post("/dossiers/{$escale->id}/manifeste/xml", [
+            'fichier' => $this->fichierXml($escale),
+        ]);
+
+        foreach ($escale->fresh()->manifeste->bls as $bl) {
+            $this->assertNull($bl->type_marchandise);
+        }
     }
 
     public function test_l_import_conserve_le_fichier_comme_piece_probante(): void
