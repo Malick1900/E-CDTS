@@ -288,7 +288,6 @@ enum TypeMarchandise: string
         bool $conteneurise,
         ?int $poidsKg,
         ?int $vehicules,
-        bool $citerne = false,
     ): ?self {
         $bois = $sens === SensTrafic::Export ? self::boisDepuis($description, $conteneurise) : null;
 
@@ -304,7 +303,7 @@ enum TypeMarchandise: string
             return null;
         }
 
-        return self::vracLiquideDepuis($description, $citerne)
+        return self::vracLiquideDepuis($description)
             ?? ($conteneurise ? null : self::conventionnelDepuis($description, $sens));
     }
 
@@ -367,16 +366,17 @@ enum TypeMarchandise: string
      * Un liquide en vrac — l'huile de palme d'un MT DOLPHIN, le bitume et les
      * produits chimiques d'un BITU RIVER (porteur, 2026-11-30).
      *
-     * Trois façons de le reconnaître : le navire est un **citernier**, la
-     * désignation nomme le **bitume**, ou elle nomme un **liquide** avec la
-     * mention du vrac ou sans emballage (un fût d'huile n'est pas du vrac).
+     * C'est la désignation qui le dit, jamais le navire : un citernier peut
+     * charger autre chose, et le manifeste ne porte pas son type. Elle nomme
+     * le **bitume**, ou un **liquide** avec la mention du vrac ou sans
+     * emballage (un fût d'huile n'est pas du vrac).
      * Jamais un hydrocarbure non facturé (ADR-0047 §3) : le gasoil reste à
      * l'humain plutôt que de partir en vrac liquide facturé.
      *
      * Le liquide en conteneur n'arrive pas ici : la boîte se facture au
      * forfait du conteneur.
      */
-    public static function vracLiquideDepuis(?string $description, bool $citerne = false): ?self
+    public static function vracLiquideDepuis(?string $description): ?self
     {
         if ($description === null || trim($description) === '' || self::estHydrocarbure($description)) {
             return null;
@@ -384,8 +384,7 @@ enum TypeMarchandise: string
 
         $liquide = self::porte($description, ['OIL', 'HUILE', 'ACIDE', 'ACID', 'LIQUID', 'LIQUIDE', 'MOLASS', 'MELASSE', 'MÉLASSE'], court: 4);
 
-        return $citerne
-            || self::porte($description, ['BITUM'], court: 0)
+        return self::porte($description, ['BITUM'], court: 0)
             || ($liquide && (self::porte($description, ['BULK', 'VRAC'], court: 4) || ! self::porteUnEmballage($description)))
             ? self::VracLiquide
             : null;
@@ -400,14 +399,14 @@ enum TypeMarchandise: string
      * fers, matériel, condenseurs y entrent (porteur, 2026-11-30).
      *
      * - le **vrac** (le liquide est déjà sorti) → vrac solide ;
-     * - les **denrées de la sacherie** — sucre, farine, céréales, la liste de
-     *   l'arrêté — en sacs → sacherie ; sans dire comment elles voyagent → à
-     *   l'humain, car sacs ou vrac, le texte ne le dit pas ;
+     * - les **denrées de la sacherie** — sucre, farine, céréales (malt
+     *   compris), la liste de l'arrêté → sacherie, sauf si la désignation les
+     *   dit en vrac (porteur, 2026-11-30) ;
      * - à l'import, une marchandise **emballée** (sacs, cartons, fûts,
      *   palettes…) → autres emballages, catégorie qui n'existe qu'à l'import ;
      * - tout le reste → autres marchandises en conventionnel.
      */
-    public static function conventionnelDepuis(string $description, SensTrafic $sens): ?self
+    public static function conventionnelDepuis(string $description, SensTrafic $sens): self
     {
         if (self::porte($description, ['BULK', 'VRAC'], court: 4)) {
             return self::VracSolide;
@@ -419,9 +418,7 @@ enum TypeMarchandise: string
         ];
 
         if (self::porte($description, $denrees, court: 4)) {
-            return self::porte($description, ['BAG', 'BAGS', 'SAC', 'SACS', 'SACKS', 'SACHERIE'], court: 4)
-                ? self::Sacherie
-                : null;
+            return self::Sacherie;
         }
 
         if ($sens === SensTrafic::Import && self::porteUnEmballage($description)) {

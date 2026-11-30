@@ -529,16 +529,15 @@ class LiquidationBaremeTest extends TestCase
         // Le bitume et les produits chimiques du BITU RIVER (porteur, 2026-11-30).
         $this->assertSame($vrac, TypeMarchandise::vracLiquideDepuis('BITUMEN GRADE 50/70'));
         $this->assertSame($vrac, TypeMarchandise::vracLiquideDepuis('ACIDE CHLORHYDRIQUE 30-32%'));
-        // Rien ne dit l'additif liquide — sauf le citernier qui le porte.
+        // Rien ne dit l'additif liquide, et le navire ne décide pas du contenu.
         $this->assertNull(TypeMarchandise::vracLiquideDepuis('REDICOTE EM44'));
-        $this->assertSame($vrac, TypeMarchandise::vracLiquideDepuis('REDICOTE EM44', citerne: true));
 
         // Un fût d'huile n'est pas du vrac, et le vrac seul peut être solide.
         $this->assertNull(TypeMarchandise::vracLiquideDepuis('HUILE MOTEUR EN FUTS'));
         $this->assertNull(TypeMarchandise::vracLiquideDepuis('CLINKER IN BULK'));
 
         // Le CGC ne facture pas les hydrocarbures (ADR-0047 §3).
-        $this->assertNull(TypeMarchandise::vracLiquideDepuis('GAS OIL IN BULK', citerne: true));
+        $this->assertNull(TypeMarchandise::vracLiquideDepuis('GAS OIL IN BULK'));
     }
 
     /**
@@ -556,8 +555,9 @@ class LiquidationBaremeTest extends TestCase
             ['CLINKER IN BULK', TypeMarchandise::VracSolide],
             ['SUGAR IN BAGS', TypeMarchandise::Sacherie],
             ['CEMENT IN BAGS', TypeMarchandise::AutresEmballages],
-            // Une céréale sans dire si elle est en sacs ou en vrac.
-            ['MALT SACOFRINA', null],
+            // Une céréale de l'arrêté : sacherie, sauf si elle est dite en vrac.
+            ['MALT SACOFRINA', TypeMarchandise::Sacherie],
+            ['WHEAT IN BULK', TypeMarchandise::VracSolide],
         ] as [$description, $attendu]) {
             $this->assertSame(
                 $attendu,

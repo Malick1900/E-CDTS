@@ -90,7 +90,7 @@ class ManifesteImportController extends Controller
                 'conteneurs' => $lu->conteneurs(),
                 'poidsKg' => $lu->poidsBrutKg(),
                 'volumeM3' => round($lu->volumeM3(), 2),
-                'aQualifier' => $lu->aQualifier($escale->sens, $escale->citernier()),
+                'aQualifier' => $lu->aQualifier($escale->sens),
             ],
             'reserves' => $lu->anomalies,
         ]);

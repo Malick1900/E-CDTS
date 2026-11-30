@@ -63,7 +63,7 @@ final readonly class ManifesteLu
      * les autres attendent l'opérateur. Une part hors conteneur se pré-qualifie
      * quand `connaissementDepuis()` sait la nommer (ADR-0052).
      */
-    public function aQualifier(SensTrafic $sens, bool $citerne = false): int
+    public function aQualifier(SensTrafic $sens): int
     {
         $reste = 0;
 
@@ -74,7 +74,6 @@ final readonly class ManifesteLu
                 $bl->conteneurs !== [],
                 $bl->poidsBrutKg,
                 $bl->vehicules,
-                $citerne,
             ) === null) {
                 $reste++;
             }
