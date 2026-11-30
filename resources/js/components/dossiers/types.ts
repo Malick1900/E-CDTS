@@ -208,10 +208,20 @@ export type LigneManifeste = {
     /** Le fichier tait le volume d'une ligne qui en a besoin : il se saisit (ADR-0054). */
     volumeManquant: boolean;
     /**
-     * La ligne porte l'assiette du connaissement — poids, volume, colis. C'est
-     * là, et là seulement, qu'elles se corrigent (ADR-0055).
+     * La ligne porte l'assiette du connaissement — poids, volume, colis : c'est
+     * là, et là seulement, que le tableau les montre.
      */
     porteAssiette: boolean;
+    /**
+     * Les quantités du connaissement, sur toutes ses lignes : la fiche les
+     * corrige depuis n'importe laquelle de ses boîtes (ADR-0055).
+     */
+    assiettes: {
+        poidsKg: number | null;
+        volumeM3: number | null;
+        colis: number | null;
+        vehicules: number | null;
+    };
     /**
      * Les champs corrigés sur la ligne, face au fichier XML : ceux du BL par
      * leur nom (« description »), ceux de la boîte préfixés (« conteneur.taille »).

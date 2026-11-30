@@ -12,8 +12,8 @@ use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Corriger un manifeste importé, cellule par cellule — et en garder la trace
- * (ADR-0055).
+ * Corriger un manifeste importé, ligne par ligne depuis sa fiche — et en
+ * garder la trace (ADR-0055).
  *
  * Tous les champs se corrigent, sauf le montant, qui se calcule. Trois
  * principes :
@@ -28,7 +28,7 @@ use Illuminate\Support\Facades\DB;
  *    place est la proposition d'avant, il prend la nouvelle ; là où quelqu'un
  *    a choisi autre chose — y compris « à qualifier » —, on n'y touche pas.
  * 3. **Une correction vise le connaissement** quand le champ lui appartient
- *    (poids, volume, désignation…), même saisie sur la ligne d'une boîte.
+ *    (poids, volume, désignation…), même saisie depuis la ligne d'une boîte.
  */
 final class CorrigeLeManifeste
 {
@@ -52,45 +52,59 @@ final class CorrigeLeManifeste
         'taille' => 'entier',
     ];
 
-    public function champDuConnaissement(ManifesteBl $bl, string $champ, mixed $valeur, User $par): void
-    {
-        DB::transaction(function () use ($bl, $champ, $valeur, $par): void {
+    /**
+     * Enregistrer la fiche d'une ligne : les champs du connaissement, et ceux
+     * de la boîte quand la ligne en est une. Un seul reclassement pour le
+     * tout ; une trace par champ qui a réellement bougé.
+     *
+     * @param  array<string, mixed>  $champs  les champs du connaissement qui changent
+     * @param  array<string, mixed>  $champsDeLaBoite
+     */
+    public function ligne(
+        ManifesteBl $bl,
+        array $champs,
+        ?ManifesteConteneur $boite,
+        array $champsDeLaBoite,
+        User $par,
+    ): void {
+        DB::transaction(function () use ($bl, $champs, $boite, $champsDeLaBoite, $par): void {
             $avant = $this->propositions($bl);
-            $lue = $this->enTexte($bl->getAttribute($champ));
+            $traces = [];
 
-            $bl->setAttribute($champ, $valeur);
+            foreach ($champs as $champ => $valeur) {
+                $lue = $this->enTexte($bl->getAttribute($champ));
+                $bl->setAttribute($champ, $valeur);
 
-            // Un code de port corrigé ne garde pas le nom de l'ancien.
-            if (in_array($champ, ['port_chargement', 'port_dechargement'], true)) {
-                $bl->setAttribute($champ.'_nom', null);
+                if ($bl->isDirty($champ)) {
+                    $traces[] = [null, $champ, $champ, $lue];
+
+                    // Un code de port corrigé ne garde pas le nom de l'ancien.
+                    if (in_array($champ, ['port_chargement', 'port_dechargement'], true)) {
+                        $bl->setAttribute($champ.'_nom', null);
+                    }
+                }
             }
 
-            if (! $bl->isDirty($champ)) {
+            foreach ($boite === null ? [] : $champsDeLaBoite as $champ => $valeur) {
+                $lue = $this->enTexte($boite->getAttribute($champ));
+                $boite->setAttribute($champ, $valeur);
+
+                if ($boite->isDirty($champ)) {
+                    $traces[] = [$boite, $champ, ManifesteCorrection::BOITE.$champ, $lue];
+                }
+            }
+
+            if ($traces === []) {
                 return;
             }
 
             $bl->save();
+            $boite?->save();
             $this->suivreLeClassement($bl->fresh(['conteneurs', 'manifeste.escale']) ?? $bl, $avant);
-            $this->consigner($bl, null, $champ, $lue, $this->enTexte($bl->getAttribute($champ)), $par);
-        });
-    }
 
-    public function champDeLaBoite(ManifesteConteneur $boite, string $champ, mixed $valeur, User $par): void
-    {
-        DB::transaction(function () use ($boite, $champ, $valeur, $par): void {
-            $bl = $boite->bl;
-            $avant = $this->propositions($bl);
-            $lue = $this->enTexte($boite->getAttribute($champ));
-
-            $boite->setAttribute($champ, $valeur);
-
-            if (! $boite->isDirty($champ)) {
-                return;
+            foreach ($traces as [$porteur, $champ, $libelle, $lue]) {
+                $this->consigner($bl, $porteur, $libelle, $lue, $this->enTexte(($porteur ?? $bl)->getAttribute($champ)), $par);
             }
-
-            $boite->save();
-            $this->suivreLeClassement($bl->fresh(['conteneurs', 'manifeste.escale']) ?? $bl, $avant);
-            $this->consigner($bl, $boite, ManifesteCorrection::BOITE.$champ, $lue, $this->enTexte($boite->getAttribute($champ)), $par);
         });
     }
 

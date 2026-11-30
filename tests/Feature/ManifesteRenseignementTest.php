@@ -397,7 +397,7 @@ class ManifesteRenseignementTest extends TestCase
             $avant['totaux']->lignes,
         ));
 
-        $this->corriger($escale, $muet, 'volume_m3', 'beaucoup')->assertSessionHasErrors('valeur');
+        $this->corriger($escale, $muet, 'volume_m3', 'beaucoup')->assertSessionHasErrors('connaissement.volume_m3');
         $this->corriger($escale, $muet, 'volume_m3', 46.1)->assertSessionHasNoErrors();
 
         $this->assertSame('46.100', $muet->fresh()->volume_m3);
@@ -456,8 +456,8 @@ class ManifesteRenseignementTest extends TestCase
         [$premier, $second] = $escale->fresh()->manifeste->bls->values()->all();
         $origine = $premier->reference;
 
-        $this->corriger($escale, $premier, 'montant', 1)->assertSessionHasErrors('champ');
-        $this->corriger($escale, $premier, 'reference', $second->reference)->assertSessionHasErrors('valeur');
+        $this->corriger($escale, $premier, 'montant', 1)->assertSessionHasErrors('connaissement');
+        $this->corriger($escale, $premier, 'reference', $second->reference)->assertSessionHasErrors('connaissement.reference');
 
         // Deux corrections du même champ : la valeur du fichier reste celle de
         // la première.
@@ -482,7 +482,9 @@ class ManifesteRenseignementTest extends TestCase
         $this->assertSame(TypeMarchandise::Conteneur40F, $boite->type_marchandise);
 
         $this->actingAs($this->agent)
-            ->patch("/dossiers/{$escale->id}/manifeste/conteneurs/{$boite->id}/champ", ['champ' => 'taille', 'valeur' => 20])
+            ->patch("/dossiers/{$escale->id}/manifeste/connaissements/{$boite->manifeste_bl_id}/ligne", [
+                'conteneur' => ['id' => $boite->id, 'taille' => 20],
+            ])
             ->assertSessionHasNoErrors();
 
         $this->assertSame(TypeMarchandise::Conteneur20F, $boite->fresh()->type_marchandise);
@@ -492,6 +494,41 @@ class ManifesteRenseignementTest extends TestCase
             'valeur_lue' => '40',
             'valeur_corrigee' => '20',
         ]);
+    }
+
+    /**
+     * La fiche d'une ligne enregistre tout d'un coup — connaissement et boîte —,
+     * une trace par champ qui a bougé ; la boîte d'un autre connaissement lui
+     * est fermée.
+     */
+    public function test_la_fiche_d_une_ligne_enregistre_plusieurs_champs_d_un_coup(): void
+    {
+        $escale = $this->dossier();
+        $this->actingAs($this->agent)->post("/dossiers/{$escale->id}/manifeste/xml", [
+            'fichier' => $this->fichierXml($escale),
+        ]);
+        $boite = ManifesteConteneur::query()->where('reference', 'MSCU1234567')->firstOrFail();
+        $bl = $boite->bl;
+        $etrangere = ManifesteConteneur::query()->where('manifeste_bl_id', '!=', $bl->id)->firstOrFail();
+        $url = "/dossiers/{$escale->id}/manifeste/connaissements/{$bl->id}/ligne";
+
+        $this->actingAs($this->agent)
+            ->patch($url, ['conteneur' => ['id' => $etrangere->id, 'taille' => 20]])
+            ->assertSessionHasErrors('conteneur.id');
+
+        $this->actingAs($this->agent)->patch($url, [
+            'connaissement' => ['expediteur' => '  SOCIETE CORRIGEE  ', 'poids_brut_kg' => 12345, 'destinataire' => $bl->destinataire],
+            'conteneur' => ['id' => $boite->id, 'reference' => 'MSCU7654321'],
+        ])->assertSessionHasNoErrors();
+
+        $this->assertSame('SOCIETE CORRIGEE', $bl->fresh()->expediteur);
+        $this->assertSame(12345, $bl->fresh()->poids_brut_kg);
+        $this->assertSame('MSCU7654321', $boite->fresh()->reference);
+        // Le destinataire renvoyé tel quel n'a pas bougé : pas de trace.
+        $this->assertEqualsCanonicalizing(
+            ['expediteur', 'poids_brut_kg', 'conteneur.reference'],
+            ManifesteCorrection::query()->where('manifeste_bl_id', $bl->id)->pluck('champ')->all(),
+        );
     }
 
     /**
@@ -569,12 +606,12 @@ class ManifesteRenseignementTest extends TestCase
                 ->where('manifeste.lignes.0.doublon', 'certain'));
     }
 
-    /** Corriger une cellule d'un connaissement — la route de l'écran. */
+    /** Corriger un champ d'un connaissement depuis la fiche de sa ligne — la route de l'écran. */
     private function corriger(Escale $escale, ManifesteBl $bl, string $champ, mixed $valeur): TestResponse
     {
         return $this->actingAs($this->agent)->patch(
-            "/dossiers/{$escale->id}/manifeste/connaissements/{$bl->id}/champ",
-            ['champ' => $champ, 'valeur' => $valeur],
+            "/dossiers/{$escale->id}/manifeste/connaissements/{$bl->id}/ligne",
+            ['connaissement' => [$champ => $valeur]],
         );
     }
 

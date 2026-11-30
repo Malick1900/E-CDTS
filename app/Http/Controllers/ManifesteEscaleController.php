@@ -217,6 +217,14 @@ class ManifesteEscaleController extends Controller
 
         $pages = max(1, (int) ceil(count($filtrees) / $parPage));
         $page = min(max(1, $request->integer('page', 1)), $pages);
+        $affichees = array_slice($filtrees, ($page - 1) * $parPage, $parPage);
+
+        // La fiche d'une ligne corrige son connaissement : elle en lit les
+        // quantités, même sur la boîte qui ne les porte pas à l'écran.
+        $assiettes = ManifesteBl::query()
+            ->whereIn('id', array_unique(array_map(static fn (LigneManifeste $l): int => $l->blId, $affichees)))
+            ->get(['id', 'poids_brut_kg', 'volume_m3', 'colis', 'vehicules'])
+            ->keyBy('id');
 
         return [
             'id' => $manifeste->id,
@@ -237,8 +245,8 @@ class ManifesteEscaleController extends Controller
             'obstacles' => $manifeste->obstaclesALaTransmission($totaux->aQualifier, $totaux->lignes),
 
             'lignes' => array_map(
-                fn (LigneManifeste $l): array => $this->ligne($l, $corrections, $doublons),
-                array_slice($filtrees, ($page - 1) * $parPage, $parPage),
+                fn (LigneManifeste $l): array => $this->ligne($l, $corrections, $doublons, $assiettes->get($l->blId)),
+                $affichees,
             ),
             // Les connaissements retirés d'un manifeste importé : la ligne a
             // disparu, la trace reste (ADR-0055).
@@ -395,7 +403,7 @@ class ManifesteEscaleController extends Controller
      * @param  array<int|string, string>  $doublons
      * @return array<string, mixed>
      */
-    private function ligne(LigneManifeste $l, array $corrections, array $doublons): array
+    private function ligne(LigneManifeste $l, array $corrections, array $doublons, ?ManifesteBl $bl): array
     {
         $boite = str_starts_with($l->cle, 'c:') ? (int) substr($l->cle, 2) : null;
 
@@ -429,6 +437,12 @@ class ManifesteEscaleController extends Controller
             'doublon' => $doublons[$l->blId] ?? null,
             'colis' => $l->colis,
             'vehicules' => $l->vehicules,
+            'assiettes' => [
+                'poidsKg' => $bl?->poids_brut_kg,
+                'volumeM3' => $bl?->volume(),
+                'colis' => $bl?->colis,
+                'vehicules' => $bl?->vehicules,
+            ],
             'type' => $l->type?->value,
             'montant' => $l->liquidation?->montant,
             'reference' => $l->liquidation?->reference,

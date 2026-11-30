@@ -105,7 +105,7 @@ class ManifesteSaisieController extends Controller
     /**
      * Corriger un connaissement saisi à la main, d'un seul formulaire.
      *
-     * Un connaissement importé se corrige cellule par cellule, chaque
+     * Un connaissement importé se corrige depuis la fiche de sa ligne, chaque
      * correction tracée face au fichier (ADR-0055) : le formulaire, qui
      * réécrit tout d'un coup sans trace, lui est fermé.
      */

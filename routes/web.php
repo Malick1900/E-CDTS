@@ -110,12 +110,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::patch('dossiers/{escale}/manifeste/qualification', [ManifesteEscaleController::class, 'qualifier'])
             ->name('dossiers.manifeste.qualification');
 
-        // Corriger une cellule du tableau — tous les champs sauf le montant,
+        // Corriger une ligne du tableau depuis sa fiche — tous les champs sauf le montant,
         // chaque correction tracée face à la pièce XML (ADR-0055).
-        Route::patch('dossiers/{escale}/manifeste/connaissements/{connaissement}/champ', [ManifesteCorrectionController::class, 'connaissement'])
-            ->name('dossiers.manifeste.connaissements.champ');
-        Route::patch('dossiers/{escale}/manifeste/conteneurs/{conteneur}/champ', [ManifesteCorrectionController::class, 'boite'])
-            ->name('dossiers.manifeste.conteneurs.champ');
+        Route::patch('dossiers/{escale}/manifeste/connaissements/{connaissement}/ligne', [ManifesteCorrectionController::class, 'ligne'])
+            ->name('dossiers.manifeste.connaissements.ligne');
 
         // Les deux voies de renseignement (WF4). Même garde que la
         // qualification : c'est d'avoir une société qui autorise le geste.

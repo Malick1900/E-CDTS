@@ -2,6 +2,7 @@ import { router } from '@inertiajs/react';
 import type { CSSProperties } from 'react';
 import { useRef, useState } from 'react';
 import Cellule from './manifeste-cellule';
+import ManifesteLigne from './manifeste-ligne';
 import type { LigneManifeste, ManifesteTableau, TypeRef } from './types';
 import { accorde, formatFCFA, formatNombre, formatTonnes } from './types';
 
@@ -36,8 +37,8 @@ type ManifesteTableauProps = {
     url: string;
     /**
      * Ouvrir un connaissement dans le formulaire de saisie — nul hors saisie
-     * manuelle : une ligne importée se corrige cellule par cellule, chaque
-     * correction tracée face au fichier (ADR-0055).
+     * manuelle : une ligne importée s'ouvre dans sa fiche, chaque correction
+     * tracée face au fichier (ADR-0055).
      */
     onCorriger?: (blId: number) => void;
 };
@@ -267,46 +268,36 @@ export default function ManifesteTableauEcran({
     };
 
     /*
-     * Corriger une cellule (ADR-0055) : tous les champs sauf le montant, qui
-     * se recalcule. Nul quand la main n'est pas au consignataire ou que le
-     * manifeste est parti.
+     * Un clic sur une ligne l'ouvre pour correction (ADR-0055) : sa fiche en
+     * import XML, le formulaire du connaissement en saisie manuelle. Le
+     * montant, lui, ne se corrige jamais : il se recalcule.
      */
     const peutCorriger = peutQualifier && manifeste.modifiable;
     const importe = manifeste.modeSaisie === 'xml';
+    const ouvrable = importe ? peutCorriger : corrigeable;
+    const [fiche, setFiche] = useState<{
+        ligne: LigneManifeste;
+        champ: string | null;
+    } | null>(null);
 
-    const envoyer = (cible: string, champ: string, valeur: string) =>
-        router.patch(
-            `${url}/${cible}/champ`,
-            { champ, valeur: valeur === '' ? null : valeur },
-            {
-                preserveState: true,
-                preserveScroll: true,
-                onError: (erreurs) => window.alert(Object.values(erreurs)[0]),
-            },
-        );
-
-    const corrigerBl = (ligne: LigneManifeste, champ: string) =>
-        peutCorriger
-            ? (valeur: string) =>
-                  envoyer(`connaissements/${ligne.blId}`, champ, valeur)
-            : null;
-
-    const corrigerBoite = (ligne: LigneManifeste, champ: string) =>
-        peutCorriger && ligne.cle.startsWith('c:')
-            ? (valeur: string) =>
-                  envoyer(`conteneurs/${ligne.cle.slice(2)}`, champ, valeur)
-            : null;
-
-    const supprimer = (ligne: LigneManifeste) => {
-        if (
-            window.confirm(
-                `Supprimer le connaissement ${ligne.bl} et ses boîtes ? La suppression reste tracée dans l’historique du manifeste.`,
-            )
-        ) {
-            router.delete(`${url}/connaissements/${ligne.blId}`, {
-                preserveScroll: true,
-            });
+    const ouvrir = (ligne: LigneManifeste, cible: EventTarget | null) => {
+        if (!ouvrable) {
+            return;
         }
+
+        if (!importe) {
+            onCorriger?.(ligne.blId);
+
+            return;
+        }
+
+        const champ =
+            cible instanceof Element
+                ? (cible.closest('[data-champ]')?.getAttribute('data-champ') ??
+                  null)
+                : null;
+
+        setFiche({ ligne, champ });
     };
 
     const pages = Math.max(1, Math.ceil(manifeste.total / manifeste.parPage));
@@ -520,7 +511,22 @@ export default function ManifesteTableauEcran({
                             return (
                                 <tr
                                     key={l.cle}
+                                    tabIndex={ouvrable ? 0 : undefined}
+                                    title={
+                                        ouvrable
+                                            ? `Ouvrir la ligne ${l.numero} pour la corriger`
+                                            : undefined
+                                    }
+                                    onClick={(e) => ouvrir(l, e.target)}
+                                    onKeyDown={(e) => {
+                                        if (e.key === 'Enter') {
+                                            ouvrir(l, null);
+                                        }
+                                    }}
                                     style={{
+                                        cursor: ouvrable
+                                            ? 'pointer'
+                                            : undefined,
                                         background: aQualifier
                                             ? '#FDF6F4'
                                             : i % 2 === 0
@@ -567,11 +573,7 @@ export default function ManifesteTableauEcran({
                                     </td>
 
                                     <td
-                                        title={
-                                            corrigeable
-                                                ? `Corriger le connaissement ${l.bl}`
-                                                : l.bl
-                                        }
+                                        title={l.bl}
                                         style={{
                                             ...cellule,
                                             fontWeight: 600,
@@ -590,64 +592,16 @@ export default function ManifesteTableauEcran({
                                                 minWidth: 0,
                                             }}
                                         >
-                                            {corrigeable && onCorriger ? (
-                                                <button
-                                                    type="button"
-                                                    onClick={() =>
-                                                        onCorriger(l.blId)
-                                                    }
-                                                    style={{
-                                                        border: 'none',
-                                                        background: 'none',
-                                                        padding: 0,
-                                                        font: 'inherit',
-                                                        color: 'inherit',
-                                                        cursor: 'pointer',
-                                                        textDecoration:
-                                                            'underline',
-                                                        textUnderlineOffset: 2,
-                                                    }}
-                                                >
-                                                    {l.bl}
-                                                </button>
-                                            ) : (
-                                                <Cellule
-                                                    valeur={l.bl}
-                                                    libelle="n° de connaissement"
-                                                    correction={
-                                                        l.corrections.reference
-                                                    }
-                                                    ajoute={l.ajoute}
-                                                    onCorriger={corrigerBl(
-                                                        l,
-                                                        'reference',
-                                                    )}
-                                                >
-                                                    {l.bl}
-                                                </Cellule>
-                                            )}
+                                            <Cellule
+                                                champ="reference"
+                                                correction={
+                                                    l.corrections.reference
+                                                }
+                                                ajoute={l.ajoute}
+                                            >
+                                                {l.bl}
+                                            </Cellule>
                                             <Marques ligne={l} />
-                                            {importe && peutCorriger ? (
-                                                <button
-                                                    type="button"
-                                                    title={`Supprimer le connaissement ${l.bl}`}
-                                                    aria-label={`Supprimer le connaissement ${l.bl}`}
-                                                    onClick={() => supprimer(l)}
-                                                    style={{
-                                                        flex: 'none',
-                                                        marginLeft: 'auto',
-                                                        border: 'none',
-                                                        background: 'none',
-                                                        padding: '0 2px',
-                                                        color: '#B4BCC9',
-                                                        cursor: 'pointer',
-                                                        fontSize: 14,
-                                                        lineHeight: 1,
-                                                    }}
-                                                >
-                                                    ×
-                                                </button>
-                                            ) : null}
                                         </div>
                                     </td>
 
@@ -695,17 +649,12 @@ export default function ManifesteTableauEcran({
                                             }}
                                         >
                                             <Cellule
-                                                valeur={l.portChargement}
-                                                libelle="code du port (chargement)"
+                                                champ="port_chargement"
                                                 correction={
                                                     l.corrections
                                                         .port_chargement
                                                 }
                                                 ajoute={l.ajoute}
-                                                onCorriger={corrigerBl(
-                                                    l,
-                                                    'port_chargement',
-                                                )}
                                             >
                                                 {l.portChargement ?? '—'}
                                             </Cellule>
@@ -735,17 +684,12 @@ export default function ManifesteTableauEcran({
                                             }}
                                         >
                                             <Cellule
-                                                valeur={l.portDechargement}
-                                                libelle="code du port (déchargement)"
+                                                champ="port_dechargement"
                                                 correction={
                                                     l.corrections
                                                         .port_dechargement
                                                 }
                                                 ajoute={l.ajoute}
-                                                onCorriger={corrigerBl(
-                                                    l,
-                                                    'port_dechargement',
-                                                )}
                                             >
                                                 {l.portDechargement ?? '—'}
                                             </Cellule>
@@ -766,16 +710,11 @@ export default function ManifesteTableauEcran({
                                         style={{ ...cellule, ...tronque }}
                                     >
                                         <Cellule
-                                            valeur={l.expediteur}
-                                            libelle="expéditeur"
+                                            champ="expediteur"
                                             correction={
                                                 l.corrections.expediteur
                                             }
                                             ajoute={l.ajoute}
-                                            onCorriger={corrigerBl(
-                                                l,
-                                                'expediteur',
-                                            )}
                                         >
                                             {l.expediteur ?? '—'}
                                         </Cellule>
@@ -785,16 +724,11 @@ export default function ManifesteTableauEcran({
                                         style={{ ...cellule, ...tronque }}
                                     >
                                         <Cellule
-                                            valeur={l.destinataire}
-                                            libelle="destinataire"
+                                            champ="destinataire"
                                             correction={
                                                 l.corrections.destinataire
                                             }
                                             ajoute={l.ajoute}
-                                            onCorriger={corrigerBl(
-                                                l,
-                                                'destinataire',
-                                            )}
                                         >
                                             {l.destinataire ?? '—'}
                                         </Cellule>
@@ -818,17 +752,12 @@ export default function ManifesteTableauEcran({
                                             'Hors conteneur'
                                         ) : (
                                             <Cellule
-                                                valeur={l.conteneur}
-                                                libelle="n° de conteneur"
+                                                champ="conteneur.reference"
                                                 correction={
                                                     l.corrections[
                                                         'conteneur.reference'
                                                     ]
                                                 }
-                                                onCorriger={corrigerBoite(
-                                                    l,
-                                                    'reference',
-                                                )}
                                             >
                                                 {l.conteneur}
                                             </Cellule>
@@ -852,18 +781,12 @@ export default function ManifesteTableauEcran({
                                             '—'
                                         ) : (
                                             <Cellule
-                                                numerique
-                                                valeur={l.taille}
-                                                libelle="taille du conteneur (20, 40 ou 45)"
+                                                champ="conteneur.taille"
                                                 correction={
                                                     l.corrections[
                                                         'conteneur.taille'
                                                     ]
                                                 }
-                                                onCorriger={corrigerBoite(
-                                                    l,
-                                                    'taille',
-                                                )}
                                             >
                                                 {l.taille === null
                                                     ? '—'
@@ -882,16 +805,11 @@ export default function ManifesteTableauEcran({
                                         }}
                                     >
                                         <Cellule
-                                            valeur={l.description}
-                                            libelle="désignation de la marchandise"
+                                            champ="description"
                                             correction={
                                                 l.corrections.description
                                             }
                                             ajoute={l.ajoute}
-                                            onCorriger={corrigerBl(
-                                                l,
-                                                'description',
-                                            )}
                                         >
                                             {l.description ?? '—'}
                                         </Cellule>
@@ -900,17 +818,11 @@ export default function ManifesteTableauEcran({
                                     <td style={nombre}>
                                         {l.porteAssiette ? (
                                             <Cellule
-                                                numerique
-                                                valeur={l.poidsKg}
-                                                libelle="poids brut (kg)"
+                                                champ="poids_brut_kg"
                                                 correction={
                                                     l.corrections.poids_brut_kg
                                                 }
                                                 ajoute={l.ajoute}
-                                                onCorriger={corrigerBl(
-                                                    l,
-                                                    'poids_brut_kg',
-                                                )}
                                             >
                                                 {l.poidsKg === null
                                                     ? '—'
@@ -923,9 +835,7 @@ export default function ManifesteTableauEcran({
                                     <td style={nombre}>
                                         {l.porteAssiette ? (
                                             <Cellule
-                                                numerique
-                                                valeur={l.volumeM3}
-                                                libelle="volume (m³)"
+                                                champ="volume_m3"
                                                 correction={
                                                     l.corrections.volume_m3
                                                 }
@@ -936,10 +846,6 @@ export default function ManifesteTableauEcran({
                                                     l.volumeManquant &&
                                                     l.montant === null
                                                 }
-                                                onCorriger={corrigerBl(
-                                                    l,
-                                                    'volume_m3',
-                                                )}
                                             >
                                                 {l.volumeM3 !== null &&
                                                 l.volumeM3 > 0 ? (
@@ -969,12 +875,10 @@ export default function ManifesteTableauEcran({
                                     <td style={nombre}>
                                         {l.porteAssiette ? (
                                             <Cellule
-                                                numerique
-                                                valeur={l.vehicules ?? l.colis}
-                                                libelle={
+                                                champ={
                                                     l.vehicules !== null
-                                                        ? 'nombre de véhicules'
-                                                        : 'nombre de colis'
+                                                        ? 'vehicules'
+                                                        : 'colis'
                                                 }
                                                 correction={
                                                     l.corrections[
@@ -984,12 +888,6 @@ export default function ManifesteTableauEcran({
                                                     ]
                                                 }
                                                 ajoute={l.ajoute}
-                                                onCorriger={corrigerBl(
-                                                    l,
-                                                    l.vehicules !== null
-                                                        ? 'vehicules'
-                                                        : 'colis',
-                                                )}
                                             >
                                                 {l.vehicules !== null
                                                     ? `${formatNombre(l.vehicules)} véh.`
@@ -1010,6 +908,10 @@ export default function ManifesteTableauEcran({
                                         }}
                                     >
                                         <select
+                                            onClick={(e) => e.stopPropagation()}
+                                            onKeyDown={(e) =>
+                                                e.stopPropagation()
+                                            }
                                             value={l.type ?? ''}
                                             disabled={
                                                 !peutQualifier ||
@@ -1330,6 +1232,16 @@ export default function ManifesteTableauEcran({
                     })}
                 </div>
             </div>
+
+            {fiche !== null ? (
+                <ManifesteLigne
+                    url={url}
+                    ligne={fiche.ligne}
+                    types={types}
+                    champ={fiche.champ}
+                    onFermer={() => setFiche(null)}
+                />
+            ) : null}
         </>
     );
 }

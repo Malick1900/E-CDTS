@@ -54,7 +54,7 @@ const BOITE_VIDE: ConteneurSaisi = {
     tare_kg: null,
 };
 
-const ETIQUETTE: CSSProperties = {
+export const ETIQUETTE: CSSProperties = {
     display: 'block',
     fontSize: 11,
     fontWeight: 700,
@@ -64,7 +64,7 @@ const ETIQUETTE: CSSProperties = {
     marginBottom: 5,
 };
 
-const CHAMP: CSSProperties = {
+export const CHAMP: CSSProperties = {
     width: '100%',
     height: 34,
     border: '1px solid #D8DEE9',
@@ -76,7 +76,7 @@ const CHAMP: CSSProperties = {
     outlineColor: '#1D3E9C',
 };
 
-const ERREUR: CSSProperties = {
+export const ERREUR: CSSProperties = {
     display: 'block',
     fontSize: 11.5,
     color: '#B3261E',
@@ -84,7 +84,7 @@ const ERREUR: CSSProperties = {
     lineHeight: 1.45,
 };
 
-const SECTION: CSSProperties = {
+export const SECTION: CSSProperties = {
     fontSize: 11,
     fontWeight: 800,
     color: '#1D3E9C',
@@ -93,7 +93,7 @@ const SECTION: CSSProperties = {
     margin: '4px 0 2px',
 };
 
-const GRILLE = (colonnes: string): CSSProperties => ({
+export const GRILLE = (colonnes: string): CSSProperties => ({
     display: 'grid',
     gridTemplateColumns: colonnes,
     gap: 12,
