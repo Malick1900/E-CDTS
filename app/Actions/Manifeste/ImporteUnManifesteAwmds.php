@@ -61,8 +61,10 @@ final class ImporteUnManifesteAwmds
                 'depose_par' => $par->id,
             ]);
 
+            $citerne = $escale->citernier();
+
             foreach ($lu->bls as $blLu) {
-                $this->ecrireLeBl($manifeste, $blLu, $escale->sens);
+                $this->ecrireLeBl($manifeste, $blLu, $escale->sens, $citerne);
             }
 
             // Le manifeste est acquis d'un coup : il reçoit son numéro tout de
@@ -81,7 +83,7 @@ final class ImporteUnManifesteAwmds
      * attente. Le lot impose de poser les horodatages à la main — `insert` ne
      * passe pas par le modèle.
      */
-    private function ecrireLeBl(Manifeste $manifeste, BlLu $lu, SensTrafic $sens): void
+    private function ecrireLeBl(Manifeste $manifeste, BlLu $lu, SensTrafic $sens, bool $citerne): void
     {
         // Le bois l'emporte sur la boîte (ADR-0047) : un connaissement de
         // grumes se paie au mètre cube, jamais au forfait conteneur. Le test
@@ -122,6 +124,7 @@ final class ImporteUnManifesteAwmds
                     $lu->conteneurs !== [],
                     $lu->poidsBrutKg,
                     $lu->vehicules,
+                    $citerne,
                 )
                 : $bois)?->value,
         ]);

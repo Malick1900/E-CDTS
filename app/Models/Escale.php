@@ -339,6 +339,19 @@ class Escale extends Model
         return $this->belongsTo(Navire::class);
     }
 
+    /**
+     * Le navire de l'escale est-il un pétrolier / chimiquier ?
+     *
+     * Ce qui voyage hors conteneur sur un citernier est du vrac liquide
+     * (ADR-0053) — c'est le seul indice pour un « REDICOTE EM44 » que sa
+     * désignation ne dit pas liquide. Un navire sans type au référentiel ne
+     * l'est pas : on ne devine pas le type d'un navire.
+     */
+    public function citernier(): bool
+    {
+        return $this->navire?->typeNavire?->code === 'CITE';
+    }
+
     /** @return BelongsTo<Armement, $this> */
     public function armement(): BelongsTo
     {

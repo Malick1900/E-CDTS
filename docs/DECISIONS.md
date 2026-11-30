@@ -20,6 +20,19 @@
 
 ---
 
+## ADR-0053 — Le hors-conteneur se lit comme l'arrêté : par conditionnement, avec le conventionnel pour reste — 2026-11-30
+**Statut :** Acceptée — **complète ADR-0052** (§2 véhicules et §4 vrac liquide amendés) ; **tranche Q21**. Arbitrages du porteur du 2026-11-30.
+**Contexte :** après ADR-0052, il restait 16 connaissements hors conteneur à qualifier à la main sur les 13 manifestes réels : le citernier BITU RIVER (bitume, acide, additif), des marchandises diverses (tôles, fers, condenseurs, matériel de boulangerie, socles en acier), un malt, et trois lots de véhicules. Le porteur a renvoyé au texte : l'arrêté 00187 range ses catégories **par conditionnement** — conteneur, sacherie (« sucre, farine, céréales »), autres emballages, matériel roulant, **autres** marchandises en conventionnel, vrac solide, vrac liquide.
+**Décision :**
+1. **Véhicules : au-delà de 3,5 t par châssis, utilitaire** — pick-up, fourgon et minibus compris. En dessous, tourisme. L'engin reste utilitaire quel que soit son poids. Le poids par châssis passe ainsi de garde-fou (ADR-0052 §2) à règle de classement.
+2. **Vrac liquide** (Q21) : le **bitume** et les **produits chimiques** sont du vrac liquide. Est vrac liquide la part hors conteneur portée par un **citernier** (type `CITE` au référentiel), celle qui nomme le bitume, ou celle qui nomme un liquide en vrac ou sans emballage. **Le liquide conteneurisé se facture au conteneur.** Les autres hydrocarbures restent hors facturation (ADR-0047 §3) et donc à l'humain.
+3. **Le conventionnel est la catégorie résiduelle**, pour un connaissement **sans boîte** : vrac (non liquide) → vrac solide ; denrée de la sacherie en sacs → sacherie, sans mention du conditionnement → à l'humain ; marchandise emballée à l'import → autres emballages ; tout le reste → autres marchandises en conventionnel (tôles, fers, matériel, condenseurs…).
+4. **Jamais de conventionnel d'office** pour une ligne qui parle de véhicules sans pouvoir les compter, une désignation vide, un hydrocarbure, ou un **résidu à côté de boîtes** : le poids du BL comprend celui des boîtes, et le facturer en conventionnel le compterait deux fois.
+**Alternatives écartées :** *une liste de mots pour le conventionnel* — elle laisserait à l'humain chaque matériel nouveau, alors que le texte en fait le reste de la grille ; *le malt en conventionnel* — c'est une céréale de l'arrêté, et sacs (1 102 F/t) ou vrac (1 312 F/t) ne se devinent pas.
+**Conséquences :** sur les 13 manifestes réels, il ne reste que **5 connaissements manuels** : 3 lots de véhicules sans liste de châssis, le malt, une désignation vide. **Le type de navire au référentiel devient porteur** : sans le type `CITE`, l'additif REDICOTE du BITU RIVER, que rien ne dit liquide, part en conventionnel.
+
+---
+
 ## ADR-0052 — Pré-qualifier le hors-conteneur : des règles d'abord, la mémoire ensuite, l'IA plus tard — 2026-11-30
 **Statut :** Acceptée — met en œuvre ADR-0051 ; **nuance ADR-0004** (la mémoire d'apprentissage est différée au dépouillement). Arbitrages du porteur du 2026-11-30.
 **Contexte :** après la pré-qualification des boîtes et du bois, il reste **87 connaissements à qualifier à la main sur 724** dans les 13 manifestes réels (12 %), presque tous hors conteneur : 72 véhicules (deux rouliers), 8 lots de citernier, 4 huiles de palme en vrac, 3 divers. Les véhicules posaient aussi le « trou n°1 » : `Number_of_packages` vaut 0 sur tout roulier, si bien que le tourisme, facturé à l'unité, n'avait pas d'assiette.

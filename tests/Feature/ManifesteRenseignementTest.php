@@ -329,9 +329,9 @@ class ManifesteRenseignementTest extends TestCase
      * Un roulier part qualifié, et ses véhicules comptés (ADR-0052).
      *
      * Le fichier annonce zéro colis partout : le tourisme, facturé à l'unité,
-     * n'avait pas d'assiette. Les châssis listés en tiennent lieu. Ne restent
+     * n'avait pas d'assiette. Les châssis listés en tiennent lieu. Ne reste
      * à la main que ce que le fichier tait : un BL de véhicules sans liste de
-     * châssis, et deux lots qui ne sont pas des véhicules.
+     * châssis.
      */
     public function test_l_import_xml_qualifie_et_compte_les_vehicules_d_un_roulier(): void
     {
@@ -350,10 +350,13 @@ class ManifesteRenseignementTest extends TestCase
         $utilitaires = $bls->where('type_marchandise', TypeMarchandise::VehiculeUtilitaire);
         $this->assertCount(54, $tourisme);
         $this->assertCount(10, $utilitaires);
+        // Les deux lots qui ne sont pas des véhicules entrent dans le
+        // conventionnel ; seul reste le BL de véhicules sans châssis.
         $this->assertSame(
-            ['S329762319', 'S329856487', 'S330082413'],
-            $bls->whereNull('type_marchandise')->pluck('reference')->sort()->values()->all(),
+            ['S329762319', 'S330082413'],
+            $bls->where('type_marchandise', TypeMarchandise::Conventionnel)->pluck('reference')->sort()->values()->all(),
         );
+        $this->assertSame(['S329856487'], $bls->whereNull('type_marchandise')->pluck('reference')->all());
 
         // Le colis déclaré reste ce qu'il est ; le compte vit à côté.
         $this->assertSame(366, (int) $bls->sum('vehicules'));
@@ -375,8 +378,13 @@ class ManifesteRenseignementTest extends TestCase
             'fichier' => $this->fichierXml($escale),
         ]);
 
+        // Le bitume en vrac de la fixture se qualifie (ADR-0053) ; aucune
+        // ligne, en revanche, ne doit recevoir un type de bois.
         foreach ($escale->fresh()->manifeste->bls as $bl) {
-            $this->assertNull($bl->type_marchandise);
+            $this->assertNotContains(
+                $bl->type_marchandise,
+                [TypeMarchandise::BoisConventionnel, TypeMarchandise::BoisConteneurise],
+            );
         }
     }
 

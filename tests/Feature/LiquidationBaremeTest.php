@@ -509,9 +509,11 @@ class LiquidationBaremeTest extends TestCase
             ['VEHICLE YUTONG BUS', 12000, 1, $utilitaire],
             // Un minibus n'est pas un bus.
             ['VEHICLE TOYOTA MINIBUS', 2500, 1, $tourisme],
-            // Le doute ne se propose pas : trop lourd pour un tourisme non
-            // nommé, ou un tourisme dont on ignore le compte.
-            ['VEHICLES ISUZU', 16000, 2, null],
+            // Plus de 3,5 t par châssis : utilitaire, pick-up ou minibus
+            // compris (ADR-0053).
+            ['VEHICLES ISUZU', 16000, 2, $utilitaire],
+            ['VEHICLE TOYOTA COASTER MINIBUS', 4200, 1, $utilitaire],
+            // Sans compte, ni poids unitaire ni assiette : l'humain tranche.
             ['VEHICLES JETOUR DASHING', 59910, null, null],
             // Sans parler de véhicule, un camion n'est qu'un mot : des pneus.
             ['TRUCK TYRES', 5000, null, null],
@@ -519,18 +521,74 @@ class LiquidationBaremeTest extends TestCase
         ];
     }
 
-    public function test_un_liquide_en_vrac_se_reconnait_sauf_s_il_est_un_hydrocarbure(): void
+    public function test_un_liquide_hors_conteneur_est_du_vrac_liquide_sauf_l_hydrocarbure(): void
     {
-        $this->assertSame(TypeMarchandise::VracLiquide, TypeMarchandise::vracLiquideDepuis('CRUDE PALM OIL IN BULK'));
+        $vrac = TypeMarchandise::VracLiquide;
 
-        // Le vrac seul peut être solide ; le liquide seul peut être en fûts.
+        $this->assertSame($vrac, TypeMarchandise::vracLiquideDepuis('CRUDE PALM OIL IN BULK'));
+        // Le bitume et les produits chimiques du BITU RIVER (porteur, 2026-11-30).
+        $this->assertSame($vrac, TypeMarchandise::vracLiquideDepuis('BITUMEN GRADE 50/70'));
+        $this->assertSame($vrac, TypeMarchandise::vracLiquideDepuis('ACIDE CHLORHYDRIQUE 30-32%'));
+        // Rien ne dit l'additif liquide — sauf le citernier qui le porte.
+        $this->assertNull(TypeMarchandise::vracLiquideDepuis('REDICOTE EM44'));
+        $this->assertSame($vrac, TypeMarchandise::vracLiquideDepuis('REDICOTE EM44', citerne: true));
+
+        // Un fût d'huile n'est pas du vrac, et le vrac seul peut être solide.
+        $this->assertNull(TypeMarchandise::vracLiquideDepuis('HUILE MOTEUR EN FUTS'));
         $this->assertNull(TypeMarchandise::vracLiquideDepuis('CLINKER IN BULK'));
-        $this->assertNull(TypeMarchandise::vracLiquideDepuis('ACIDE CHLORHYDRIQUE 30-32%'));
 
-        // Le CGC ne facture pas les hydrocarbures (ADR-0047 §3), et le bitume
-        // attend sa réponse (Q21) : l'humain tranche.
-        $this->assertNull(TypeMarchandise::vracLiquideDepuis('BITUMEN GRADE 50/70 IN BULK'));
-        $this->assertNull(TypeMarchandise::vracLiquideDepuis('GAS OIL IN BULK'));
+        // Le CGC ne facture pas les hydrocarbures (ADR-0047 §3).
+        $this->assertNull(TypeMarchandise::vracLiquideDepuis('GAS OIL IN BULK', citerne: true));
+    }
+
+    /**
+     * Le conventionnel est la catégorie résiduelle de l'arrêté 00187, qui
+     * classe par conditionnement (ADR-0053).
+     */
+    public function test_le_reste_de_l_arrete_se_lit_au_conditionnement(): void
+    {
+        $import = SensTrafic::Import;
+
+        foreach ([
+            ['FATDEAUX DE TOLES EN ACIER,FER A BETON,FER TOR CRANTE', TypeMarchandise::Conventionnel],
+            ['CONDENSEURS EVAPORATIFSECTION BASSIN/SECTION BATTERIE', TypeMarchandise::Conventionnel],
+            ['MATERIEL DE BOULANGERIE,FOUR,PETRIN,ACCESSOIRES', TypeMarchandise::Conventionnel],
+            ['CLINKER IN BULK', TypeMarchandise::VracSolide],
+            ['SUGAR IN BAGS', TypeMarchandise::Sacherie],
+            ['CEMENT IN BAGS', TypeMarchandise::AutresEmballages],
+            // Une céréale sans dire si elle est en sacs ou en vrac.
+            ['MALT SACOFRINA', null],
+        ] as [$description, $attendu]) {
+            $this->assertSame(
+                $attendu,
+                TypeMarchandise::conventionnelDepuis($description, $import),
+                "La description « {$description} » est mal classée.",
+            );
+        }
+
+        // Les autres emballages n'existent qu'à l'import.
+        $this->assertSame(
+            TypeMarchandise::Conventionnel,
+            TypeMarchandise::conventionnelDepuis('CEMENT IN BAGS', SensTrafic::Export),
+        );
+    }
+
+    /** Ce que l'arbitre commun refuse de proposer, quoi qu'il arrive. */
+    public function test_l_arbitre_ne_glisse_jamais_un_doute_en_conventionnel(): void
+    {
+        $import = SensTrafic::Import;
+
+        // Des véhicules qu'on ne sait pas compter restent des véhicules.
+        $this->assertNull(TypeMarchandise::connaissementDepuis('VEHICLES TOYOTA RUSH', $import, false, 10320, null));
+        // L'hydrocarbure non facturé, la désignation vide.
+        $this->assertNull(TypeMarchandise::connaissementDepuis('GASOIL', $import, false, 5000, null));
+        $this->assertNull(TypeMarchandise::connaissementDepuis(null, $import, false, 5000, null));
+        // Un résidu à côté de boîtes : son poids est celui de tout le BL.
+        $this->assertNull(TypeMarchandise::connaissementDepuis('STEEL BOMB BASES', $import, true, 8964, null));
+        $this->assertSame(
+            TypeMarchandise::Conventionnel,
+            TypeMarchandise::connaissementDepuis('STEEL BOMB BASES', $import, false, 8964, null),
+        );
     }
 
     public function test_un_conteneur_refrigere_coute_bien_plus_qu_un_sec(): void

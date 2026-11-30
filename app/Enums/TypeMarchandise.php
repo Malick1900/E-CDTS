@@ -264,11 +264,23 @@ enum TypeMarchandise: string
 
     /**
      * Ce que le système propose pour la part hors conteneur d'un connaissement
-     * — null quand rien ne permet de le proposer sûrement (ADR-0052).
+     * — null quand rien ne permet de le proposer sûrement (ADR-0052, ADR-0053).
      *
      * Un seul arbitre, consulté à l'import comme à l'aperçu : le compte « à
      * qualifier » annoncé avant l'écriture doit être celui qu'on trouvera
-     * après. Le bois passe en tête, puisqu'il l'emporte sur tout (ADR-0047).
+     * après. L'ordre suit celui de l'arrêté 00187, qui classe par
+     * conditionnement :
+     *
+     * 1. le bois, qui l'emporte sur tout à l'export (ADR-0047) ;
+     * 2. le matériel roulant — et une ligne qui parle de véhicules sans qu'on
+     *    sache les classer reste à l'humain, elle ne glisse jamais ailleurs ;
+     * 3. l'hydrocarbure non facturé (ADR-0047 §3) reste à l'humain ;
+     * 4. le vrac liquide ;
+     * 5. sur un connaissement SANS boîte, le reste de l'arrêté : vrac solide,
+     *    sacherie, autres emballages, et « autres marchandises en
+     *    conventionnel » en dernier ressort. Sur un résidu à côté de boîtes,
+     *    on s'abstient : le poids du BL comprend celui des boîtes, et un
+     *    conventionnel posé d'office le facturerait deux fois.
      */
     public static function connaissementDepuis(
         ?string $description,
@@ -276,38 +288,51 @@ enum TypeMarchandise: string
         bool $conteneurise,
         ?int $poidsKg,
         ?int $vehicules,
+        bool $citerne = false,
     ): ?self {
-        return ($sens === SensTrafic::Export ? self::boisDepuis($description, $conteneurise) : null)
-            ?? self::vehiculeDepuis($description, $poidsKg, $vehicules)
-            ?? self::vracLiquideDepuis($description);
+        $bois = $sens === SensTrafic::Export ? self::boisDepuis($description, $conteneurise) : null;
+
+        if ($bois !== null) {
+            return $bois;
+        }
+
+        if (self::parleDeVehicules($description, $vehicules)) {
+            return self::vehiculeDepuis($description, $poidsKg, $vehicules);
+        }
+
+        if ($description === null || trim($description) === '' || self::estHydrocarbure($description)) {
+            return null;
+        }
+
+        return self::vracLiquideDepuis($description, $citerne)
+            ?? ($conteneurise ? null : self::conventionnelDepuis($description, $sens));
     }
 
     /**
-     * Tourisme ou utilitaire — **par nature, jamais par poids** (GLOSSARY.md,
-     * porteur du 2026-11-30).
+     * Tourisme ou utilitaire — par nature d'abord (GLOSSARY.md, porteur du
+     * 2026-11-30).
      *
      * Tourisme : berline, SUV, citadine, pick-up, fourgon, minibus. Utilitaire :
      * bus entier, camion, engin de chantier ou de manutention — un
-     * mini-compacteur de 1,5 t reste un engin. Le seuil de 5 t un temps évoqué
-     * ne figure pas dans l'arrêté 00187 et a été abandonné.
+     * mini-compacteur de 1,5 t reste un engin. Et **tout véhicule de plus de
+     * 3,5 t par châssis est un utilitaire**, pick-up ou minibus compris
+     * (ADR-0053).
      *
      * Ne se prononce que sur une ligne qui **parle de véhicules** (le mot, ou
      * des châssis listés) : sans ce contexte, « TRUCK TYRES » ferait d'un lot de
      * pneus un camion. Puis, dans l'ordre :
      *
      * 1. un engin nommé → utilitaire, quel que soit le poids ;
-     * 2. un pick-up, fourgon ou minibus nommé → tourisme (« PICK UP TRUCK »
-     *    ne doit pas tomber en camion) ;
-     * 3. un camion ou un bus nommé → utilitaire ;
-     * 4. sinon tourisme — à deux conditions. Le compte doit être connu, puisque
-     *    le tourisme se facture à l'unité. Et le poids par châssis ne doit pas
-     *    dépasser 3,5 t : ce n'est pas une règle de classement mais un
-     *    garde-fou — un « VEHICLES ISUZU » de 8 t pièce est sans doute un
-     *    camion, et l'on ne propose pas ce dont on doute.
+     * 2. un camion ou un bus nommé → utilitaire — sauf s'il est un pick-up,
+     *    un fourgon ou un minibus (« PICK UP TRUCK » n'est pas un camion) ;
+     * 3. sinon le poids par châssis tranche : plus de 3,5 t → utilitaire,
+     *    sinon tourisme. Il faut donc le compte des véhicules — sans lui, ni
+     *    le poids unitaire ni l'assiette du tourisme n'existent, et la ligne
+     *    reste à qualifier.
      */
     public static function vehiculeDepuis(?string $description, ?int $poidsKg, ?int $vehicules): ?self
     {
-        if ($vehicules === null && ! self::porte($description, ['VEHICLE', 'VEHICULE', 'VÉHICULE'], court: 0)) {
+        if (! self::parleDeVehicules($description, $vehicules)) {
             return null;
         }
 
@@ -323,11 +348,9 @@ enum TypeMarchandise: string
             return self::VehiculeUtilitaire;
         }
 
-        if (self::porte($description, ['PICK UP', 'PICK-UP', 'PICKUP', 'MINIBUS', 'MINI BUS', 'FOURGON', 'VAN'], court: 4)) {
-            return $vehicules === null ? null : self::VehiculeTourisme;
-        }
+        $leger = self::porte($description, ['PICK UP', 'PICK-UP', 'PICKUP', 'MINIBUS', 'MINI BUS', 'FOURGON', 'VAN'], court: 4);
 
-        if (self::porte($description, ['CAMION', 'TRUCK', 'BUS', 'AUTOCAR', 'TRACTEUR', 'TRACTOR', 'REMORQUE', 'TRAILER', 'TIPPER'], court: 4)) {
+        if (! $leger && self::porte($description, ['CAMION', 'TRUCK', 'BUS', 'AUTOCAR', 'TRACTEUR', 'TRACTOR', 'REMORQUE', 'TRAILER', 'TIPPER'], court: 4)) {
             return self::VehiculeUtilitaire;
         }
 
@@ -335,30 +358,102 @@ enum TypeMarchandise: string
             return null;
         }
 
-        return $poidsKg !== null && $poidsKg / $vehicules > 3500 ? null : self::VehiculeTourisme;
+        return $poidsKg !== null && $poidsKg / $vehicules > 3500
+            ? self::VehiculeUtilitaire
+            : self::VehiculeTourisme;
     }
 
     /**
-     * Un liquide en vrac — l'huile de palme d'un MT DOLPHIN, une mélasse.
+     * Un liquide en vrac — l'huile de palme d'un MT DOLPHIN, le bitume et les
+     * produits chimiques d'un BITU RIVER (porteur, 2026-11-30).
      *
-     * Il faut les deux mots, le vrac et le liquide : « IN BULK » seul peut
-     * être un clinker. Et **jamais un hydrocarbure** : le CGC ne les facture
-     * pas (ADR-0047 §3), et le bitume attend sa réponse (Q21) — ces lignes
-     * restent à l'humain plutôt que de partir en vrac liquide facturé.
+     * Trois façons de le reconnaître : le navire est un **citernier**, la
+     * désignation nomme le **bitume**, ou elle nomme un **liquide** avec la
+     * mention du vrac ou sans emballage (un fût d'huile n'est pas du vrac).
+     * Jamais un hydrocarbure non facturé (ADR-0047 §3) : le gasoil reste à
+     * l'humain plutôt que de partir en vrac liquide facturé.
+     *
+     * Le liquide en conteneur n'arrive pas ici : la boîte se facture au
+     * forfait du conteneur.
      */
-    public static function vracLiquideDepuis(?string $description): ?self
+    public static function vracLiquideDepuis(?string $description, bool $citerne = false): ?self
     {
-        $hydrocarbures = [
-            'BITUM', 'GASOIL', 'GAS OIL', 'DIESEL', 'FUEL', 'ESSENCE', 'GASOLINE', 'PETROL',
-            'PÉTROL', 'KEROSENE', 'KÉROSÈNE', 'JET A1', 'NAPHT', 'LPG', 'GPL', 'BUTANE',
-            'PROPANE', 'HYDROCARBURE', 'CRUDE OIL',
-        ];
+        if ($description === null || trim($description) === '' || self::estHydrocarbure($description)) {
+            return null;
+        }
 
-        return self::porte($description, ['BULK', 'VRAC'], court: 4)
-            && self::porte($description, ['OIL', 'HUILE', 'ACIDE', 'ACID', 'LIQUID', 'LIQUIDE', 'MOLASS', 'MELASSE', 'MÉLASSE'], court: 4)
-            && ! self::porte($description, $hydrocarbures, court: 4)
+        $liquide = self::porte($description, ['OIL', 'HUILE', 'ACIDE', 'ACID', 'LIQUID', 'LIQUIDE', 'MOLASS', 'MELASSE', 'MÉLASSE'], court: 4);
+
+        return $citerne
+            || self::porte($description, ['BITUM'], court: 0)
+            || ($liquide && (self::porte($description, ['BULK', 'VRAC'], court: 4) || ! self::porteUnEmballage($description)))
             ? self::VracLiquide
             : null;
+    }
+
+    /**
+     * Le reste de l'arrêté 00187, pour un connaissement sans boîte.
+     *
+     * L'arrêté range le conventionnel par conditionnement, et « autres
+     * marchandises en conventionnel » y est la catégorie résiduelle : ce qui
+     * n'est ni en sacs de denrées, ni sous autre emballage, ni en vrac. Tôles,
+     * fers, matériel, condenseurs y entrent (porteur, 2026-11-30).
+     *
+     * - le **vrac** (le liquide est déjà sorti) → vrac solide ;
+     * - les **denrées de la sacherie** — sucre, farine, céréales, la liste de
+     *   l'arrêté — en sacs → sacherie ; sans dire comment elles voyagent → à
+     *   l'humain, car sacs ou vrac, le texte ne le dit pas ;
+     * - à l'import, une marchandise **emballée** (sacs, cartons, fûts,
+     *   palettes…) → autres emballages, catégorie qui n'existe qu'à l'import ;
+     * - tout le reste → autres marchandises en conventionnel.
+     */
+    public static function conventionnelDepuis(string $description, SensTrafic $sens): ?self
+    {
+        if (self::porte($description, ['BULK', 'VRAC'], court: 4)) {
+            return self::VracSolide;
+        }
+
+        $denrees = [
+            'SUCRE', 'SUGAR', 'FARINE', 'FLOUR', 'RIZ', 'RICE', 'BLE', 'WHEAT', 'MAIS',
+            'MAIZE', 'CORN', 'MALT', 'ORGE', 'BARLEY', 'CEREAL', 'CÉRÉAL',
+        ];
+
+        if (self::porte($description, $denrees, court: 4)) {
+            return self::porte($description, ['BAG', 'BAGS', 'SAC', 'SACS', 'SACKS', 'SACHERIE'], court: 4)
+                ? self::Sacherie
+                : null;
+        }
+
+        if ($sens === SensTrafic::Import && self::porteUnEmballage($description)) {
+            return self::AutresEmballages;
+        }
+
+        return self::Conventionnel;
+    }
+
+    /** La ligne parle-t-elle de véhicules — par le mot, ou par des châssis listés ? */
+    private static function parleDeVehicules(?string $description, ?int $vehicules): bool
+    {
+        return $vehicules !== null || self::porte($description, ['VEHICLE', 'VEHICULE', 'VÉHICULE'], court: 0);
+    }
+
+    /** Un hydrocarbure, que le CGC ne facture pas (ADR-0047 §3) — le bitume excepté. */
+    private static function estHydrocarbure(string $description): bool
+    {
+        return self::porte($description, [
+            'GASOIL', 'GAS OIL', 'DIESEL', 'FUEL', 'ESSENCE', 'GASOLINE', 'PETROL', 'PÉTROL',
+            'KEROSENE', 'KÉROSÈNE', 'JET A1', 'NAPHT', 'LPG', 'GPL', 'BUTANE', 'PROPANE',
+            'HYDROCARBURE', 'CRUDE OIL',
+        ], court: 4);
+    }
+
+    /** La marchandise voyage-t-elle sous un emballage — sacs, cartons, fûts, palettes ? */
+    private static function porteUnEmballage(string $description): bool
+    {
+        return self::porte($description, [
+            'BAG', 'BAGS', 'SACS', 'SACKS', 'CARTON', 'CTNS', 'CASE', 'CASES', 'CAISSE',
+            'CRATE', 'DRUM', 'DRUMS', 'FUT', 'FUTS', 'FÛT', 'PALLET', 'PALETTE', 'BALE', 'BALES',
+        ], court: 4);
     }
 
     /**
