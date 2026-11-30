@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Actions\Liquidation\LiquideLeManifeste;
 use App\Enums\EtapeDossier;
 use App\Enums\EtatManifeste;
 use App\Enums\ModeSaisieManifeste;
@@ -384,6 +385,17 @@ class ManifesteRenseignementTest extends TestCase
         $muet->update(['volume_m3' => 0]);
         $url = "/dossiers/{$escale->id}/manifeste/connaissements";
 
+        // Typé bois, mais sans volume : la ligne reste à qualifier, et la
+        // transmission est bloquée tant que le consignataire ne l'a pas dit.
+        // Le bois ne se facture jamais au poids (ADR-0047).
+        // (L'autre ligne à qualifier est le BL sans désignation de la fixture.)
+        $avant = app(LiquideLeManifeste::class)->handle($escale->fresh()->manifeste);
+        $this->assertSame(2, $avant['totaux']->aQualifier);
+        $this->assertNotEmpty($escale->fresh()->manifeste->obstaclesALaTransmission(
+            $avant['totaux']->aQualifier,
+            $avant['totaux']->lignes,
+        ));
+
         $this->actingAs($this->agent)
             ->patch("{$url}/{$muet->id}/volume", ['volume_m3' => 0])
             ->assertSessionHasErrors('volume_m3');
@@ -395,6 +407,7 @@ class ManifesteRenseignementTest extends TestCase
         $muet->refresh();
         $this->assertSame('46.100', $muet->volume_m3);
         $this->assertTrue($muet->volume_saisi);
+        $this->assertSame(1, app(LiquideLeManifeste::class)->handle($escale->fresh()->manifeste)['totaux']->aQualifier);
 
         // Un volume que le fichier donne n'est pas à la main du déclarant.
         $this->actingAs($this->agent)
