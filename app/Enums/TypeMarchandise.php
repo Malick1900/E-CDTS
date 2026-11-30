@@ -263,6 +263,105 @@ enum TypeMarchandise: string
     }
 
     /**
+     * Ce que le système propose pour la part hors conteneur d'un connaissement
+     * — null quand rien ne permet de le proposer sûrement (ADR-0052).
+     *
+     * Un seul arbitre, consulté à l'import comme à l'aperçu : le compte « à
+     * qualifier » annoncé avant l'écriture doit être celui qu'on trouvera
+     * après. Le bois passe en tête, puisqu'il l'emporte sur tout (ADR-0047).
+     */
+    public static function connaissementDepuis(
+        ?string $description,
+        SensTrafic $sens,
+        bool $conteneurise,
+        ?int $poidsKg,
+        ?int $vehicules,
+    ): ?self {
+        return ($sens === SensTrafic::Export ? self::boisDepuis($description, $conteneurise) : null)
+            ?? self::vehiculeDepuis($description, $poidsKg, $vehicules)
+            ?? self::vracLiquideDepuis($description);
+    }
+
+    /**
+     * Tourisme ou utilitaire — **par nature, jamais par poids** (GLOSSARY.md,
+     * porteur du 2026-11-30).
+     *
+     * Tourisme : berline, SUV, citadine, pick-up, fourgon, minibus. Utilitaire :
+     * bus entier, camion, engin de chantier ou de manutention — un
+     * mini-compacteur de 1,5 t reste un engin. Le seuil de 5 t un temps évoqué
+     * ne figure pas dans l'arrêté 00187 et a été abandonné.
+     *
+     * Ne se prononce que sur une ligne qui **parle de véhicules** (le mot, ou
+     * des châssis listés) : sans ce contexte, « TRUCK TYRES » ferait d'un lot de
+     * pneus un camion. Puis, dans l'ordre :
+     *
+     * 1. un engin nommé → utilitaire, quel que soit le poids ;
+     * 2. un pick-up, fourgon ou minibus nommé → tourisme (« PICK UP TRUCK »
+     *    ne doit pas tomber en camion) ;
+     * 3. un camion ou un bus nommé → utilitaire ;
+     * 4. sinon tourisme — à deux conditions. Le compte doit être connu, puisque
+     *    le tourisme se facture à l'unité. Et le poids par châssis ne doit pas
+     *    dépasser 3,5 t : ce n'est pas une règle de classement mais un
+     *    garde-fou — un « VEHICLES ISUZU » de 8 t pièce est sans doute un
+     *    camion, et l'on ne propose pas ce dont on doute.
+     */
+    public static function vehiculeDepuis(?string $description, ?int $poidsKg, ?int $vehicules): ?self
+    {
+        if ($vehicules === null && ! self::porte($description, ['VEHICLE', 'VEHICULE', 'VÉHICULE'], court: 0)) {
+            return null;
+        }
+
+        $engins = [
+            'CATERPILLAR', 'KOMATSU', 'ZOOMLION', 'LIEBHERR', 'XCMG', 'SANY', 'JCB', 'BOBCAT',
+            'EXCAVAT', 'PELLE', 'GRUE', 'CRANE', 'LOADER', 'CHARGEUSE', 'BACKHOE',
+            'TRACTOPELLE', 'BULLDOZER', 'NIVELEUSE', 'GRADER', 'COMPACT', 'FORKLIFT',
+            'CHARIOT', 'TELESCOPIQUE', 'TÉLESCOPIQUE',
+        ];
+
+        if (self::porte($description, $engins, court: 4)
+            || preg_match('/\bPC\s?\d{3}/u', mb_strtoupper((string) $description)) === 1) {
+            return self::VehiculeUtilitaire;
+        }
+
+        if (self::porte($description, ['PICK UP', 'PICK-UP', 'PICKUP', 'MINIBUS', 'MINI BUS', 'FOURGON', 'VAN'], court: 4)) {
+            return $vehicules === null ? null : self::VehiculeTourisme;
+        }
+
+        if (self::porte($description, ['CAMION', 'TRUCK', 'BUS', 'AUTOCAR', 'TRACTEUR', 'TRACTOR', 'REMORQUE', 'TRAILER', 'TIPPER'], court: 4)) {
+            return self::VehiculeUtilitaire;
+        }
+
+        if ($vehicules === null || $vehicules === 0) {
+            return null;
+        }
+
+        return $poidsKg !== null && $poidsKg / $vehicules > 3500 ? null : self::VehiculeTourisme;
+    }
+
+    /**
+     * Un liquide en vrac — l'huile de palme d'un MT DOLPHIN, une mélasse.
+     *
+     * Il faut les deux mots, le vrac et le liquide : « IN BULK » seul peut
+     * être un clinker. Et **jamais un hydrocarbure** : le CGC ne les facture
+     * pas (ADR-0047 §3), et le bitume attend sa réponse (Q21) — ces lignes
+     * restent à l'humain plutôt que de partir en vrac liquide facturé.
+     */
+    public static function vracLiquideDepuis(?string $description): ?self
+    {
+        $hydrocarbures = [
+            'BITUM', 'GASOIL', 'GAS OIL', 'DIESEL', 'FUEL', 'ESSENCE', 'GASOLINE', 'PETROL',
+            'PÉTROL', 'KEROSENE', 'KÉROSÈNE', 'JET A1', 'NAPHT', 'LPG', 'GPL', 'BUTANE',
+            'PROPANE', 'HYDROCARBURE', 'CRUDE OIL',
+        ];
+
+        return self::porte($description, ['BULK', 'VRAC'], court: 4)
+            && self::porte($description, ['OIL', 'HUILE', 'ACIDE', 'ACID', 'LIQUID', 'LIQUIDE', 'MOLASS', 'MELASSE', 'MÉLASSE'], court: 4)
+            && ! self::porte($description, $hydrocarbures, court: 4)
+            ? self::VracLiquide
+            : null;
+    }
+
+    /**
      * La description porte-t-elle l'un de ces mots ?
      *
      * Le bornage est toute la subtilité, et il est asymétrique : tous les

@@ -20,6 +20,21 @@
 
 ---
 
+## ADR-0052 — Pré-qualifier le hors-conteneur : des règles d'abord, la mémoire ensuite, l'IA plus tard — 2026-11-30
+**Statut :** Acceptée — met en œuvre ADR-0051 ; **nuance ADR-0004** (la mémoire d'apprentissage est différée au dépouillement). Arbitrages du porteur du 2026-11-30.
+**Contexte :** après la pré-qualification des boîtes et du bois, il reste **87 connaissements à qualifier à la main sur 724** dans les 13 manifestes réels (12 %), presque tous hors conteneur : 72 véhicules (deux rouliers), 8 lots de citernier, 4 huiles de palme en vrac, 3 divers. Les véhicules posaient aussi le « trou n°1 » : `Number_of_packages` vaut 0 sur tout roulier, si bien que le tourisme, facturé à l'unité, n'avait pas d'assiette.
+**Décision :**
+1. **Une cascade, du plus sûr au plus coûteux** : règles fixes → mémoire des qualifications validées → IA → humain. Chaque étage ne propose que ce qu'il sait proposer sûrement ; ce qui est proposé avec confiance est **pré-rempli** comme les boîtes, et le consignataire valide d'un geste.
+2. **Véhicules : classement par nature, jamais par poids** (GLOSSARY.md). Tourisme = berline, SUV, citadine, pick-up, fourgon, minibus ; utilitaire = bus entier, camion, engin de chantier ou de manutention — un mini-compacteur de 1,5 t reste un engin. Le poids par châssis ne sert que de **garde-fou** : un véhicule non nommé de plus de 3,5 t n'est pas proposé tourisme, il reste à qualifier.
+3. **Le nombre de véhicules se lit dans les numéros de châssis** de la description, et se range dans une colonne à part (`manifeste_bls.vehicules`) : le compte de colis déclaré reste intact et visible. Pas de liste de châssis, pas de compte — et un tourisme sans compte reste à qualifier.
+4. **Vrac liquide** : « BULK / VRAC » et un mot de liquide, sauf hydrocarbure (ADR-0047 §3 : non facturé ; le bitume attend Q21).
+5. **Pas d'IA dans cette version.** Une fois le pick-up classé tourisme, les véhicules n'en ont plus besoin, et l'envoi des descriptions à une API externe demanderait l'accord du CGC sur la confidentialité.
+6. **La mémoire attend le dépouillement** : elle n'apprendra que des PV validés par le CGC, pour ne pas retenir les erreurs de déclaration.
+**Alternatives écartées :** *seuil de 5 t entre tourisme et utilitaire* — introuvable dans l'arrêté 00187 et abandonné par le porteur ; *IA dès maintenant* — inutile pour les véhicules, et bloquée par la question de confidentialité ; *remplacer les colis par le compte de châssis* — effacerait ce que le déclarant a écrit.
+**Conséquences :** sur l'échantillon, les 67 connaissements de véhicules dont les châssis sont listés se pré-qualifient. Restent à la main les véhicules sans liste de châssis, le citernier sans mention de vrac, et les marchandises diverses jusqu'à ce que la mémoire les apprenne.
+
+---
+
 ## ADR-0051 — À l'import XML, la machine propose tout ce qu'elle peut : l'intervention manuelle est l'exception — 2026-11-30
 **Statut :** Acceptée — **remplace ADR-0038**, **consacre ADR-0045 §6**. Arbitrage du porteur du 2026-11-30.
 **Contexte :** deux décisions se contredisaient. ADR-0038 (26/08) interdisait de deviner sec ou frigo d'après la description et voulait l'état « à déterminer » ; elle écartait même le défaut « sec ». ADR-0045 §6 (27/08), et le code depuis `5ddfc56`, font l'inverse : la boîte est pré-qualifiée par la taille du fichier et par le froid lu dans les mots de la description (`sentLeFroid()`). Sans mot de froid, elle est proposée **sèche**. La contradiction n'avait jamais été actée.

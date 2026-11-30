@@ -206,6 +206,8 @@ export type LigneManifeste = {
     poidsKg: number | null;
     volumeM3: number | null;
     colis: number | null;
+    /** Véhicules comptés sur les châssis de la désignation — le roulier annonce zéro colis. */
+    vehicules: number | null;
     /** La qualification, nulle tant que personne n'a dit ce que c'était. */
     type: string | null;
     /** En francs CFA — nul tant que la ligne n'a ni type ni assiette. */

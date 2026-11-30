@@ -654,9 +654,11 @@ export default function ManifesteTableauEcran({
                                     <td style={nombre}>
                                         <Assiette
                                             valeur={
-                                                l.colis === null
-                                                    ? null
-                                                    : formatNombre(l.colis)
+                                                l.vehicules !== null
+                                                    ? `${formatNombre(l.vehicules)} véh.`
+                                                    : l.colis === null
+                                                      ? null
+                                                      : formatNombre(l.colis)
                                             }
                                         />
                                     </td>

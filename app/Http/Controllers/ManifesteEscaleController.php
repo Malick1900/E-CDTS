@@ -326,6 +326,7 @@ class ManifesteEscaleController extends Controller
             'poidsKg' => $l->poidsKg,
             'volumeM3' => $l->volumeM3,
             'colis' => $l->colis,
+            'vehicules' => $l->vehicules,
             'type' => $l->type?->value,
             'montant' => $l->liquidation?->montant,
             'reference' => $l->liquidation?->reference,

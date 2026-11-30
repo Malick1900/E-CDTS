@@ -468,6 +468,71 @@ class LiquidationBaremeTest extends TestCase
         $this->assertNull(TypeMarchandise::boisDepuis(null, conteneurise: false));
     }
 
+    /**
+     * Tourisme ou utilitaire, par nature et jamais par poids (ADR-0052).
+     *
+     * Les désignations viennent des rouliers réels GRANDE ARGENTINA et
+     * OLYMPIAN HIGHWAY, avec leur poids et leur compte de châssis.
+     */
+    public function test_un_vehicule_se_classe_par_sa_nature(): void
+    {
+        foreach (self::vehicules() as [$description, $poidsKg, $vehicules, $attendu]) {
+            $this->assertSame(
+                $attendu,
+                TypeMarchandise::vehiculeDepuis($description, $poidsKg, $vehicules),
+                "La description « {$description} » est mal classée.",
+            );
+        }
+    }
+
+    /** @return list<array{string, ?int, ?int, ?TypeMarchandise}> */
+    private static function vehicules(): array
+    {
+        $tourisme = TypeMarchandise::VehiculeTourisme;
+        $utilitaire = TypeMarchandise::VehiculeUtilitaire;
+
+        return [
+            // Berlines, SUV, et le pick-up qui en est (porteur, 2026-11-30).
+            ['VEHICLE TOYOTA YARIS', 1250, 1, $tourisme],
+            ['VEHICLES TOYOTA RAV 4 BASIC', 6900, 6, $tourisme],
+            ['VEHICLE MITSUBISHI L200', 55950, 29, $tourisme],
+            ['VEHICLE TOYOTA HIACE', 1970, 1, $tourisme],
+            ['PICK UP TRUCK TOYOTA HILUX', 2000, 1, $tourisme],
+            // Le modèle tu, mais deux tonnes par châssis : rien d'un camion.
+            ['VEHICLES TOYOTA', 143286, 70, $tourisme],
+            // L'engin l'est quel que soit son poids — même 1,5 t.
+            ['VEHICLE CATERPILLAR CB1', 3080, 2, $utilitaire],
+            ['VEHICLE PC210 LC', 46200, 2, $utilitaire],
+            ['VEHICLE CHARIOT TELESCOPIQUE 02 FEUX AVANT', 13315, 1, $utilitaire],
+            ['02 UNITS CATERPILLAR 330 GC', 77660, 3, $utilitaire],
+            ['VEHICLE ISUZU TRUCK', 9000, 1, $utilitaire],
+            ['VEHICLE YUTONG BUS', 12000, 1, $utilitaire],
+            // Un minibus n'est pas un bus.
+            ['VEHICLE TOYOTA MINIBUS', 2500, 1, $tourisme],
+            // Le doute ne se propose pas : trop lourd pour un tourisme non
+            // nommé, ou un tourisme dont on ignore le compte.
+            ['VEHICLES ISUZU', 16000, 2, null],
+            ['VEHICLES JETOUR DASHING', 59910, null, null],
+            // Sans parler de véhicule, un camion n'est qu'un mot : des pneus.
+            ['TRUCK TYRES', 5000, null, null],
+            ['STEEL BOMB BASES', 8964, null, null],
+        ];
+    }
+
+    public function test_un_liquide_en_vrac_se_reconnait_sauf_s_il_est_un_hydrocarbure(): void
+    {
+        $this->assertSame(TypeMarchandise::VracLiquide, TypeMarchandise::vracLiquideDepuis('CRUDE PALM OIL IN BULK'));
+
+        // Le vrac seul peut être solide ; le liquide seul peut être en fûts.
+        $this->assertNull(TypeMarchandise::vracLiquideDepuis('CLINKER IN BULK'));
+        $this->assertNull(TypeMarchandise::vracLiquideDepuis('ACIDE CHLORHYDRIQUE 30-32%'));
+
+        // Le CGC ne facture pas les hydrocarbures (ADR-0047 §3), et le bitume
+        // attend sa réponse (Q21) : l'humain tranche.
+        $this->assertNull(TypeMarchandise::vracLiquideDepuis('BITUMEN GRADE 50/70 IN BULK'));
+        $this->assertNull(TypeMarchandise::vracLiquideDepuis('GAS OIL IN BULK'));
+    }
+
     public function test_un_conteneur_refrigere_coute_bien_plus_qu_un_sec(): void
     {
         $sec = $this->liquide->handle(

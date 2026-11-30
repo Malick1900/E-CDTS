@@ -34,6 +34,7 @@ use Illuminate\Support\Carbon;
  * @property int|null $poids_brut_kg
  * @property string|null $volume_m3
  * @property int|null $colis
+ * @property int|null $vehicules
  * @property int $conteneurs_annonces
  * @property bool $hors_conteneur
  * @property TypeMarchandise|null $type_marchandise
@@ -57,6 +58,7 @@ use Illuminate\Support\Carbon;
     'poids_brut_kg',
     'volume_m3',
     'colis',
+    'vehicules',
     'conteneurs_annonces',
     'hors_conteneur',
     'type_marchandise',
@@ -72,6 +74,7 @@ class ManifesteBl extends Model
             'poids_brut_kg' => 'integer',
             'volume_m3' => 'decimal:3',
             'colis' => 'integer',
+            'vehicules' => 'integer',
             'conteneurs_annonces' => 'integer',
             'hors_conteneur' => 'boolean',
             'type_marchandise' => TypeMarchandise::class,

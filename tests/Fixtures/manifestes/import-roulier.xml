@@ -1,0 +1,2844 @@
+
+<Awmds>
+<General_segment>
+<General_segment_id>
+<Customs_office_code>OW110</Customs_office_code>
+<Voyage_number>GAR0526</Voyage_number>
+<Date_of_departure>2026-09-02</Date_of_departure>
+<Date_of_arrival>2026-09-06</Date_of_arrival>
+</General_segment_id>
+<Totals_segment>
+<Total_number_of_bols>67</Total_number_of_bols>
+<Total_number_of_packages>0</Total_number_of_packages>
+<Total_number_of_containers>0</Total_number_of_containers>
+<Total_gross_mass>1273625</Total_gross_mass>
+</Totals_segment>
+<Transport_information>
+<Carrier>
+<Carrier_code>790851C</Carrier_code>
+<Carrier_name>AGL LIBREVILLE</Carrier_name>
+</Carrier>
+<Mode_of_transport_code>10</Mode_of_transport_code>
+<Identity_of_transporter>GRANDE ARGENTINA</Identity_of_transporter>
+<Nationality_of_transporter_code>MT</Nationality_of_transporter_code>
+</Transport_information>
+<Load_unload_place>
+<Place_of_departure_code>TGLFW</Place_of_departure_code>
+<Place_of_destination_code>GALBV</Place_of_destination_code>
+</Load_unload_place>
+</General_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329794478</Bol_reference>
+<Line_number>54</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>SNDKR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>TRACTAFRIC EQUIPMENT GABON</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>TRACTAFRIC EQUIPMENT GABON</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>65720</Gross_mass>
+<Shipping_marks>BIETC:0675446</Shipping_marks>
+<Goods_description>VEHICLES CATERPILLAR HYDRAULICEXCAVATORCHASSIS:JT30650/JT30651</Goods_description>
+<Volume_in_cubic_meters>272.862</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329856487</Bol_reference>
+<Line_number>55</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>SNDKR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI SENEGAL DAKAR</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>LUXURY CARS</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>LUXURY CARS</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>59910</Gross_mass>
+<Shipping_marks>BIETC:0679931</Shipping_marks>
+<Goods_description>VEHICLES JETOUR DASHINGVEHICLES MITSUBISHI MONTERO SPORTCHASSIS:</Goods_description>
+<Volume_in_cubic_meters>457.135</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329857490</Bol_reference>
+<Line_number>56</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>SNDKR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI SENEGAL</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>MR SOW ABDOULAYE</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>MR SOW ABDOULAYE</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>4768</Gross_mass>
+<Shipping_marks>BIETC:0675070</Shipping_marks>
+<Goods_description>VEHICLES TOYOTA FORTUNER/KIASPORTAGECHASSIS:117523/124849/262876</Goods_description>
+<Volume_in_cubic_meters>44.430</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329894190</Bol_reference>
+<Line_number>57</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>SNDKR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI SENEGAL</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>FRIEDLANDER GABON</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>FRIEDLANDER GABON</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>13315</Gross_mass>
+<Shipping_marks></Shipping_marks>
+<Goods_description>VEHICLE CHARIOT TELESCOPIQUE  02 FEUX AVANT,01 LOT D'ESSUIE GLACE,01 LOT DE RETROVISEUR DROIT/GAUCHEDOUBLE CLE,SACOCHE OUTILLAGE,CHASSIS:E12554</Goods_description>
+<Volume_in_cubic_meters>60.750</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S330224410</Bol_reference>
+<Line_number>58</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>SNDKR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>AMS MIDDLE EAST FZE OFFICE</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>TOYOTA GABON</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>TOYOTA GABON</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>34902</Gross_mass>
+<Shipping_marks>BIETC:0687462</Shipping_marks>
+<Goods_description>VEHICLES TOYOTACHASSIS:996148/996171/996166/996163996165/996149/996189/996205/996206/996199/996200/996188/996186/996185/996180/996177/996158/996151</Goods_description>
+<Volume_in_cubic_meters>322.704</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329794901</Bol_reference>
+<Line_number>59</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>TGLFW</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI TOGO SA</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>SUMMA INSAAT VE TICARET GABON</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>SUMMA INSAAT VE TICARET GABON</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>125000</Gross_mass>
+<Shipping_marks>BIETC:0681748</Shipping_marks>
+<Goods_description>VEHICLE ZOOMLION TERRAIN CRANECHASSIS:ZRT13000028/ZRT13000029</Goods_description>
+<Volume_in_cubic_meters>414.524</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329835274</Bol_reference>
+<Line_number>60</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>TGLFW</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>TOYOTA GIBRALTAR STOCKHOLDINGS</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>PROGRAMME DES NATIONS UNIES POUR LE</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>PROGRAMME DES NATIONS UNIES POUR LE</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>2597</Gross_mass>
+<Shipping_marks>BIETC:0686701</Shipping_marks>
+<Goods_description>VEHICLE TOYOTA LAND CRUISER 300CHASSIS:4145766</Goods_description>
+<Volume_in_cubic_meters>19.501</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329879694</Bol_reference>
+<Line_number>61</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>TGLFW</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>MARINE TRANSPORT LOGISTICS INC</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>MR AKA STEPHANE ATCHE</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>MR AKA STEPHANE ATCHE</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>1686</Gross_mass>
+<Shipping_marks></Shipping_marks>
+<Goods_description>VEHICLE HYNDAI SANTA FECHASSIS:PH593467</Goods_description>
+<Volume_in_cubic_meters>14.333</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329396153</Bol_reference>
+<Line_number>1</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>ONG CONVIVIALITE FORTE</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>ONG CONVIVIALITE FORTE</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>2486</Gross_mass>
+<Shipping_marks>BIETC:0677931</Shipping_marks>
+<Goods_description>VEHICLES TOYOTA YARIS/JAGUAR XJCHASSIS:010864/XC23900</Goods_description>
+<Volume_in_cubic_meters>22.385</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329456766</Bol_reference>
+<Line_number>2</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>MR NGOUH OUSSENI</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>MR NGOUH OUSSENI</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>960</Gross_mass>
+<Shipping_marks>BIETC:0678730</Shipping_marks>
+<Goods_description>VEHICLE SUZUKI BALENOCHASSIS:217089</Goods_description>
+<Volume_in_cubic_meters>9.937</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329538590</Bol_reference>
+<Line_number>3</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>MR MFONGANG RODRIGUE</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>MR MFONGANG RODRIGUE</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>1250</Gross_mass>
+<Shipping_marks>BIETC:0681001</Shipping_marks>
+<Goods_description>VEHICLE TOYOTA YARISCHASSIS:080928</Goods_description>
+<Volume_in_cubic_meters>9.014</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329638829</Bol_reference>
+<Line_number>4</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>MR NJIKAMKI ISSAH MOUSTAPHA</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>MR NJIKAMKI ISSAH MOUSTAPHA</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>1250</Gross_mass>
+<Shipping_marks>BIETC:0681000</Shipping_marks>
+<Goods_description>VEHICLE TOYOTA YARISCHASSIS:004854</Goods_description>
+<Volume_in_cubic_meters>9.014</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329689808</Bol_reference>
+<Line_number>5</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>SOCIETE DE DISTRIBUTION DE TRAVAUX</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>SOCIETE DE DISTRIBUTION DE TRAVAUX</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>6815</Gross_mass>
+<Shipping_marks>BIETC:676842</Shipping_marks>
+<Goods_description>VEHICLES DUSTER OROCHCHASSIS:605689/605691/605693/605692605690</Goods_description>
+<Volume_in_cubic_meters>72.235</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329689810</Bol_reference>
+<Line_number>6</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>SOCIETE DE DISTRIBUTION DE TRAVAUX</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>SOCIETE DE DISTRIBUTION DE TRAVAUX</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>5836</Gross_mass>
+<Shipping_marks>BIETC:0682963</Shipping_marks>
+<Goods_description>VEHICLES DUSTER OROCHCHASSIS:620829/620828/620826/620827</Goods_description>
+<Volume_in_cubic_meters>57.790</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329738229</Bol_reference>
+<Line_number>7</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>LUXURY CAR</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>LUXURY CAR</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>6900</Gross_mass>
+<Shipping_marks>BIETC:0680998</Shipping_marks>
+<Goods_description>VEHICLES TOYOTA RAV 4 BASICCHASSIS:3003968/3003966/3003963/3003961/3003723/3003721</Goods_description>
+<Volume_in_cubic_meters>83.787</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329741448</Bol_reference>
+<Line_number>8</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>MR MIMCHE YOUWACHOU</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>MR MIMCHE YOUWACHOU</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>960</Gross_mass>
+<Shipping_marks>BIETC:0678731</Shipping_marks>
+<Goods_description>VEHICLE SUZUKI BALENOCHASSIS:280816</Goods_description>
+<Volume_in_cubic_meters>9.937</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329765273</Bol_reference>
+<Line_number>9</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>SHARAF SHIPPING AGENCY GABON</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>SHARAF SHIPPING AGENCY GABON</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>7785</Gross_mass>
+<Shipping_marks>BIETC:0679819</Shipping_marks>
+<Goods_description>VEHICLE KIA SPORTAGECHASSIS:562470/563046/563516/567883567618</Goods_description>
+<Volume_in_cubic_meters>68.745</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329812985</Bol_reference>
+<Line_number>10</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>MR MATHA LEMANGOYE</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>MR MATHA LEMANGOYE</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>1250</Gross_mass>
+<Shipping_marks>BIETC:0683804</Shipping_marks>
+<Goods_description>VEHICLE TOYOTA YARISCHASSIS:191060</Goods_description>
+<Volume_in_cubic_meters>9.014</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329850140</Bol_reference>
+<Line_number>11</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>SOLARION TRADING AND ADVISORY FZ-LL</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>SOLARION TRADING AND ADVISORY FZ-LL</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>28500</Gross_mass>
+<Shipping_marks>BIETC:0683979</Shipping_marks>
+<Goods_description>VEHICLE MITSUBISHI L200CHASSIS:084781/084793/084808/084824084858/084873/084905/084930/084947/084957</Goods_description>
+<Volume_in_cubic_meters>169.167</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329850305</Bol_reference>
+<Line_number>12</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>LUXURY CAR</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>LUXURY CAR</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>20240</Gross_mass>
+<Shipping_marks>BIETC:0680999</Shipping_marks>
+<Goods_description>VEHICLE ISUZU DMAXCHASSIS:176410/176409/189228/178951186524/183535/183534/203422/203423/203434/203433</Goods_description>
+<Volume_in_cubic_meters>178.628</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329850994</Bol_reference>
+<Line_number>13</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>MR MFONGANG RODRIGUE</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>MR MFONGANG RODRIGUE</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>1820</Gross_mass>
+<Shipping_marks>BIETC:068002</Shipping_marks>
+<Goods_description>VEHICLE HYNDAI ICHASSIS:102655</Goods_description>
+<Volume_in_cubic_meters>11.133</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329875674</Bol_reference>
+<Line_number>14</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>FHS-TP</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>FHS-TP</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>20608</Gross_mass>
+<Shipping_marks>BIETC:0681684</Shipping_marks>
+<Goods_description>VEHICLE CATERPILLAR 326 FLCHASSIS:FK00190</Goods_description>
+<Volume_in_cubic_meters>111.405</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329884548</Bol_reference>
+<Line_number>15</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>COMMANDANT MACKAYA MACKAYA JEAN REM</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>COMMANDANT MACKAYA MACKAYA JEAN REM</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>3248</Gross_mass>
+<Shipping_marks>BIETC:0681004</Shipping_marks>
+<Goods_description>VEHICLE TOYOTA PROACE /VEHICLE MERCEDES BENZCHASSIS:107503/256825</Goods_description>
+<Volume_in_cubic_meters>32.147</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329891083</Bol_reference>
+<Line_number>16</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>CFAO MOBILITY GABON</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>CFAO MOBILITY GABON</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>4120</Gross_mass>
+<Shipping_marks>BIETC:0683972</Shipping_marks>
+<Goods_description>VEHICLE PEUGEOT LANDTREKVEHICLE PEUGEOT LANDTREK DC 4X4CHASSIS:32520/32517</Goods_description>
+<Volume_in_cubic_meters>39.480</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329895199</Bol_reference>
+<Line_number>17</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>CFAO MOBILITY GABON</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>CFAO MOBILITY GABON</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>55950</Gross_mass>
+<Shipping_marks>BIETC:0683970</Shipping_marks>
+<Goods_description>VEHICLE MITSUBISHI L200CHASSIS:82739/82771/84535/82735/84552/84680/84712/82747/82738/84466/84546/84585/82744/84570/84619/84669/82751/82757/8447684514/84525/82743/84465/84494/84728/82731/82767/82764/82760/84749</Goods_description>
+<Volume_in_cubic_meters>522.900</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329896559</Bol_reference>
+<Line_number>18</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>MR THIBAUT ALELA</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>MR THIBAUT ALELA</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>960</Gross_mass>
+<Shipping_marks>BIETC:0683806</Shipping_marks>
+<Goods_description>VEHICLE SUZUKI BALENOCHASSIS:272010</Goods_description>
+<Volume_in_cubic_meters>9.937</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329902302</Bol_reference>
+<Line_number>19</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>EKOUBANGUIA STECIE WONDER</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>EKOUBANGUIA STECIE WONDER</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>1010</Gross_mass>
+<Shipping_marks>BIETC:0683805</Shipping_marks>
+<Goods_description>VEHICLE TOYOTA COROLLACHASSIS:E002205</Goods_description>
+<Volume_in_cubic_meters>10.078</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329905142</Bol_reference>
+<Line_number>20</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>LUXURY CAR</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>LUXURY CAR</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>11040</Gross_mass>
+<Shipping_marks>BIETC:0683809</Shipping_marks>
+<Goods_description>VEHICLES D-MAXCHASSIS:176417/176408/176414/176413176412/174765</Goods_description>
+<Volume_in_cubic_meters>97.433</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329907864</Bol_reference>
+<Line_number>21</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>MR KAYA KOUSSOU EP.DUSSUD MARTHE</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>MR KAYA KOUSSOU EP.DUSSUD MARTHE</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>1960</Gross_mass>
+<Shipping_marks>BIETC:0681003</Shipping_marks>
+<Goods_description>VEHICLE QASHQAICHASSIS:292223</Goods_description>
+<Volume_in_cubic_meters>12.442</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329909935</Bol_reference>
+<Line_number>22</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>MME BIDOUMA LOINA CORALIE</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>MME BIDOUMA LOINA CORALIE</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>1430</Gross_mass>
+<Shipping_marks>BIETC:0682065</Shipping_marks>
+<Goods_description>VEHICLE TOYOTA AURISCHASSIS:1001297</Goods_description>
+<Volume_in_cubic_meters>11.215</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329912903</Bol_reference>
+<Line_number>23</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>JECYMA</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>JECYMA</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>7143</Gross_mass>
+<Shipping_marks>BIETC:0683802</Shipping_marks>
+<Goods_description>VEHICLE TOYOTA COROLLA VERSOVEHICLE TOYOTA COROLLAVEHICLE TOYOTA RAV 4CHASSIS:R084881/R007878/107690/R073816/400007886/700087068</Goods_description>
+<Volume_in_cubic_meters>69.377</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329921382</Bol_reference>
+<Line_number>24</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>SOLARION TRADING AND ADVISORY FZ-LL</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>SOLARION TRADING AND ADVISORY FZ-LL</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>28500</Gross_mass>
+<Shipping_marks>BIETC:0683980</Shipping_marks>
+<Goods_description>VEHICLE MITSUBISHI L200CHASSIS:SH084981/SH084992/SH085004/SH085025/SH085036/SH085046/SH085061/SH085071/SH085083/SH085101</Goods_description>
+<Volume_in_cubic_meters>169.167</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329944347</Bol_reference>
+<Line_number>25</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>SODIM TP</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>SODIM TP</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>99085</Gross_mass>
+<Shipping_marks>BIETC:0685759</Shipping_marks>
+<Goods_description>VEHICLE PC200CHASSIS:CT0044/CT0045/CT0056/CT0057CT0058</Goods_description>
+<Volume_in_cubic_meters>405.223</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329944680</Bol_reference>
+<Line_number>26</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>SODIM TP</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>SODIM TP</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>46200</Gross_mass>
+<Shipping_marks>BIETC:0685761</Shipping_marks>
+<Goods_description>VEHICLE PC210 LCCHASSIS:736914/736917</Goods_description>
+<Volume_in_cubic_meters>185.666</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329945074</Bol_reference>
+<Line_number>27</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>MR KOMBILA GERALD GAUTHIER</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>MR KOMBILA GERALD GAUTHIER</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>1600</Gross_mass>
+<Shipping_marks>BIETC:0682054</Shipping_marks>
+<Goods_description>VEHICLE MITSUBISHI L200CHASSIS:H002447</Goods_description>
+<Volume_in_cubic_meters>14.948</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329953837</Bol_reference>
+<Line_number>28</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>MR NJANKOUO YOUCHANOU OU NSANGOU AB</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>MR NJANKOUO YOUCHANOU OU NSANGOU AB</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>960</Gross_mass>
+<Shipping_marks>BIETC:0682055</Shipping_marks>
+<Goods_description>VEHICLE SUZUKI BALENOCHASSIS:480022</Goods_description>
+<Volume_in_cubic_meters>9.937</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329953838</Bol_reference>
+<Line_number>29</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>MR MFONGANG RODRIGUE</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>MR MFONGANG RODRIGUE</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>960</Gross_mass>
+<Shipping_marks>BIETC:0682058</Shipping_marks>
+<Goods_description>VEHICLE SUZUKI BALENOCHASSIS:173643</Goods_description>
+<Volume_in_cubic_meters>9.937</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329956625</Bol_reference>
+<Line_number>30</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>MR BAMBELA MAGNANGA PAUL</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>MR BAMBELA MAGNANGA PAUL</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>1265</Gross_mass>
+<Shipping_marks>BIETC:0685971</Shipping_marks>
+<Goods_description>VEHICLE CHEVROLET CRUZECHASSIS:718645</Goods_description>
+<Volume_in_cubic_meters>12.010</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329965373</Bol_reference>
+<Line_number>31</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>MME OKELE MPAGUETONDO MELVINE</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>MME OKELE MPAGUETONDO MELVINE</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>2260</Gross_mass>
+<Shipping_marks>BIETC:0683807</Shipping_marks>
+<Goods_description>VEHICLE TOYOTA YARISVEHICLE TOYOTA COROLLACHASSIS:277160/3005152</Goods_description>
+<Volume_in_cubic_meters>19.091</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329965374</Bol_reference>
+<Line_number>32</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>MME OKELE MPAGUETONDO MELVINE</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>MME OKELE MPAGUETONDO MELVINE</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>2260</Gross_mass>
+<Shipping_marks>BIETC:0683808</Shipping_marks>
+<Goods_description>VEHICLE TOYOTA YARISVEHICLE TOYOTA COROLLACHASSIS:A074916/R032723</Goods_description>
+<Volume_in_cubic_meters>19.091</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329998213</Bol_reference>
+<Line_number>33</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>MME ABEGUE ELLA BIENVENUE</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>MME ABEGUE ELLA BIENVENUE</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>915</Gross_mass>
+<Shipping_marks>BIETC:0682061</Shipping_marks>
+<Goods_description>VEHICLE TOYOTA YARISCHASSIS:110117</Goods_description>
+<Volume_in_cubic_meters>9.014</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S330023577</Bol_reference>
+<Line_number>34</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>MME GNAGNEMBET MBE APENENE SABRINA</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>MME GNAGNEMBET MBE APENENE SABRINA</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>2555</Gross_mass>
+<Shipping_marks>BIETC:0676880</Shipping_marks>
+<Goods_description>VEHICLE TOYOTA LAND CRUISERCHASSIS:TF038011</Goods_description>
+<Volume_in_cubic_meters>17.960</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S330033046</Bol_reference>
+<Line_number>35</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>MME ABEGUE ELLA BIENVENUE</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>MME ABEGUE ELLA BIENVENUE</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>750</Gross_mass>
+<Shipping_marks>BIETC:0682062</Shipping_marks>
+<Goods_description>VEHICLE TOYOTA COROLLACHASSIS:A026591</Goods_description>
+<Volume_in_cubic_meters>10.078</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S330052302</Bol_reference>
+<Line_number>36</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>TRACTAFRIC EQUIPMENT GABON</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>TRACTAFRIC EQUIPMENT GABON</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>3080</Gross_mass>
+<Shipping_marks>BIETC:0686219</Shipping_marks>
+<Goods_description>VEHICLE CATERPILLAR CB1CHASSIS:301432/301433</Goods_description>
+<Volume_in_cubic_meters>11.616</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S330069382</Bol_reference>
+<Line_number>37</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>LUXURY CAR</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>LUXURY CAR</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>92000</Gross_mass>
+<Shipping_marks>BIETC:0683803</Shipping_marks>
+<Goods_description>VEHICLES D-MAXCHASSIS:202935/202674/202660/202657202481/203624/203610/202476/202475/202473/202480/202477/202474/202043/202041/202039/202037/202035/202034/202033/202032/201484/201482/201481/201480/201478/201476/201474/201472/163468/163818/163823/163821/163819/164384/164383/164382/201475/201473/201471/201470/201145/201144/201143/201142/201141</Goods_description>
+<Volume_in_cubic_meters>811.944</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S330079815</Bol_reference>
+<Line_number>38</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>MR KOMBILA GERALD GAUTHIER</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>MR KOMBILA GERALD GAUTHIER</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>1100</Gross_mass>
+<Shipping_marks>BIETC:0682063</Shipping_marks>
+<Goods_description>VEHICLE TOYOTA HILUXCHASSIS:754848</Goods_description>
+<Volume_in_cubic_meters>13.416</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S330082413</Bol_reference>
+<Line_number>39</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>DAVUM CMM GABON</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>DAVUM CMM GABON</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>8964</Gross_mass>
+<Shipping_marks>BIETC:0681184</Shipping_marks>
+<Goods_description>STEEL BOMB BASES</Goods_description>
+<Volume_in_cubic_meters>18.900</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S330096913</Bol_reference>
+<Line_number>40</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>TRACTAFRIC EQUIPMENT GABON</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>TRACTAFRIC EQUIPMENT GABON</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>22000</Gross_mass>
+<Shipping_marks>BIETC:0686217</Shipping_marks>
+<Goods_description>VEHICLE CATERPILLAR 966CHASSIS:GW02888</Goods_description>
+<Volume_in_cubic_meters>109.600</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S330102777</Bol_reference>
+<Line_number>41</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>BEANR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>SODIM TP</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>SODIM TP</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>46200</Gross_mass>
+<Shipping_marks>BIETC:0685760</Shipping_marks>
+<Goods_description>VEHICLES PC210 LC 10MOCHASSIS:736555/736560</Goods_description>
+<Volume_in_cubic_meters>185.666</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329988173</Bol_reference>
+<Line_number>42</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>DEHAM</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI GERMANY</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>MME BOURAIMA LATIFATOU</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>MME BOURAIMA LATIFATOU</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>1600</Gross_mass>
+<Shipping_marks>BIETC:0683408</Shipping_marks>
+<Goods_description>VEHICLE MITSUBISHI L200CHASSIS:155523</Goods_description>
+<Volume_in_cubic_meters>17.435</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S330070915</Bol_reference>
+<Line_number>43</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>DEHAM</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI GERMANY</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>MME NJOUENEMVOUE ISMAILA</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>MME NJOUENEMVOUE ISMAILA</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>960</Gross_mass>
+<Shipping_marks>BIETC:0685573</Shipping_marks>
+<Goods_description>VEHICLE SUZUKI BALENOCHASSIS:243378</Goods_description>
+<Volume_in_cubic_meters>9.937</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S330224411</Bol_reference>
+<Line_number>44</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>DEHAM</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>AMS MIDDLE EAST FZE</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>TOYOTA GABON</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>TOYOTA GABON</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>143286</Gross_mass>
+<Shipping_marks>BIETC:0687465</Shipping_marks>
+<Goods_description>VEHICLES TOYOTACHASSIS:438262/438260/438227/653038653057/653050/652992/653004/653049652861/652990/652983/652970/652923/652975/652942/653061/653394/653446/653415/653390/653408/653456/653457/653459/653481/653458/653465/653549/653516/653523/653561/653048/995324/995582/995592/995539/995542/995551/995588/995618/995613/995433/995461/995431/995378/995376/995050/995084/995052/995137/995107/995155/995172995174/995358/995252/995255/995305995265/995315/995323/995214/294983/294978/295029/295008/294999/295005/639368/639424/639488/639385/639462</Goods_description>
+<Volume_in_cubic_meters>1314.055</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329370583</Bol_reference>
+<Line_number>45</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>SNDKR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI SENEGAL</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>EMBASSY OF THE PEOPLE REPUBLIC OF</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>EMBASSY OF THE PEOPLE REPUBLIC OF</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>2643</Gross_mass>
+<Shipping_marks>BIETC:0678413</Shipping_marks>
+<Goods_description>VEHICLE TOYOTA LAND CRUISER PRADOCHASSIS:K049450</Goods_description>
+<Volume_in_cubic_meters>18.996</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329602978</Bol_reference>
+<Line_number>46</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>SNDKR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI BELGIUM</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>STE STM</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>STE STM</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>5743</Gross_mass>
+<Shipping_marks>BIETC:0675053</Shipping_marks>
+<Goods_description>VEHICLES TOYOTA PRADO/HILUXCHASSIS:K005121/647861/647966</Goods_description>
+<Volume_in_cubic_meters>49.801</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329603183</Bol_reference>
+<Line_number>47</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>SNDKR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI SENEGAL DAKAR</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>MR YVANN DORCEY NYONGUI TSIOKO</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>MR YVANN DORCEY NYONGUI TSIOKO</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>1500</Gross_mass>
+<Shipping_marks>BIETC:0675054</Shipping_marks>
+<Goods_description>VEHICLE VOLKSWAGEN TOUAREGCHASSIS:GD005467</Goods_description>
+<Volume_in_cubic_meters>13.837</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329604461</Bol_reference>
+<Line_number>48</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>SNDKR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI SENEGAL</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>MME PAOLA GOURVANE AVANDJET HARB</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>MME PAOLA GOURVANE AVANDJET HARB</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>1960</Gross_mass>
+<Shipping_marks>HS CODE:870323</Shipping_marks>
+<Goods_description>VEHICLE TOYOTA HILUXCHASSIS:2646186</Goods_description>
+<Volume_in_cubic_meters>15.621</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329655095</Bol_reference>
+<Line_number>49</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>SNDKR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI SENEGAL</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>MR MOUSSA DRAME</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>MR MOUSSA DRAME</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>1970</Gross_mass>
+<Shipping_marks>BIETC:0675058</Shipping_marks>
+<Goods_description>VEHICLE TOYOTA HIACECHASSIS:6016501</Goods_description>
+<Volume_in_cubic_meters>13.720</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329733334</Bol_reference>
+<Line_number>50</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>SNDKR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI SENEGAL</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>LUXURY CAR</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>LUXURY CAR</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>1650</Gross_mass>
+<Shipping_marks>BIETC:0677124</Shipping_marks>
+<Goods_description>VEHICLE TOYOTA URBANCHASSIS:125630</Goods_description>
+<Volume_in_cubic_meters>12.799</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329733371</Bol_reference>
+<Line_number>51</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>SNDKR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI SENEGAL</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>LUXURY CAR</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>LUXURY CAR</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>11330</Gross_mass>
+<Shipping_marks>BIETC:677122</Shipping_marks>
+<Goods_description>VEHICLE TOYOTA LAND CRUISERVEHICLE TOYOTA PRADOVEHICLE TOYOTA RAV 4CHASSIS:219361/K005659/K007145/K007226/D082451</Goods_description>
+<Volume_in_cubic_meters>88.360</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329737212</Bol_reference>
+<Line_number>52</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>SNDKR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI SENEGAL</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>MR MBINA LADJI MANU ROOSVELT</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>MR MBINA LADJI MANU ROOSVELT</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>2106</Gross_mass>
+<Shipping_marks></Shipping_marks>
+<Goods_description>VEHICLE BRAND HAVAL COLOR WHITECHASSIS:GF036004</Goods_description>
+<Volume_in_cubic_meters>15.006</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329762319</Bol_reference>
+<Line_number>53</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>SNDKR</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>LAMINE FALL</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>MR KHADIM MBAYE</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>MR KHADIM MBAYE</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>2300</Gross_mass>
+<Shipping_marks>BIETC:0680817</Shipping_marks>
+<Goods_description>MATERIEL DE BOULANGERIE,FOUR,PETRIN,ACCESSOIRES</Goods_description>
+<Volume_in_cubic_meters>4.700</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329991003</Bol_reference>
+<Line_number>63</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>TGLFW</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>ADJA NDIAYE GOLD TRADING LLC</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>MR SIDIBE BOUKARY</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>MR SIDIBE BOUKARY</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>2600</Gross_mass>
+<Shipping_marks>BIETC:0664281</Shipping_marks>
+<Goods_description>VEHICLE INFINITY QX80CHASSIS:9011451</Goods_description>
+<Volume_in_cubic_meters>18.679</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S329941750</Bol_reference>
+<Line_number>62</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>TGLFW</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI TOGO</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>TRACTAFRIC EQUIPMENT GABON</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>TRACTAFRIC EQUIPMENT GABON</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>77660</Gross_mass>
+<Shipping_marks>BIETC:0675454</Shipping_marks>
+<Goods_description>02 UNITS CATERPILLAR 330 GC01 UNIT CATERPILLAR 320 GXCHASSIS:FEK61324/FEK61327/KC01868</Goods_description>
+<Volume_in_cubic_meters>335.633</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S330100787</Bol_reference>
+<Line_number>64</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>TGLFW</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>ISUZU MOTORS SOUTH AFRICA</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>SODIM TP</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>SODIM TP</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>7425</Gross_mass>
+<Shipping_marks>BIETC:686033</Shipping_marks>
+<Goods_description>VEHICLES ISUZUCHASSIS:4203007/213648/212191/208175</Goods_description>
+<Volume_in_cubic_meters>70.847</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S330119655</Bol_reference>
+<Line_number>65</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>TGLFW</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>ISUZU MOTOR SOUTH AFRICA</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>SODIM TP</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>SODIM TP</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>9500</Gross_mass>
+<Shipping_marks>BIETC:0686034</Shipping_marks>
+<Goods_description>VEHICLES ISUZUCHASSIS:212880/212868/212181/215098215103</Goods_description>
+<Volume_in_cubic_meters>88.855</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S330124326</Bol_reference>
+<Line_number>66</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>TGLFW</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>GRIMALDI TOGO</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>TOYOTA GABON</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>TOYOTA GABON</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>96850</Gross_mass>
+<Shipping_marks>BIETC:0686953</Shipping_marks>
+<Goods_description>VEHICLES TOYOTACHASSIS:654031/653988/653967/653943653916/653915/653893/653869/653841/653818/653791/653767/653740/653658/653615/653794/653816/653797/653828/653832/995785/995779/995760/995754/995746/995738/995728/995724/995706/995696/995688/995680/995657/995654/995645/995693/995767/995678/995749/995679/995752/995690/995769/995714/995708/410504/410592/410272/410383/410460</Goods_description>
+<Volume_in_cubic_meters>889.655</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+<Bol_segment>
+<Bol_id>
+<Bol_reference>S330224408</Bol_reference>
+<Line_number>67</Line_number>
+<Bol_nature>23</Bol_nature>
+<Bol_type_code>CNT</Bol_type_code>
+<Unique_carrier_reference>AGL LIBREVILLE</Unique_carrier_reference>
+</Bol_id>
+<Load_unload_place>
+<Place_of_loading_code>TGLFW</Place_of_loading_code>
+<Place_of_unloading_code>GALBV</Place_of_unloading_code>
+</Load_unload_place>
+<Traders_segment>
+<Exporter>
+<Exporter_name>AMS MIDDLE EAST FZE</Exporter_name>
+<Exporter_address></Exporter_address>
+</Exporter>
+<Notify>
+<Notify_code></Notify_code>
+<Notify_name>TOYOTA GABON</Notify_name>
+<Notify_address></Notify_address>
+</Notify>
+<Consignee>
+<Consignee_code></Consignee_code>
+<Consignee_name>TOYOTA GABON</Consignee_name>
+<Consignee_address></Consignee_address>
+</Consignee>
+</Traders_segment>
+<Goods_segment>
+<Number_of_packages>0</Number_of_packages>
+<Package_type_code>53</Package_type_code>
+<Gross_mass>40469</Gross_mass>
+<Shipping_marks>BIETC:0687463</Shipping_marks>
+<Goods_description>VEHICLES TOYOTACHASSIS:655592/655593/655594/655595655596/655597/655598/655841/655659/996215/996216/996217/996218/996219/996220/996231/996241/996234/996250/996221/655949</Goods_description>
+<Volume_in_cubic_meters>371.178</Volume_in_cubic_meters>
+<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+</Goods_segment>
+<Value_segment></Value_segment>
+<Location>
+<Location_code>TERRE-PLEIN</Location_code>
+</Location>
+</Bol_segment>
+</Awmds>

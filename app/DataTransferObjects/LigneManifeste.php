@@ -63,6 +63,8 @@ final readonly class LigneManifeste
          * déclarée, simplement pas facturée séparément.
          */
         public bool $porteeAilleurs = false,
+        /** Les véhicules comptés sur les châssis de la désignation (ADR-0052). */
+        public ?int $vehicules = null,
     ) {}
 
     /** La ligne attend-elle encore qu'on dise ce qu'elle est ? */

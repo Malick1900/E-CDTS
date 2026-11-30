@@ -154,6 +154,22 @@ class ManifesteRenseignementTest extends TestCase
         );
     }
 
+    /**
+     * La fixture du roulier GRANDE ARGENTINA · GAR0526 — 67 connaissements
+     * d'import, tous hors conteneur, calée sur le voyage du dossier.
+     */
+    private function fichierRoulier(Escale $escale): UploadedFile
+    {
+        return UploadedFile::fake()->createWithContent(
+            'GAR0526MDS.xml',
+            str_replace(
+                '<Voyage_number>GAR0526</Voyage_number>',
+                '<Voyage_number>'.$escale->voyage.'</Voyage_number>',
+                (string) file_get_contents(base_path('tests/Fixtures/manifestes/import-roulier.xml')),
+            ),
+        );
+    }
+
     /** Un connaissement saisi à la main, dans sa forme minimale valable. */
     private function connaissement(array $ecarts = []): array
     {
@@ -307,6 +323,41 @@ class ManifesteRenseignementTest extends TestCase
             ),
             'Un connaissement de bois conventionnel a reçu un autre type.',
         );
+    }
+
+    /**
+     * Un roulier part qualifié, et ses véhicules comptés (ADR-0052).
+     *
+     * Le fichier annonce zéro colis partout : le tourisme, facturé à l'unité,
+     * n'avait pas d'assiette. Les châssis listés en tiennent lieu. Ne restent
+     * à la main que ce que le fichier tait : un BL de véhicules sans liste de
+     * châssis, et deux lots qui ne sont pas des véhicules.
+     */
+    public function test_l_import_xml_qualifie_et_compte_les_vehicules_d_un_roulier(): void
+    {
+        $escale = $this->dossier(nomDuNavire: 'GRANDE ARGENTINA');
+
+        $this->actingAs($this->agent)
+            ->post("/dossiers/{$escale->id}/manifeste/xml", [
+                'fichier' => $this->fichierRoulier($escale),
+            ])
+            ->assertRedirect("/dossiers/{$escale->id}/manifeste");
+
+        $bls = $escale->fresh()->manifeste->bls;
+        $this->assertCount(67, $bls);
+
+        $tourisme = $bls->where('type_marchandise', TypeMarchandise::VehiculeTourisme);
+        $utilitaires = $bls->where('type_marchandise', TypeMarchandise::VehiculeUtilitaire);
+        $this->assertCount(54, $tourisme);
+        $this->assertCount(10, $utilitaires);
+        $this->assertSame(
+            ['S329762319', 'S329856487', 'S330082413'],
+            $bls->whereNull('type_marchandise')->pluck('reference')->sort()->values()->all(),
+        );
+
+        // Le colis déclaré reste ce qu'il est ; le compte vit à côté.
+        $this->assertSame(366, (int) $bls->sum('vehicules'));
+        $this->assertSame(0, (int) $bls->sum('colis'));
     }
 
     /**

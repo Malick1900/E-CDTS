@@ -237,6 +237,7 @@ final class LiquideLeManifeste
             colis: $bl->colis,
             type: $type,
             liquidation: $liquidationBl,
+            vehicules: $bl->vehicules,
         );
     }
 
@@ -281,7 +282,8 @@ final class LiquideLeManifeste
             sens: $sens,
             poidsKg: $bl->poids_brut_kg,
             volumeM3: $bl->volume(),
-            unites: $bl->colis,
+            // Un roulier annonce zéro colis : le compte des châssis en tient lieu.
+            unites: $bl->vehicules ?? $bl->colis,
             mode: $mode,
         );
     }

@@ -24,6 +24,8 @@ final readonly class BlLu
         public ?int $poidsBrutKg,
         public ?float $volumeM3,
         public ?int $colis,
+        /** Le nombre de châssis listés dans la désignation — null s'il n'y en a pas (ADR-0052). */
+        public ?int $vehicules,
         /** Ce que le fichier ANNONCE, à confronter aux boîtes réellement listées. */
         public int $conteneursAnnonces,
         public bool $horsConteneur,

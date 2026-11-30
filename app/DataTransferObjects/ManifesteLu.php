@@ -2,6 +2,7 @@
 
 namespace App\DataTransferObjects;
 
+use App\Enums\SensTrafic;
 use App\Enums\TypeMarchandise;
 
 /**
@@ -59,15 +60,21 @@ final readonly class ManifesteLu
      * Le compte se fait à la maille du tableau de dépouillement — une ligne par
      * boîte, plus une par part hors conteneur — et il applique l'arbitre de
      * l'import lui-même : une boîte dont la taille est lisible se pré-qualifie,
-     * les autres attendent l'opérateur. Une part hors conteneur n'est jamais
-     * pré-qualifiée : le fichier ne dit pas ce qu'elle est.
+     * les autres attendent l'opérateur. Une part hors conteneur se pré-qualifie
+     * quand `connaissementDepuis()` sait la nommer (ADR-0052).
      */
-    public function aQualifier(): int
+    public function aQualifier(SensTrafic $sens): int
     {
         $reste = 0;
 
         foreach ($this->bls as $bl) {
-            if ($bl->horsConteneur) {
+            if ($bl->horsConteneur && TypeMarchandise::connaissementDepuis(
+                $bl->description,
+                $sens,
+                $bl->conteneurs !== [],
+                $bl->poidsBrutKg,
+                $bl->vehicules,
+            ) === null) {
                 $reste++;
             }
 

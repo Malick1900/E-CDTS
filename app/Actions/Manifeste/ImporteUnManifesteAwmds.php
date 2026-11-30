@@ -110,9 +110,20 @@ final class ImporteUnManifesteAwmds
             'poids_brut_kg' => $lu->poidsBrutKg,
             'volume_m3' => $lu->volumeM3,
             'colis' => $lu->colis,
+            'vehicules' => $lu->vehicules,
             'conteneurs_annonces' => $lu->conteneursAnnonces,
             'hors_conteneur' => $lu->horsConteneur,
-            'type_marchandise' => $bois?->value,
+            // La part hors conteneur passe par l'arbitre commun (ADR-0052) :
+            // bois, véhicule, vrac liquide — ou rien, et l'humain tranche.
+            'type_marchandise' => ($lu->horsConteneur
+                ? TypeMarchandise::connaissementDepuis(
+                    $lu->description,
+                    $sens,
+                    $lu->conteneurs !== [],
+                    $lu->poidsBrutKg,
+                    $lu->vehicules,
+                )
+                : $bois)?->value,
         ]);
 
         if ($lu->conteneurs === []) {

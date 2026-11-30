@@ -335,10 +335,39 @@ final class LitUnManifesteAwmds
             poidsBrutKg: $this->arrondi($this->decimal($bol->xpath('.//Goods_segment/Gross_mass'))),
             volumeM3: $this->decimal($bol->xpath('.//Volume_in_cubic_meters')),
             colis: $colis,
+            vehicules: $this->chassis($this->texte($bol->xpath('.//Goods_description'))),
             conteneursAnnonces: $annonces,
             horsConteneur: $this->porteUnResidu($conteneurs, $colis, $annonces),
             conteneurs: $conteneurs,
         );
+    }
+
+    /**
+     * Combien de véhicules la désignation énumère-t-elle par leurs châssis ?
+     *
+     * Le roulier annonce zéro colis (MANIFESTE-XML.md, trou n°1) : la seule
+     * trace du nombre de véhicules est la liste qui suit « CHASSIS: »,
+     * séparée par des barres — « CHASSIS:117523/124849/262876 » en compte
+     * trois. La liste s'arrête au premier mot qui ne suit pas une barre : une
+     * année ou une couleur écrite après n'est pas un châssis. Seuls comptent
+     * les morceaux qui portent un chiffre.
+     *
+     * Une liste vide ou absente rend null, pas zéro : le compte est inconnu, et
+     * le tourisme qui en dépend reste à qualifier (ADR-0052).
+     */
+    private function chassis(?string $description): ?int
+    {
+        if ($description === null
+            || preg_match('/CHASSIS\s*(?:N[O°º]\.?\s*)?:?\s*([A-Z0-9\-]+(?:\s*[\/,]\s*[A-Z0-9\-]+)*)/iu', $description, $m) !== 1) {
+            return null;
+        }
+
+        $numeros = array_filter(
+            preg_split('/\s*[\/,]\s*/', $m[1]) ?: [],
+            static fn (string $morceau): bool => preg_match('/\d/', $morceau) === 1,
+        );
+
+        return $numeros === [] ? null : count($numeros);
     }
 
     /**
