@@ -209,13 +209,20 @@ export default function ManifesteActions({
     return (
         <>
             <div style={BANDEAU}>
-                {manuel && ouvert ? (
+                {ouvert ? (
                     <button
                         type="button"
                         onClick={onDeclarer}
                         style={{ ...BOUTON_CLAIR, fontWeight: 800 }}
+                        title={
+                            manuel
+                                ? undefined
+                                : 'Ajouter un connaissement que le fichier a oublié — l’ajout reste tracé'
+                        }
                     >
-                        + Déclarer un connaissement
+                        {manuel
+                            ? '+ Déclarer un connaissement'
+                            : '+ Ajouter un connaissement'}
                     </button>
                 ) : null}
 

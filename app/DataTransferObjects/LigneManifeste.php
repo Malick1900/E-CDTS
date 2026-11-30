@@ -67,8 +67,11 @@ final readonly class LigneManifeste
         public ?int $vehicules = null,
         /** Le volume manque à une ligne qui en a besoin : il se saisit (ADR-0054). */
         public bool $volumeManquant = false,
-        /** Le volume affiché vient du consignataire, pas du fichier. */
-        public bool $volumeSaisi = false,
+        /**
+         * La ligne porte-t-elle l'assiette du connaissement — poids, volume,
+         * colis ? C'est là, et là seulement, qu'elle se corrige (ADR-0055).
+         */
+        public bool $porteAssiette = true,
     ) {}
 
     /** La ligne attend-elle encore qu'on dise ce qu'elle est ? */

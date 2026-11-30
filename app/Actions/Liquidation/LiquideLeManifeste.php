@@ -209,7 +209,7 @@ final class LiquideLeManifeste
             // La boîte au forfait n'a que faire du volume ; celle qui porte
             // l'assiette du BL, si.
             volumeManquant: $porte && ! $auForfait && $this->volumeAttendu($bl, $type, $sens),
-            volumeSaisi: $porte && $bl->volume_saisi,
+            porteAssiette: $porte,
         );
     }
 
@@ -244,7 +244,6 @@ final class LiquideLeManifeste
             liquidation: $liquidationBl,
             vehicules: $bl->vehicules,
             volumeManquant: $this->volumeAttendu($bl, $type, $sens),
-            volumeSaisi: $bl->volume_saisi,
         );
     }
 

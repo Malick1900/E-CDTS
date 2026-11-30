@@ -20,8 +20,24 @@
 
 ---
 
+## ADR-0055 — Un manifeste importé se corrige cellule par cellule, et chaque correction se trace face au fichier — 2026-11-30
+**Statut :** Acceptée — **remplace ADR-0045** sur un point (« une ligne importée se corrige en redéposant le fichier ») et **ADR-0054 §1** (« le volume est le seul champ d'un BL importé qui se touche ») ; le marqueur `volume_saisi` disparaît dans l'historique général. Arbitrages du porteur du 2026-11-30.
+**Contexte :** le porteur veut pouvoir cliquer sur une cellule — désignation, n° de BL… — et la corriger quand le fichier est mal écrit, ajouter un connaissement oublié, supprimer un doublon, et que la machine repère seule les doublons. Or le XML est la pièce probante (ADR-0045 §9) : l'agent CGC rejoue le dépouillement dessus. Ce que le tableau affiche est exactement le contenu du fichier ; une erreur vient du transporteur ou du déclarant, et la corriger revient à corriger sa déclaration.
+**Décision :**
+1. **Tous les champs se corrigent, sauf le montant**, qui se calcule : n° de BL, expéditeur, destinataire, désignation, ports, poids, volume, colis, véhicules, n° et taille du conteneur. Clic → saisie, Entrée valide, Échap renonce. Les champs du connaissement (poids, volume…) se corrigent sur la ligne qui porte son assiette.
+2. **Chaque correction se trace** (`manifeste_corrections`) : valeur du fichier, nouvelle valeur, auteur, heure. La cellule corrigée porte une pastille dont l'infobulle le dit. En saisie manuelle, pas de fichier à confronter : rien n'est tracé.
+3. **Le classement suit la correction, sauf choix humain.** On rejoue la proposition automatique avant et après : là où le type en place est la proposition d'avant, il prend la nouvelle ; là où quelqu'un a choisi autre chose — « à qualifier » compris —, on n'y touche pas.
+4. **Un n° de BL ne se corrige pas en un n° déjà présent** dans le manifeste : ce serait fabriquer un doublon.
+5. **Ajouter et supprimer un connaissement** sont ouverts sur un manifeste importé ; l'ajout se consigne, la suppression garde une copie de ce qu'elle retire. Le formulaire de correction complète, qui réécrit tout sans trace, reste réservé à la saisie manuelle.
+6. **Les doublons se repèrent, jamais ne se suppriment d'office** : même n° de BL deux fois → *certain* ; même contenu (parties, désignation, poids, volume, boîtes) sous deux n° → *possible*. Signalés à l'aperçu, badgés dans le tableau, filtrables. Une boîte partagée entre BL reste un groupage (ADR-0049).
+7. **La main est au consignataire tant que le manifeste est en brouillon.** La correction par l'agent CGC viendra avec le dépouillement.
+**Alternatives écartées :** *supprimer les doublons automatiquement* — les 12 manifestes réels n'en contiennent aucun vrai, mais le MT DOLPHIN 19 porte trois lots d'huile de palme au contenu identique sous trois n° : ce sont trois lots réels, les effacer amputerait la facture ; *corriger sans trace* — l'agent CGC tomberait au dépouillement sur des chiffres introuvables dans le fichier ; *garder « redéposer le fichier » comme seule voie* — le consignataire n'a pas la main sur le fichier du transporteur.
+**Conséquences :** une table, deux routes (`PATCH …/connaissements/{bl}/champ`, `PATCH …/conteneurs/{boite}/champ`), une action (`CorrigeLeManifeste`) et un repérage (`RepereLesDoublons`) partagé entre l'aperçu et le tableau. Les propositions de classement vivent dans l'enum (`pourLeConnaissement`, `pourLaBoite`) et servent à l'identique à l'import et à la correction.
+
+---
+
 ## ADR-0054 — Le volume que le fichier tait se saisit ; la masse invraisemblable se signale — 2026-11-30
-**Statut :** Acceptée — complète ADR-0048 (« le reste se signale ») et ADR-0045 §9 (pièce probante). Arbitrages du porteur du 2026-11-30.
+**Statut :** Acceptée — **§1 remplacé par ADR-0055** (tous les champs se corrigent, avec trace ; `volume_saisi` fondu dans l'historique) — complète ADR-0048 (« le reste se signale ») et ADR-0045 §9 (pièce probante). Arbitrages du porteur du 2026-11-30.
 **Contexte :** les 12 manifestes réels, importés puis liquidés de bout en bout, ont montré deux trous que les règles de classement ne comblent pas. (1) Les deux escales SAGA du **GFS RHEA** ne donnent **aucun volume** pour 50 et 23 connaissements de bois, 213 lignes en tout : le bois se facture au seul mètre cube, et ces lignes, bien reconnues comme du bois, ne se chiffraient pas. (2) Le **BITU RIVER** déclare 7 t pour tout un citernier, le **MT DOLPHIN** 3 t par lot d'huile de palme : des montants dérisoires (9 972 F, 11 867 F), sans doute une masse saisie en tonnes dans un champ en kilos.
 **Décision :**
 1. **Le consignataire saisit le volume** d'un connaissement dont le fichier ne donne pas de volume (null ou zéro). C'est le **seul champ d'un BL importé qui se touche** ; un volume que le fichier donne ne se réécrit pas (403). Le volume saisi est marqué (`manifeste_bls.volume_saisi`) : l'agent CGC rejoue le dépouillement sur le XML, il doit pouvoir distinguer un chiffre lu d'un chiffre déclaré à côté.

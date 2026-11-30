@@ -263,6 +263,36 @@ enum TypeMarchandise: string
     }
 
     /**
+     * Le type que le système pose sur un connaissement — à l'import comme
+     * après une correction (ADR-0055).
+     *
+     * Sa part hors conteneur passe par l'arbitre commun ; un connaissement
+     * tout en boîtes ne porte que le bois, qui se facture à son mètre cube et
+     * non au forfait des boîtes (ADR-0047).
+     */
+    public static function pourLeConnaissement(
+        ?string $description,
+        SensTrafic $sens,
+        bool $conteneurise,
+        bool $horsConteneur,
+        ?int $poidsKg,
+        ?int $vehicules,
+    ): ?self {
+        if ($horsConteneur) {
+            return self::connaissementDepuis($description, $sens, $conteneurise, $poidsKg, $vehicules);
+        }
+
+        return $sens === SensTrafic::Export ? self::boisDepuis($description, $conteneurise) : null;
+    }
+
+    /** Le type que le système pose sur une boîte : le bois d'abord, puis sa taille et son froid. */
+    public static function pourLaBoite(?string $description, SensTrafic $sens, ?int $taille): ?self
+    {
+        return ($sens === SensTrafic::Export ? self::boisDepuis($description, conteneurise: true) : null)
+            ?? self::conteneurDepuis($taille, $description);
+    }
+
+    /**
      * Ce que le système propose pour la part hors conteneur d'un connaissement
      * — null quand rien ne permet de le proposer sûrement (ADR-0052, ADR-0053).
      *

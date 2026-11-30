@@ -207,8 +207,20 @@ export type LigneManifeste = {
     volumeM3: number | null;
     /** Le fichier tait le volume d'une ligne qui en a besoin : il se saisit (ADR-0054). */
     volumeManquant: boolean;
-    /** Le volume affiché vient du consignataire, pas du fichier XML. */
-    volumeSaisi: boolean;
+    /**
+     * La ligne porte l'assiette du connaissement — poids, volume, colis. C'est
+     * là, et là seulement, qu'elles se corrigent (ADR-0055).
+     */
+    porteAssiette: boolean;
+    /**
+     * Les champs corrigés sur la ligne, face au fichier XML : ceux du BL par
+     * leur nom (« description »), ceux de la boîte préfixés (« conteneur.taille »).
+     */
+    corrections: Record<string, CorrectionCellule>;
+    /** Connaissement ajouté à la main dans un manifeste importé. */
+    ajoute: boolean;
+    /** Le même n° de BL deux fois (certain), ou un contenu identique (possible). */
+    doublon: 'certain' | 'possible' | null;
     /**
      * Déclarée mais facturée sur une autre ligne du même connaissement : la
      * boîte groupée déjà comptée, ou la jumelle d'une boîte de bois (ADR-0049).
@@ -225,6 +237,13 @@ export type LigneManifeste = {
     reference: string | null;
     /** L'assiette qui l'a emporté : « t », « m³ », « TC », « unité ». */
     unite: string | null;
+};
+
+/** Une cellule corrigée : ce que disait le fichier, et la dernière main qui l'a touchée. */
+export type CorrectionCellule = {
+    origine: string | null;
+    par: string | null;
+    le: string | null;
 };
 
 /** Le pied du tableau — sur TOUT le manifeste, jamais sur la page affichée. */
@@ -279,6 +298,8 @@ export type ManifesteTableau = {
     totalLignes: number;
     filtres: { q: string; type: string };
     totaux: TotauxManifeste;
+    /** Les connaissements retirés d'un manifeste importé — la trace reste (ADR-0055). */
+    supprimes: { reference: string; par: string | null; le: string | null }[];
 };
 
 /**

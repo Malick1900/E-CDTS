@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Manifeste\CorrigeLeManifeste;
 use App\Concerns\GardeLeManifeste;
 use App\Enums\ModeSaisieManifeste;
 use App\Enums\TypeMarchandise;
@@ -65,13 +66,20 @@ class ManifesteSaisieController extends Controller
         return redirect()->route('dossiers.manifeste', $escale);
     }
 
-    /** Déclarer un connaissement et ses boîtes. */
-    public function storeConnaissement(ConnaissementRequest $request, Escale $escale): RedirectResponse
+    /**
+     * Déclarer un connaissement et ses boîtes — en saisie manuelle, ou pour
+     * ajouter à un manifeste importé celui que le fichier a oublié. L'ajout se
+     * consigne alors face à la pièce XML (ADR-0055).
+     */
+    public function storeConnaissement(ConnaissementRequest $request, Escale $escale, CorrigeLeManifeste $corrige): RedirectResponse
     {
         $this->assureLeDossier($request, $escale);
         $manifeste = $this->manifesteModifiable($escale);
 
-        $bl = DB::transaction(function () use ($request, $manifeste): ManifesteBl {
+        /** @var User $user */
+        $user = $request->user();
+
+        $bl = DB::transaction(function () use ($request, $manifeste, $corrige, $user): ManifesteBl {
             $bl = ManifesteBl::query()->create([
                 ...$this->attributs($request),
                 'manifeste_id' => $manifeste->id,
@@ -81,6 +89,7 @@ class ManifesteSaisieController extends Controller
             ]);
 
             $this->remplacerLesConteneurs($bl, $request);
+            $corrige->ajout($bl, $user);
 
             return $bl;
         });
@@ -93,7 +102,13 @@ class ManifesteSaisieController extends Controller
         return redirect()->route('dossiers.manifeste', $escale);
     }
 
-    /** Corriger un connaissement déjà saisi. */
+    /**
+     * Corriger un connaissement saisi à la main, d'un seul formulaire.
+     *
+     * Un connaissement importé se corrige cellule par cellule, chaque
+     * correction tracée face au fichier (ADR-0055) : le formulaire, qui
+     * réécrit tout d'un coup sans trace, lui est fermé.
+     */
     public function updateConnaissement(
         ConnaissementRequest $request,
         Escale $escale,
@@ -102,6 +117,7 @@ class ManifesteSaisieController extends Controller
         $this->assureLeDossier($request, $escale);
         $manifeste = $this->manifesteModifiable($escale);
         $this->assureQueLeBlEstDeCeManifeste($connaissement, $manifeste);
+        abort_if($manifeste->mode_saisie === ModeSaisieManifeste::Xml, 403);
 
         DB::transaction(function () use ($request, $connaissement): void {
             $connaissement->update($this->attributs($request));
@@ -116,18 +132,30 @@ class ManifesteSaisieController extends Controller
         return redirect()->route('dossiers.manifeste', $escale);
     }
 
-    /** Retirer un connaissement — ses boîtes partent avec lui. */
+    /**
+     * Retirer un connaissement — ses boîtes partent avec lui. Dans un
+     * manifeste importé, sa copie reste dans l'historique : un doublon
+     * supprimé doit pouvoir se relire au dépouillement (ADR-0055).
+     */
     public function destroyConnaissement(
         Request $request,
         Escale $escale,
         ManifesteBl $connaissement,
+        CorrigeLeManifeste $corrige,
     ): RedirectResponse {
         $this->assureLeDossier($request, $escale);
         $manifeste = $this->manifesteModifiable($escale);
         $this->assureQueLeBlEstDeCeManifeste($connaissement, $manifeste);
 
+        /** @var User $user */
+        $user = $request->user();
+
         $reference = $connaissement->reference;
-        $connaissement->delete();
+
+        DB::transaction(function () use ($connaissement, $corrige, $user): void {
+            $corrige->suppression($connaissement, $user);
+            $connaissement->delete();
+        });
 
         Inertia::flash('toast', [
             'type' => 'success',

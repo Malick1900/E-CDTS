@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\Users\ConsignataireController;
 use App\Http\Controllers\Admin\Users\RoleController;
 use App\Http\Controllers\Admin\Users\TitulaireController;
 use App\Http\Controllers\DossierEscaleController;
+use App\Http\Controllers\ManifesteCorrectionController;
 use App\Http\Controllers\ManifesteEscaleController;
 use App\Http\Controllers\ManifesteImportController;
 use App\Http\Controllers\ManifestePieceController;
@@ -109,10 +110,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::patch('dossiers/{escale}/manifeste/qualification', [ManifesteEscaleController::class, 'qualifier'])
             ->name('dossiers.manifeste.qualification');
 
-        // Compléter le volume qu'un connaissement importé ne donne pas — le
-        // seul champ d'un BL importé qui se touche (ADR-0054).
-        Route::patch('dossiers/{escale}/manifeste/connaissements/{connaissement}/volume', [ManifesteEscaleController::class, 'completerVolume'])
-            ->name('dossiers.manifeste.connaissements.volume');
+        // Corriger une cellule du tableau — tous les champs sauf le montant,
+        // chaque correction tracée face à la pièce XML (ADR-0055).
+        Route::patch('dossiers/{escale}/manifeste/connaissements/{connaissement}/champ', [ManifesteCorrectionController::class, 'connaissement'])
+            ->name('dossiers.manifeste.connaissements.champ');
+        Route::patch('dossiers/{escale}/manifeste/conteneurs/{conteneur}/champ', [ManifesteCorrectionController::class, 'boite'])
+            ->name('dossiers.manifeste.conteneurs.champ');
 
         // Les deux voies de renseignement (WF4). Même garde que la
         // qualification : c'est d'avoir une société qui autorise le geste.

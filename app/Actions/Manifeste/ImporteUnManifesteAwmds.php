@@ -84,19 +84,15 @@ final class ImporteUnManifesteAwmds
     private function ecrireLeBl(Manifeste $manifeste, BlLu $lu, SensTrafic $sens): void
     {
         // Le bois l'emporte sur la boîte (ADR-0047) : un connaissement de
-        // grumes se paie au mètre cube, jamais au forfait conteneur. Le test
-        // passe donc avant la taille, et seulement à l'export — le bois est
-        // mono-sens.
+        // grumes se paie au mètre cube, jamais au forfait conteneur — et
+        // seulement à l'export, le bois est mono-sens.
         //
         // **Un seul type de bois par connaissement.** Un BL qui porte des
         // boîtes ET un résidu hors conteneur les qualifie tous deux
         // « conteneurisé » : deux types réclamant la même assiette ne
         // factureraient rien du tout, et les deux lignes de barème portent de
-        // toute façon le même tarif.
-        $bois = $sens === SensTrafic::Export
-            ? TypeMarchandise::boisDepuis($lu->description, $lu->conteneurs !== [])
-            : null;
-
+        // toute façon le même tarif. Les propositions vivent dans l'enum : la
+        // correction d'une cellule les rejoue à l'identique (ADR-0055).
         $bl = ManifesteBl::query()->create([
             'manifeste_id' => $manifeste->id,
             'reference' => $lu->reference,
@@ -115,15 +111,14 @@ final class ImporteUnManifesteAwmds
             'hors_conteneur' => $lu->horsConteneur,
             // La part hors conteneur passe par l'arbitre commun (ADR-0052) :
             // bois, véhicule, vrac liquide — ou rien, et l'humain tranche.
-            'type_marchandise' => ($lu->horsConteneur
-                ? TypeMarchandise::connaissementDepuis(
-                    $lu->description,
-                    $sens,
-                    $lu->conteneurs !== [],
-                    $lu->poidsBrutKg,
-                    $lu->vehicules,
-                )
-                : $bois)?->value,
+            'type_marchandise' => TypeMarchandise::pourLeConnaissement(
+                $lu->description,
+                $sens,
+                $lu->conteneurs !== [],
+                $lu->horsConteneur,
+                $lu->poidsBrutKg,
+                $lu->vehicules,
+            )?->value,
         ]);
 
         if ($lu->conteneurs === []) {
@@ -146,7 +141,7 @@ final class ImporteUnManifesteAwmds
                 // type conteneur — la liquidation la bascule alors sur
                 // l'assiette du connaissement. Une taille absente laisse la
                 // ligne à qualifier plutôt que devinée.
-                'type_marchandise' => ($bois ?? TypeMarchandise::conteneurDepuis($c->taille, $lu->description))?->value,
+                'type_marchandise' => TypeMarchandise::pourLaBoite($lu->description, $sens, $c->taille)?->value,
                 'created_at' => $maintenant,
                 'updated_at' => $maintenant,
             ],

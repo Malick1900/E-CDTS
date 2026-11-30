@@ -14,6 +14,8 @@ use App\Models\Consignataire;
 use App\Models\Escale;
 use App\Models\Manifeste;
 use App\Models\ManifesteBl;
+use App\Models\ManifesteConteneur;
+use App\Models\ManifesteCorrection;
 use App\Models\MouvementNavire;
 use App\Models\Navire;
 use App\Models\Port;
@@ -23,6 +25,7 @@ use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Testing\TestResponse;
 use Tests\TestCase;
 
 /**
@@ -367,11 +370,11 @@ class ManifesteRenseignementTest extends TestCase
     }
 
     /**
-     * Le volume que le fichier tait se saisit, et lui seul (ADR-0054).
+     * Le volume que le fichier tait se saisit — une correction comme une
+     * autre, tracée face à la pièce (ADR-0054, ADR-0055).
      *
      * Le bois se facture au mètre cube : sans volume, la ligne ne se chiffre
-     * jamais. Le consignataire le complète ; le volume que le fichier donne,
-     * lui, ne se réécrit pas — le XML reste la pièce probante.
+     * jamais, et la transmission reste fermée tant qu'il manque.
      */
     public function test_le_consignataire_complete_le_volume_que_le_fichier_tait(): void
     {
@@ -380,14 +383,12 @@ class ManifesteRenseignementTest extends TestCase
             'fichier' => $this->fichierBois($escale),
         ]);
 
-        [$muet, $renseigne] = $escale->fresh()->manifeste->bls->whereNotNull('type_marchandise')->values()->all();
+        [$muet] = $escale->fresh()->manifeste->bls->whereNotNull('type_marchandise')->values()->all();
         // Le profil SAGA du GFS RHEA : du bois, et pas de volume.
         $muet->update(['volume_m3' => 0]);
-        $url = "/dossiers/{$escale->id}/manifeste/connaissements";
 
         // Typé bois, mais sans volume : la ligne reste à qualifier, et la
-        // transmission est bloquée tant que le consignataire ne l'a pas dit.
-        // Le bois ne se facture jamais au poids (ADR-0047).
+        // transmission est bloquée. Le bois ne se facture jamais au poids.
         // (L'autre ligne à qualifier est le BL sans désignation de la fixture.)
         $avant = app(LiquideLeManifeste::class)->handle($escale->fresh()->manifeste);
         $this->assertSame(2, $avant['totaux']->aQualifier);
@@ -396,24 +397,185 @@ class ManifesteRenseignementTest extends TestCase
             $avant['totaux']->lignes,
         ));
 
-        $this->actingAs($this->agent)
-            ->patch("{$url}/{$muet->id}/volume", ['volume_m3' => 0])
-            ->assertSessionHasErrors('volume_m3');
+        $this->corriger($escale, $muet, 'volume_m3', 'beaucoup')->assertSessionHasErrors('valeur');
+        $this->corriger($escale, $muet, 'volume_m3', 46.1)->assertSessionHasNoErrors();
+
+        $this->assertSame('46.100', $muet->fresh()->volume_m3);
+        $this->assertSame(1, app(LiquideLeManifeste::class)->handle($escale->fresh()->manifeste)['totaux']->aQualifier);
+        $this->assertDatabaseHas('manifeste_corrections', [
+            'manifeste_bl_id' => $muet->id,
+            'champ' => 'volume_m3',
+            'valeur_lue' => '0.000',
+            'valeur_corrigee' => '46.100',
+            'user_id' => $this->agent->id,
+        ]);
+    }
+
+    /**
+     * Corriger la désignation relance le classement — sauf là où quelqu'un a
+     * choisi la catégorie à la main (ADR-0055).
+     */
+    public function test_corriger_la_designation_relance_le_classement_sauf_choix_humain(): void
+    {
+        $escale = $this->dossier(SensTrafic::Export, nomDuNavire: 'GRANDE GHANA');
+        $this->actingAs($this->agent)->post("/dossiers/{$escale->id}/manifeste/xml", [
+            'fichier' => $this->fichierBois($escale),
+        ]);
+        [$auto, $choisi] = $escale->fresh()->manifeste->bls->whereNotNull('type_marchandise')->values()->all();
+        $lue = $auto->description;
+
+        // Proposé bois par le système : la correction le reclasse.
+        $this->corriger($escale, $auto, 'description', 'STEEL BEAMS')->assertSessionHasNoErrors();
+        $this->assertSame(TypeMarchandise::Conventionnel, $auto->fresh()->type_marchandise);
+        $this->assertDatabaseHas('manifeste_corrections', [
+            'manifeste_bl_id' => $auto->id,
+            'champ' => 'description',
+            'valeur_lue' => $lue,
+            'valeur_corrigee' => 'STEEL BEAMS',
+        ]);
+
+        // Choisi à la main : la correction n'y touche pas.
+        $this->actingAs($this->agent)->patch("/dossiers/{$escale->id}/manifeste/qualification", [
+            'cle' => 'v:'.$choisi->id,
+            'type' => TypeMarchandise::VracSolide->value,
+        ]);
+        $this->corriger($escale, $choisi, 'description', 'STEEL BEAMS')->assertSessionHasNoErrors();
+        $this->assertSame(TypeMarchandise::VracSolide, $choisi->fresh()->type_marchandise);
+    }
+
+    /**
+     * Tout se corrige sauf le montant ; et un n° de BL ne se corrige pas en un
+     * n° déjà pris — ce serait fabriquer un doublon.
+     */
+    public function test_le_montant_ne_se_corrige_pas_ni_un_n_de_bl_deja_pris(): void
+    {
+        $escale = $this->dossier(SensTrafic::Export, nomDuNavire: 'GRANDE GHANA');
+        $this->actingAs($this->agent)->post("/dossiers/{$escale->id}/manifeste/xml", [
+            'fichier' => $this->fichierBois($escale),
+        ]);
+        [$premier, $second] = $escale->fresh()->manifeste->bls->values()->all();
+        $origine = $premier->reference;
+
+        $this->corriger($escale, $premier, 'montant', 1)->assertSessionHasErrors('champ');
+        $this->corriger($escale, $premier, 'reference', $second->reference)->assertSessionHasErrors('valeur');
+
+        // Deux corrections du même champ : la valeur du fichier reste celle de
+        // la première.
+        $this->corriger($escale, $premier, 'reference', 'S000000001')->assertSessionHasNoErrors();
+        $this->corriger($escale, $premier, 'reference', 'S000000002')->assertSessionHasNoErrors();
+
+        $this->assertSame('S000000002', $premier->fresh()->reference);
+        $this->assertSame(
+            [$origine, 'S000000001'],
+            ManifesteCorrection::query()->where('manifeste_bl_id', $premier->id)->orderBy('id')->pluck('valeur_lue')->all(),
+        );
+    }
+
+    /** La taille corrigée d'une boîte change sa catégorie proposée — le froid reste. */
+    public function test_corriger_la_taille_d_une_boite_la_reclasse(): void
+    {
+        $escale = $this->dossier();
+        $this->actingAs($this->agent)->post("/dossiers/{$escale->id}/manifeste/xml", [
+            'fichier' => $this->fichierXml($escale),
+        ]);
+        $boite = ManifesteConteneur::query()->where('reference', 'MSCU1234567')->firstOrFail();
+        $this->assertSame(TypeMarchandise::Conteneur40F, $boite->type_marchandise);
 
         $this->actingAs($this->agent)
-            ->patch("{$url}/{$muet->id}/volume", ['volume_m3' => 46.1])
+            ->patch("/dossiers/{$escale->id}/manifeste/conteneurs/{$boite->id}/champ", ['champ' => 'taille', 'valeur' => 20])
             ->assertSessionHasNoErrors();
 
-        $muet->refresh();
-        $this->assertSame('46.100', $muet->volume_m3);
-        $this->assertTrue($muet->volume_saisi);
-        $this->assertSame(1, app(LiquideLeManifeste::class)->handle($escale->fresh()->manifeste)['totaux']->aQualifier);
+        $this->assertSame(TypeMarchandise::Conteneur20F, $boite->fresh()->type_marchandise);
+        $this->assertDatabaseHas('manifeste_corrections', [
+            'manifeste_conteneur_id' => $boite->id,
+            'champ' => 'conteneur.taille',
+            'valeur_lue' => '40',
+            'valeur_corrigee' => '20',
+        ]);
+    }
 
-        // Un volume que le fichier donne n'est pas à la main du déclarant.
+    /**
+     * Un manifeste importé gagne ou perd un connaissement, et la trace le dit ;
+     * le formulaire qui réécrit tout sans trace lui reste fermé.
+     */
+    public function test_ajouter_ou_supprimer_un_connaissement_importe_se_consigne(): void
+    {
+        $escale = $this->dossier();
+        $this->actingAs($this->agent)->post("/dossiers/{$escale->id}/manifeste/xml", [
+            'fichier' => $this->fichierXml($escale),
+        ]);
+        $url = "/dossiers/{$escale->id}/manifeste/connaissements";
+        $doublon = $escale->fresh()->manifeste->bls->first();
+
+        $this->actingAs($this->agent)->put("{$url}/{$doublon->id}", $this->connaissement())->assertForbidden();
+
+        $this->actingAs($this->agent)->delete("{$url}/{$doublon->id}")->assertRedirect();
+        $suppression = ManifesteCorrection::query()->where('champ', ManifesteCorrection::SUPPRESSION)->sole();
+        $this->assertSame($doublon->reference, $suppression->bl_reference);
+        $this->assertSame($doublon->reference, json_decode((string) $suppression->valeur_lue, true)['reference']);
+
+        $this->actingAs($this->agent)->post($url, $this->connaissement())->assertRedirect();
+        $this->assertDatabaseHas('manifeste_corrections', [
+            'champ' => ManifesteCorrection::AJOUT,
+            'valeur_corrigee' => 'MSCUAB999888',
+        ]);
+    }
+
+    /** En saisie manuelle, il n'y a pas de fichier à confronter : rien à tracer. */
+    public function test_corriger_une_saisie_manuelle_ne_laisse_pas_de_trace(): void
+    {
+        $escale = $this->dossier();
+        $this->actingAs($this->agent)->post("/dossiers/{$escale->id}/manifeste/saisie");
+        $this->actingAs($this->agent)->post("/dossiers/{$escale->id}/manifeste/connaissements", $this->connaissement());
+        $bl = $escale->fresh()->manifeste->bls->sole();
+
+        $this->corriger($escale, $bl, 'poids_brut_kg', 25000)->assertSessionHasNoErrors();
+
+        $this->assertSame(25000, $bl->fresh()->poids_brut_kg);
+        $this->assertSame(0, ManifesteCorrection::query()->count());
+    }
+
+    /**
+     * Le même n° de BL deux fois : doublon certain, signalé dès l'aperçu et
+     * marqué dans le tableau, que l'on filtre.
+     */
+    public function test_un_doublon_se_signale_a_l_apercu_et_dans_le_tableau(): void
+    {
+        $escale = $this->dossier();
+        $xml = (string) $this->fichierXml($escale)->get();
+        $premier = substr($xml, strpos($xml, '<Bol_segment>'), strpos($xml, '</Bol_segment>') + 14 - strpos($xml, '<Bol_segment>'));
+        $avecDoublon = UploadedFile::fake()->createWithContent(
+            'doublon.xml',
+            str_replace(
+                ['<Total_number_of_bols>4</Total_number_of_bols>', $premier],
+                ['<Total_number_of_bols>5</Total_number_of_bols>', $premier.$premier],
+                $xml,
+            ),
+        );
+
         $this->actingAs($this->agent)
-            ->patch("{$url}/{$renseigne->id}/volume", ['volume_m3' => 1])
-            ->assertForbidden();
-        $this->assertFalse($renseigne->fresh()->volume_saisi);
+            ->post("/dossiers/{$escale->id}/manifeste/xml/apercu", ['fichier' => $avecDoublon])
+            ->assertSessionHas(
+                'inertia.flash_data.apercuManifeste.reserves',
+                fn (array $reserves): bool => str_contains(implode(' ', $reserves), 'doublon certain'),
+            );
+
+        $this->actingAs($this->agent)->post("/dossiers/{$escale->id}/manifeste/xml", ['fichier' => $avecDoublon]);
+
+        $this->actingAs($this->agent)
+            ->get("/dossiers/{$escale->id}/manifeste?type=doublons")
+            ->assertInertia(fn ($page) => $page
+                ->where('manifeste.filtres.type', 'doublons')
+                ->where('manifeste.lignes.0.doublon', 'certain'));
+    }
+
+    /** Corriger une cellule d'un connaissement — la route de l'écran. */
+    private function corriger(Escale $escale, ManifesteBl $bl, string $champ, mixed $valeur): TestResponse
+    {
+        return $this->actingAs($this->agent)->patch(
+            "/dossiers/{$escale->id}/manifeste/connaissements/{$bl->id}/champ",
+            ['champ' => $champ, 'valeur' => $valeur],
+        );
     }
 
     /**

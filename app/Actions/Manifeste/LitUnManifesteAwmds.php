@@ -92,6 +92,7 @@ final class LitUnManifesteAwmds
                 ...$this->controler($enTete, $bls),
                 ...$this->lacunes($bls),
                 ...$this->assiettesDouteuses($bls, $dossier->sens),
+                ...$this->doublons($bls),
                 ...$this->reserves($enTete, $dossier),
             ],
         );
@@ -648,6 +649,46 @@ final class LitUnManifesteAwmds
                 $vracLeger,
                 ['count' => $vracLeger],
             );
+        }
+
+        return $signaux;
+    }
+
+    /**
+     * Les doublons du fichier, dits dès l'aperçu — supprimés par l'humain,
+     * jamais d'office (ADR-0055).
+     *
+     * @param  list<BlLu>  $bls
+     * @return list<string>
+     */
+    private function doublons(array $bls): array
+    {
+        $reperes = RepereLesDoublons::parmi(array_map(
+            static fn (BlLu $bl): array => [
+                'reference' => $bl->reference,
+                'expediteur' => $bl->expediteur,
+                'destinataire' => $bl->destinataire,
+                'description' => $bl->description,
+                'poids' => $bl->poidsBrutKg,
+                'volume' => $bl->volumeM3,
+                'conteneurs' => array_map(static fn (ConteneurLu $c): string => $c->reference, $bl->conteneurs),
+            ],
+            $bls,
+        ));
+
+        $comptes = array_count_values($reperes);
+        $signaux = [];
+
+        if (($comptes[RepereLesDoublons::CERTAIN] ?? 0) > 0) {
+            $signaux[] = __(':count connaissements portent un n° déjà présent dans le fichier : doublon certain, à supprimer.', [
+                'count' => $comptes[RepereLesDoublons::CERTAIN],
+            ]);
+        }
+
+        if (($comptes[RepereLesDoublons::POSSIBLE] ?? 0) > 0) {
+            $signaux[] = __(':count connaissements ont le même contenu qu’un autre sous un n° différent : doublon possible, à vérifier.', [
+                'count' => $comptes[RepereLesDoublons::POSSIBLE],
+            ]);
         }
 
         return $signaux;

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Actions\Liquidation\LiquideLeManifeste;
 use App\Actions\Manifeste\ImporteUnManifesteAwmds;
+use App\Actions\Manifeste\RepereLesDoublons;
 use App\Concerns\GardeLeManifeste;
 use App\DataTransferObjects\LigneManifeste;
 use App\Enums\EtapeDossier;
@@ -14,6 +15,7 @@ use App\Models\Escale;
 use App\Models\Manifeste;
 use App\Models\ManifesteBl;
 use App\Models\ManifesteConteneur;
+use App\Models\ManifesteCorrection;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -50,6 +52,9 @@ class ManifesteEscaleController extends Controller
 
     /** La pastille qui ne désigne pas un type, mais ce qui n'en a pas encore. */
     private const A_QUALIFIER = 'a-qualifier';
+
+    /** Le filtre des doublons repérés (ADR-0055). */
+    private const DOUBLONS = 'doublons';
 
     public function __construct(private LiquideLeManifeste $liquideLeManifeste) {}
 
@@ -147,34 +152,6 @@ class ManifesteEscaleController extends Controller
     }
 
     /**
-     * Compléter le volume qu'un connaissement ne donne pas (ADR-0054).
-     *
-     * Le bois se facture au seul mètre cube, et certains transporteurs n'en
-     * transmettent pas : sans ce geste, la ligne ne se chiffre jamais. C'est le
-     * seul champ d'un BL importé qu'on touche — le XML reste la pièce
-     * probante, et un volume que le fichier DONNE ne se réécrit pas.
-     */
-    public function completerVolume(Request $request, Escale $escale, ManifesteBl $connaissement): RedirectResponse
-    {
-        $this->assureLeDossier($request, $escale);
-        $manifeste = $this->manifesteModifiable($escale);
-
-        abort_unless($connaissement->manifeste_id === $manifeste->id, 404);
-        abort_unless($connaissement->volumeManquant() || $connaissement->volume_saisi, 403);
-
-        $valide = $request->validate([
-            'volume_m3' => ['required', 'numeric', 'gt:0', 'max:999999.999'],
-        ]);
-
-        $connaissement->update([
-            'volume_m3' => $valide['volume_m3'],
-            'volume_saisi' => true,
-        ]);
-
-        return back();
-    }
-
-    /**
      * Reprendre le manifeste à zéro (WF4).
      *
      * Avant transmission, la correction est **libre** : le consignataire qui
@@ -227,10 +204,12 @@ class ManifesteEscaleController extends Controller
     private function tableau(Manifeste $manifeste, Request $request): array
     {
         ['lignes' => $lignes, 'totaux' => $totaux] = $this->liquideLeManifeste->handle($manifeste);
+        $doublons = $this->doublons($manifeste);
+        $corrections = $this->corrections($manifeste);
 
         $recherche = trim($request->string('q')->toString());
         $type = $request->string('type')->toString();
-        $filtrees = $this->filtrer($lignes, $recherche, $type);
+        $filtrees = $this->filtrer($lignes, $recherche, $type, $doublons);
 
         $parPage = in_array($request->integer('parPage'), self::PAS, strict: true)
             ? $request->integer('parPage')
@@ -258,9 +237,12 @@ class ManifesteEscaleController extends Controller
             'obstacles' => $manifeste->obstaclesALaTransmission($totaux->aQualifier, $totaux->lignes),
 
             'lignes' => array_map(
-                fn (LigneManifeste $l): array => $this->ligne($l),
+                fn (LigneManifeste $l): array => $this->ligne($l, $corrections, $doublons),
                 array_slice($filtrees, ($page - 1) * $parPage, $parPage),
             ),
+            // Les connaissements retirés d'un manifeste importé : la ligne a
+            // disparu, la trace reste (ADR-0055).
+            'supprimes' => $corrections['supprimes'],
             'page' => $page,
             'parPage' => $parPage,
             'pas' => self::PAS,
@@ -292,13 +274,14 @@ class ManifesteEscaleController extends Controller
      * boîte, sa marchandise, et les deux parties du contrat.
      *
      * @param  list<LigneManifeste>  $lignes
+     * @param  array<int|string, string>  $doublons
      * @return list<LigneManifeste>
      */
-    private function filtrer(array $lignes, string $recherche, string $type): array
+    private function filtrer(array $lignes, string $recherche, string $type, array $doublons): array
     {
         $motif = mb_strtolower($recherche);
 
-        return array_values(array_filter($lignes, function (LigneManifeste $l) use ($motif, $type): bool {
+        return array_values(array_filter($lignes, function (LigneManifeste $l) use ($motif, $type, $doublons): bool {
             if ($motif !== '') {
                 $champs = mb_strtolower(implode(' ', array_filter([
                     $l->bl,
@@ -317,6 +300,10 @@ class ManifesteEscaleController extends Controller
                 return $l->aQualifier();
             }
 
+            if ($type === self::DOUBLONS) {
+                return isset($doublons[$l->blId]);
+            }
+
             return ! $this->filtreValide($type) || $l->type?->value === $type;
         }));
     }
@@ -324,7 +311,79 @@ class ManifesteEscaleController extends Controller
     /** Un filtre inconnu vaut « tout » — une URL bricolée ne casse pas l'écran. */
     private function filtreValide(string $type): bool
     {
-        return $type === self::A_QUALIFIER || in_array($type, TypeMarchandise::values(), strict: true);
+        return $type === self::A_QUALIFIER
+            || $type === self::DOUBLONS
+            || in_array($type, TypeMarchandise::values(), strict: true);
+    }
+
+    /**
+     * Les doublons du manifeste, par connaissement (ADR-0055).
+     *
+     * @return array<int|string, string>
+     */
+    private function doublons(Manifeste $manifeste): array
+    {
+        return RepereLesDoublons::parmi(
+            $manifeste->bls()
+                ->with('conteneurs:id,manifeste_bl_id,reference')
+                ->get()
+                ->mapWithKeys(static fn (ManifesteBl $bl): array => [$bl->id => [
+                    'reference' => $bl->reference,
+                    'expediteur' => $bl->expediteur,
+                    'destinataire' => $bl->destinataire,
+                    'description' => $bl->description,
+                    'poids' => $bl->poids_brut_kg,
+                    'volume' => $bl->volume(),
+                    'conteneurs' => $bl->conteneurs->map(static fn (ManifesteConteneur $c): string => $c->reference)->all(),
+                ]])
+                ->all(),
+        );
+    }
+
+    /**
+     * L'historique des corrections, rangé pour l'écran : par champ, la valeur
+     * du fichier (celle de la PREMIÈRE correction) et l'auteur de la dernière.
+     *
+     * @return array{bl: array<int, array<string, mixed>>, boite: array<int, array<string, mixed>>, ajoutes: array<int, bool>, supprimes: list<array<string, mixed>>}
+     */
+    private function corrections(Manifeste $manifeste): array
+    {
+        $rangees = ['bl' => [], 'boite' => [], 'ajoutes' => [], 'supprimes' => []];
+
+        foreach ($manifeste->corrections()->with('user:id,name')->orderBy('id')->get() as $c) {
+            $trace = ['par' => $c->user?->name, 'le' => $c->created_at?->toIso8601String()];
+
+            if ($c->champ === ManifesteCorrection::SUPPRESSION) {
+                $rangees['supprimes'][] = ['reference' => $c->bl_reference, ...$trace];
+
+                continue;
+            }
+
+            if ($c->champ === ManifesteCorrection::AJOUT) {
+                if ($c->manifeste_bl_id !== null) {
+                    $rangees['ajoutes'][$c->manifeste_bl_id] = true;
+                }
+
+                continue;
+            }
+
+            [$maille, $id] = str_starts_with($c->champ, ManifesteCorrection::BOITE)
+                ? ['boite', $c->manifeste_conteneur_id]
+                : ['bl', $c->manifeste_bl_id];
+
+            // La ligne corrigée a disparu depuis : sa trace reste en base,
+            // mais n'a plus de cellule où s'afficher.
+            if ($id === null) {
+                continue;
+            }
+
+            $rangees[$maille][$id][$c->champ] = [
+                'origine' => $rangees[$maille][$id][$c->champ]['origine'] ?? $c->valeur_lue,
+                ...$trace,
+            ];
+        }
+
+        return $rangees;
     }
 
     /**
@@ -332,10 +391,14 @@ class ManifesteEscaleController extends Controller
      * retenu : quand deux unités s'affrontent, le consignataire doit pouvoir
      * lire laquelle a gagné.
      *
+     * @param  array{bl: array<int, array<string, mixed>>, boite: array<int, array<string, mixed>>, ajoutes: array<int, bool>, supprimes: list<array<string, mixed>>}  $corrections
+     * @param  array<int|string, string>  $doublons
      * @return array<string, mixed>
      */
-    private function ligne(LigneManifeste $l): array
+    private function ligne(LigneManifeste $l, array $corrections, array $doublons): array
     {
+        $boite = str_starts_with($l->cle, 'c:') ? (int) substr($l->cle, 2) : null;
+
         return [
             'cle' => $l->cle,
             'numero' => $l->numero,
@@ -354,8 +417,16 @@ class ManifesteEscaleController extends Controller
             'poidsKg' => $l->poidsKg,
             'volumeM3' => $l->volumeM3,
             'volumeManquant' => $l->volumeManquant,
-            'volumeSaisi' => $l->volumeSaisi,
             'porteeAilleurs' => $l->porteeAilleurs,
+            'porteAssiette' => $l->porteAssiette,
+            // Ce qui a été corrigé sur la ligne, face au fichier : les champs
+            // du BL, puis ceux de la boîte, préfixés (ADR-0055).
+            'corrections' => [
+                ...($corrections['bl'][$l->blId] ?? []),
+                ...($boite === null ? [] : ($corrections['boite'][$boite] ?? [])),
+            ],
+            'ajoute' => isset($corrections['ajoutes'][$l->blId]),
+            'doublon' => $doublons[$l->blId] ?? null,
             'colis' => $l->colis,
             'vehicules' => $l->vehicules,
             'type' => $l->type?->value,

@@ -209,6 +209,16 @@ class Manifeste extends Model
         return $this->belongsTo(User::class, 'depose_par');
     }
 
+    /**
+     * L'historique des corrections du manifeste importé (ADR-0055).
+     *
+     * @return HasMany<ManifesteCorrection, $this>
+     */
+    public function corrections(): HasMany
+    {
+        return $this->hasMany(ManifesteCorrection::class);
+    }
+
     /** @return HasMany<ManifesteBl, $this> */
     public function bls(): HasMany
     {
