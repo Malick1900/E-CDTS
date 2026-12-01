@@ -110,20 +110,22 @@ const styleEnTete = (
     zIndex: 2,
     background: '#1D3E9C',
     color: '#FFFFFF',
-    fontSize: 10.5,
+    fontSize: 10,
     fontWeight: 700,
-    letterSpacing: '.05em',
+    letterSpacing: '.03em',
+    lineHeight: 1.2,
     textTransform: 'uppercase',
     textAlign: alignement,
-    padding: '9px 12px',
+    padding: '6px 10px',
     borderBottom: '2px solid #142C73',
     ...(largeur === null ? {} : { width: largeur }),
 });
 
 const cellule: CSSProperties = {
-    padding: '7px 12px',
+    padding: '2px 10px',
     borderBottom: BORDURE,
-    fontSize: 12.5,
+    fontSize: 12,
+    lineHeight: 1.25,
     color: '#3A4356',
 };
 
@@ -184,7 +186,7 @@ function Pastille({
                 background: fond,
                 border: `1px solid ${bord}`,
                 borderRadius: 5,
-                padding: '3px 9px',
+                padding: '2px 9px',
                 fontVariantNumeric: 'tabular-nums',
                 whiteSpace: 'nowrap',
             }}
@@ -382,7 +384,7 @@ export default function ManifesteTableauEcran({
                 <td
                     style={{
                         ...cellule,
-                        padding: '7px 6px',
+                        padding: '2px 6px',
                         fontSize: 11.5,
                         color: '#8A93A6',
                         fontVariantNumeric: 'tabular-nums',
@@ -462,7 +464,7 @@ export default function ManifesteTableauEcran({
                         <td
                             style={{
                                 ...cellule,
-                                padding: '7px 10px',
+                                padding: '2px 10px',
                                 textAlign: 'center',
                             }}
                         >
@@ -487,10 +489,11 @@ export default function ManifesteTableauEcran({
 
                         <td
                             title={`${l.portChargement ?? ''} — ${l.portChargementNom ?? ''}`}
-                            style={cellule}
+                            style={{ ...cellule, ...tronque }}
                         >
                             <div
                                 style={{
+                                    display: 'inline',
                                     fontSize: 12,
                                     fontWeight: 600,
                                     color: '#1A1F2E',
@@ -507,8 +510,9 @@ export default function ManifesteTableauEcran({
                             </div>
                             <div
                                 style={{
-                                    ...tronque,
-                                    fontSize: 11,
+                                    display: 'inline',
+                                    marginLeft: 5,
+                                    fontSize: 10.5,
                                     color: '#8A93A6',
                                 }}
                             >
@@ -518,10 +522,11 @@ export default function ManifesteTableauEcran({
 
                         <td
                             title={`${l.portDechargement ?? ''} — ${l.portDechargementNom ?? ''}`}
-                            style={cellule}
+                            style={{ ...cellule, ...tronque }}
                         >
                             <div
                                 style={{
+                                    display: 'inline',
                                     fontSize: 12,
                                     fontWeight: 600,
                                     color: '#1A1F2E',
@@ -538,8 +543,9 @@ export default function ManifesteTableauEcran({
                             </div>
                             <div
                                 style={{
-                                    ...tronque,
-                                    fontSize: 11,
+                                    display: 'inline',
+                                    marginLeft: 5,
+                                    fontSize: 10.5,
                                     color: '#8A93A6',
                                 }}
                             >
@@ -598,7 +604,7 @@ export default function ManifesteTableauEcran({
                 <td
                     style={{
                         ...cellule,
-                        padding: '7px 8px',
+                        padding: '2px 8px',
                         fontSize: 12,
                         textAlign: 'center',
                         fontVariantNumeric: 'tabular-nums',
@@ -733,11 +739,18 @@ export default function ManifesteTableauEcran({
                         disabled={!peutQualifier || !manifeste.modifiable}
                         onChange={(e) => qualifier(l, e.target.value)}
                         aria-label={`Catégorie CDTS de la ligne ${l.numero}`}
+                        title={
+                            l.type !== null && aQualifier && !sous
+                                ? l.volumeManquant
+                                    ? 'Volume à saisir : le fichier ne donne pas de volume, la ligne ne se chiffre pas sans lui.'
+                                    : 'Aucune assiette pour ce type sur cette ligne.'
+                                : undefined
+                        }
                         style={{
                             width: '100%',
-                            height: 30,
-                            borderRadius: 5,
-                            fontSize: 12.5,
+                            height: 19,
+                            borderRadius: 4,
+                            fontSize: 11.5,
                             color: manifeste.modifiable ? '#1A1F2E' : '#5A6478',
                             border: `1px solid ${aQualifier ? '#DBA49B' : '#D8DEE9'}`,
                             background: !manifeste.modifiable
@@ -759,34 +772,12 @@ export default function ManifesteTableauEcran({
                             </option>
                         ))}
                     </select>
-                    {/* Qualifiée mais sans montant : le
-                                        type ne trouve aucune assiette sur
-                                        cette maille. On ne devine pas. */}
-                    {l.type !== null && aQualifier ? (
-                        <div
-                            title={
-                                l.volumeManquant
-                                    ? 'Le fichier ne donne pas de volume : saisissez-le pour chiffrer la ligne.'
-                                    : 'Ce type ne se facture pas sur cette ligne : son assiette appartient au connaissement, pas à la boîte.'
-                            }
-                            style={{
-                                fontSize: 10.5,
-                                fontWeight: 600,
-                                color: '#B26200',
-                                marginTop: 3,
-                            }}
-                        >
-                            {l.volumeManquant
-                                ? 'Volume à saisir'
-                                : 'Aucune assiette pour ce type'}
-                        </div>
-                    ) : null}
                 </td>
 
                 <td
                     style={{
                         ...nombre,
-                        padding: '7px 14px',
+                        padding: '2px 12px',
                         fontWeight: 700,
                     }}
                 >
@@ -804,24 +795,22 @@ export default function ManifesteTableauEcran({
                     ) : l.montant === null ? (
                         <span style={{ color: '#B4BCC9' }}>—</span>
                     ) : (
-                        <>
-                            <div>{formatNombre(l.montant)}</div>
-                            {/* Quand deux unités
-                                                s'affrontent, dire laquelle a
-                                                gagné : le montant seul n'est
-                                                pas opposable. */}
-                            <div
+                        <span style={{ whiteSpace: 'nowrap' }}>
+                            {/* Quand deux unités s'affrontent, dire laquelle a
+                            gagné : le montant seul n'est pas opposable. */}
+                            <span
                                 title={`Article de barème ${l.reference}, ${l.unite}`}
                                 style={{
-                                    fontSize: 10,
+                                    fontSize: 9.5,
                                     fontWeight: 600,
                                     color: '#A6AFC0',
-                                    marginTop: 1,
+                                    marginRight: 6,
                                 }}
                             >
                                 {l.reference} · {l.unite}
-                            </div>
-                        </>
+                            </span>
+                            {formatNombre(l.montant)}
+                        </span>
                     )}
                 </td>
             </tr>
@@ -874,7 +863,7 @@ export default function ManifesteTableauEcran({
                     background: '#F1F5FC',
                 }}
             >
-                <td style={{ ...cellule, padding: '7px 6px' }}>
+                <td style={{ ...cellule, padding: '2px 6px' }}>
                     <button
                         type="button"
                         aria-expanded={!replie}
@@ -923,7 +912,7 @@ export default function ManifesteTableauEcran({
                 <td
                     style={{
                         ...cellule,
-                        padding: '7px 10px',
+                        padding: '2px 10px',
                         textAlign: 'center',
                     }}
                 >
@@ -961,10 +950,11 @@ export default function ManifesteTableauEcran({
                         <td
                             key={sens}
                             title={`${code ?? ''} — ${nom ?? ''}`}
-                            style={cellule}
+                            style={{ ...cellule, ...tronque }}
                         >
                             <div
                                 style={{
+                                    display: 'inline',
                                     fontSize: 12,
                                     fontWeight: 600,
                                     color: '#1A1F2E',
@@ -981,8 +971,9 @@ export default function ManifesteTableauEcran({
                             </div>
                             <div
                                 style={{
-                                    ...tronque,
-                                    fontSize: 11,
+                                    display: 'inline',
+                                    marginLeft: 5,
+                                    fontSize: 10.5,
                                     color: '#8A93A6',
                                 }}
                             >
@@ -1118,7 +1109,7 @@ export default function ManifesteTableauEcran({
                 </td>
                 <td
                     title="Le montant du connaissement : la somme de ses lignes"
-                    style={{ ...nombre, padding: '7px 14px', fontWeight: 800 }}
+                    style={{ ...nombre, padding: '2px 12px', fontWeight: 800 }}
                 >
                     {resume.montant === null ? (
                         <span style={{ color: '#B4BCC9' }}>—</span>
@@ -1152,7 +1143,7 @@ export default function ManifesteTableauEcran({
                     alignItems: 'center',
                     flexWrap: 'wrap',
                     gap: '10px 12px',
-                    padding: '12px 18px',
+                    padding: '4px 18px',
                     borderBottom: BORDURE,
                     flex: 'none',
                     background: '#FBFCFE',
@@ -1193,7 +1184,7 @@ export default function ManifesteTableauEcran({
                         placeholder="Rechercher BL, conteneur, marchandise, expéditeur…"
                         style={{
                             width: 290,
-                            height: 34,
+                            height: 28,
                             border: '1px solid #D8DEE9',
                             borderRadius: 6,
                             padding: '0 12px 0 32px',
@@ -1209,7 +1200,7 @@ export default function ManifesteTableauEcran({
                     value={manifeste.filtres.type}
                     onChange={(e) => filtrer({ type: e.target.value, page: 1 })}
                     style={{
-                        height: 34,
+                        height: 28,
                         border: '1px solid #D8DEE9',
                         borderRadius: 6,
                         background: '#fff',
@@ -1262,7 +1253,7 @@ export default function ManifesteTableauEcran({
                             border: '1px solid #D8DEE9',
                             background: '#fff',
                             borderRadius: 6,
-                            height: 30,
+                            height: 28,
                             padding: '0 10px',
                             fontSize: 12,
                             fontWeight: 600,
@@ -1315,19 +1306,19 @@ export default function ManifesteTableauEcran({
                                     ...styleEnTete(46),
                                     color: '#B9C6ED',
                                     fontWeight: 600,
-                                    padding: '9px 10px',
+                                    padding: '6px 10px',
                                 }}
                             >
                                 #
                             </th>
                             <th style={styleEnTete(150)}>N° BL</th>
-                            <th style={styleEnTete(92, 'center')}>Type BL</th>
+                            <th style={styleEnTete(80, 'center')}>Type BL</th>
                             <th style={styleEnTete(120)}>Port chargement</th>
                             <th style={styleEnTete(120)}>Port déchargement</th>
                             <th style={styleEnTete(148)}>Expéditeur</th>
                             <th style={styleEnTete(148)}>Destinataire</th>
                             <th style={styleEnTete(118)}>N° conteneur</th>
-                            <th style={styleEnTete(96, 'center')}>Taille TC</th>
+                            <th style={styleEnTete(72, 'center')}>Taille TC</th>
                             <th style={styleEnTete(null)}>
                                 Désignation marchandise
                             </th>
@@ -1352,8 +1343,8 @@ export default function ManifesteTableauEcran({
                             </th>
                             <th
                                 style={{
-                                    ...styleEnTete(126, 'right'),
-                                    padding: '9px 14px',
+                                    ...styleEnTete(168, 'right'),
+                                    padding: '6px 14px',
                                 }}
                             >
                                 Montant (FCFA)
@@ -1411,7 +1402,7 @@ export default function ManifesteTableauEcran({
                     display: 'flex',
                     alignItems: 'center',
                     gap: 14,
-                    padding: '10px 18px',
+                    padding: '4px 18px',
                     background: '#142C73',
                     color: '#FFFFFF',
                     borderTop: '2px solid #1D3E9C',
@@ -1474,7 +1465,7 @@ export default function ManifesteTableauEcran({
                 </span>
                 <span
                     style={{
-                        fontSize: 20,
+                        fontSize: 17,
                         fontWeight: 800,
                         fontVariantNumeric: 'tabular-nums',
                         letterSpacing: '.01em',
@@ -1491,7 +1482,7 @@ export default function ManifesteTableauEcran({
                     display: 'flex',
                     alignItems: 'center',
                     gap: 14,
-                    padding: '9px 18px',
+                    padding: '2px 18px',
                     borderTop: BORDURE,
                     flex: 'none',
                     background: '#FBFCFE',
@@ -1533,7 +1524,7 @@ export default function ManifesteTableauEcran({
                             })
                         }
                         style={{
-                            height: 28,
+                            height: 26,
                             border: '1px solid #D8DEE9',
                             borderRadius: 5,
                             background: '#fff',
@@ -1562,7 +1553,7 @@ export default function ManifesteTableauEcran({
                                 disabled={courante}
                                 style={{
                                     minWidth: 28,
-                                    height: 28,
+                                    height: 26,
                                     padding: '0 6px',
                                     borderRadius: 5,
                                     fontSize: 12.5,

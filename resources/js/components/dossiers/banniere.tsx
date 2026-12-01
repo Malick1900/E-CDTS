@@ -30,11 +30,13 @@ const ETIQUETTE: CSSProperties = {
     letterSpacing: '.07em',
     color: '#8A93A6',
     textTransform: 'uppercase',
-    marginBottom: 2,
+    lineHeight: 1.25,
+    marginBottom: 1,
 };
 
 const VALEUR: CSSProperties = {
     fontSize: 13,
+    lineHeight: 1.25,
     fontWeight: 600,
     color: '#1A1F2E',
     whiteSpace: 'nowrap',
@@ -44,8 +46,9 @@ const VALEUR: CSSProperties = {
 
 const NOTE: CSSProperties = {
     fontSize: 9,
+    lineHeight: 1.2,
     color: '#A6AFC0',
-    marginTop: 1,
+    marginTop: 0,
     whiteSpace: 'nowrap',
     overflow: 'hidden',
     textOverflow: 'ellipsis',
@@ -115,7 +118,7 @@ export default function Banniere({ dossier, circuit }: BanniereProps) {
                 position: 'relative',
             }}
         >
-            <div style={{ padding: '14px 24px' }}>
+            <div style={{ padding: '8px 24px' }}>
                 {/* ══ Fil d'Ariane ══ */}
                 <div
                     style={{
@@ -124,7 +127,7 @@ export default function Banniere({ dossier, circuit }: BanniereProps) {
                         gap: 6,
                         fontSize: 12,
                         color: '#5A6478',
-                        marginBottom: 10,
+                        marginBottom: 4,
                         flexWrap: 'wrap',
                     }}
                 >
@@ -235,7 +238,7 @@ export default function Banniere({ dossier, circuit }: BanniereProps) {
                         <h1
                             style={{
                                 margin: 0,
-                                fontSize: 20,
+                                fontSize: 18,
                                 fontWeight: 700,
                                 color: '#1A1F2E',
                                 letterSpacing: '-.01em',
@@ -282,7 +285,7 @@ export default function Banniere({ dossier, circuit }: BanniereProps) {
                         style={{
                             display: 'flex',
                             alignItems: 'flex-start',
-                            paddingTop: 6,
+                            paddingTop: 0,
                         }}
                     >
                         <Frise circuit={circuit} courante={dossier.etape} />
@@ -294,10 +297,10 @@ export default function Banniere({ dossier, circuit }: BanniereProps) {
                     style={{
                         display: 'grid',
                         gridTemplateColumns: 'repeat(6, minmax(118px, 1fr))',
-                        gap: '10px 18px',
+                        gap: '4px 18px',
                         borderTop: '1px solid #E7EBF2',
-                        marginTop: 12,
-                        paddingTop: 11,
+                        marginTop: 6,
+                        paddingTop: 6,
                     }}
                 >
                     <Cellule
@@ -405,8 +408,8 @@ export default function Banniere({ dossier, circuit }: BanniereProps) {
                 {/* ══ La référence interne — l'identité qui ne bouge jamais ══ */}
                 <div
                     style={{
-                        marginTop: 10,
-                        paddingTop: 9,
+                        marginTop: 5,
+                        paddingTop: 5,
                         borderTop: '1px solid #F0F2F7',
                         display: 'flex',
                         alignItems: 'center',

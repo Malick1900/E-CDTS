@@ -30,6 +30,7 @@
 4. **La page se compte en connaissements** (« Connaissements 1–25 sur 33 ») : un BL n'est jamais coupé entre deux pages. Chaque en-tête se replie (▾/▸) ; « Tout replier » donne une vue d'un BL par ligne.
 5. **Clic sur l'en-tête** : la fiche du connaissement, sans section Conteneur ; clic sur une boîte : la fiche avec sa section Conteneur (ADR-0055).
 **Alternatives écartées :** *fusionner verticalement les cellules du BL (rowspan)*, comme dans un tableur — la fusion se casse quand un BL chevauche deux pages, et chaque ligne devient plus difficile à cliquer ; *répéter les quantités du BL sur chaque boîte, grisées* — la confusion demeure, et le total visuel de la colonne devient faux.
+6. **Un affichage dense, même structure** (porteur, 2026-12-01 : « au moins 10 lignes, je vise 16 ou 17 ») : lignes de 24 px (marges de 2 px, menu de catégorie de 19 px), port et nom sur une ligne, article de barème et montant côte à côte, barres et bannière resserrées. À 1914 × 955, la zone montre environ 17 lignes contre 4 à 5 avant. La mention sous la catégorie (« Volume à saisir », « Aucune assiette pour ce type ») devient l'infobulle du menu — et disparaît des boîtes groupées, où elle trompait : l'assiette est portée par l'en-tête, qui dit déjà « m³ ? » et « N lignes à qualifier ».
 **Conséquences :** le payload du tableau gagne `totalConnaissements`, `connaissements` (résumé par BL de la page) et, par ligne, `colisConteneur` ; `total` et `totalLignes` restent des comptes de lignes (barre d'outils, filtres).
 
 ---

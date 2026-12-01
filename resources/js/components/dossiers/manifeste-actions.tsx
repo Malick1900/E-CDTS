@@ -36,7 +36,7 @@ const BANDEAU: CSSProperties = {
     alignItems: 'center',
     flexWrap: 'wrap',
     gap: '10px 12px',
-    padding: '10px 18px',
+    padding: '4px 18px',
     borderBottom: '1px solid #E7EBF2',
     background: '#FBFCFE',
     flex: 'none',
@@ -50,7 +50,7 @@ const LIEN: CSSProperties = {
 };
 
 const BOUTON_CLAIR: CSSProperties = {
-    height: 32,
+    height: 28,
     padding: '0 13px',
     border: '1px solid #C3D0F0',
     borderRadius: 6,
@@ -62,7 +62,7 @@ const BOUTON_CLAIR: CSSProperties = {
 };
 
 const BOUTON_ROUGE: CSSProperties = {
-    height: 32,
+    height: 28,
     padding: '0 13px',
     border: '1px solid #E4C4C1',
     borderRadius: 6,
@@ -74,7 +74,7 @@ const BOUTON_ROUGE: CSSProperties = {
 };
 
 const BOUTON_PLEIN = (actif: boolean): CSSProperties => ({
-    height: 32,
+    height: 28,
     padding: '0 16px',
     border: 'none',
     borderRadius: 6,
@@ -386,7 +386,7 @@ export default function ManifesteActions({
                         display: 'flex',
                         gap: 9,
                         alignItems: 'flex-start',
-                        padding: '9px 18px',
+                        padding: '3px 18px',
                         borderBottom: '1px solid #F0CFA0',
                         background: '#FDF1E3',
                         flex: 'none',

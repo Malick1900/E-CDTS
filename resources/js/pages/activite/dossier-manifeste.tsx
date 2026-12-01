@@ -140,7 +140,7 @@ export default function DossierManifesteEcran({
                         // Quand la place manque, c'est la page qui défile —
                         // jamais le tableau qui se comprime.
                         overflow: 'auto',
-                        padding: '16px 24px 18px',
+                        padding: '8px 24px',
                     }}
                 >
                     <div
@@ -164,7 +164,7 @@ export default function DossierManifesteEcran({
                                 padding: '0 18px',
                                 borderBottom: '1px solid #D8DEE9',
                                 flex: 'none',
-                                minHeight: 50,
+                                minHeight: 32,
                                 flexWrap: 'wrap',
                             }}
                         >
