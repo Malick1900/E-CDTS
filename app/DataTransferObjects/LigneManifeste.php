@@ -72,6 +72,12 @@ final readonly class LigneManifeste
          * colis ? C'est là, et là seulement, qu'elle se corrige (ADR-0055).
          */
         public bool $porteAssiette = true,
+        /**
+         * Les colis de la boîte, tels que son `ctn_segment` les déclare — la
+         * seule quantité que le fichier donne par conteneur. Leur somme est
+         * celle du connaissement.
+         */
+        public ?int $colisConteneur = null,
     ) {}
 
     /** La ligne attend-elle encore qu'on dise ce qu'elle est ? */

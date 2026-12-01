@@ -64,7 +64,7 @@ Le tableau de dépouillement s'affiche **à plat : 1 ligne = 1 conteneur** (le n
 
 Mais la **maille de facturation** reste le **BL** pour le poids/volume et le **conteneur** pour le forfait. D'où **3 règles de totaux non négociables** (sinon les agrégats explosent) :
 
-1. **Poids & volume ne se répètent PAS par ligne.** Ils sont au niveau BL : on les porte sur **une seule ligne du BL** (les autres lignes du même BL laissent la case vide). Le total en tonnes/m³ somme **une fois par BL**, jamais une fois par conteneur.
+1. **Poids & volume ne se répètent PAS par ligne.** Ils sont au niveau BL : un BL à plusieurs lignes les porte sur **son en-tête**, ses boîtes en retrait ne montrent que leurs propres colis (ADR-0056). Le total en tonnes/m³ somme **une fois par BL**, jamais une fois par conteneur.
 2. **Le montant dépend du moteur.** Forfait conteneur → **une ligne = un montant** (sommable par ligne). Vrac (tonne/cubage) → montant calculé **une seule fois au niveau BL**, jamais dupliqué.
 3. **« TOTAL TC » = conteneurs distincts, pas lignes.** Un conteneur groupé apparaît sous plusieurs BL → il ne compte **qu'une boîte** (déduplication sur `Ctn_reference`) **et ne paie qu'un forfait**, porté par le premier BL qui le déclare (ADR-0049). Le montant suit la même déduplication que le compte : une manutention, un montant. C'est la limite de la règle 2 ci-dessus.
 

@@ -215,9 +215,18 @@ class ManifesteEscaleController extends Controller
             ? $request->integer('parPage')
             : self::PAS[0];
 
-        $pages = max(1, (int) ceil(count($filtrees) / $parPage));
+        // La page se compte en connaissements : un BL ne se coupe jamais entre
+        // deux pages, son en-tête et ses boîtes restent ensemble.
+        $groupes = [];
+
+        foreach ($filtrees as $l) {
+            $groupes[$l->blId][] = $l;
+        }
+
+        $groupes = array_values($groupes);
+        $pages = max(1, (int) ceil(count($groupes) / $parPage));
         $page = min(max(1, $request->integer('page', 1)), $pages);
-        $affichees = array_slice($filtrees, ($page - 1) * $parPage, $parPage);
+        $affichees = array_merge([], ...array_slice($groupes, ($page - 1) * $parPage, $parPage));
 
         // La fiche d'une ligne corrige son connaissement : elle en lit les
         // quantités, même sur la boîte qui ne les porte pas à l'écran.
@@ -256,6 +265,12 @@ class ManifesteEscaleController extends Controller
             'pas' => self::PAS,
             'total' => count($filtrees),
             'totalLignes' => $totaux->lignes,
+            // Les connaissements du filtrage courant — l'unité de la page.
+            'totalConnaissements' => count($groupes),
+            'connaissements' => $this->resumes($lignes, array_column(array_map(
+                static fn (LigneManifeste $l): array => ['id' => $l->blId],
+                $affichees,
+            ), 'id', 'id')),
 
             'filtres' => [
                 'q' => $recherche,
@@ -395,6 +410,53 @@ class ManifesteEscaleController extends Controller
     }
 
     /**
+     * Ce que l'en-tête d'un connaissement résume de TOUTES ses lignes — pas
+     * des seules lignes filtrées : combien de boîtes, s'il a une part hors
+     * conteneur, ce qu'il doit, ce qui lui reste à qualifier.
+     *
+     * @param  list<LigneManifeste>  $lignes
+     * @param  array<int, int>  $retenus  les connaissements de la page
+     * @return array<int, array{lignes: int, boites: int, horsConteneur: bool, montant: int|null, aQualifier: int, types: list<string>}>
+     */
+    private function resumes(array $lignes, array $retenus): array
+    {
+        $resumes = [];
+
+        foreach ($lignes as $l) {
+            if (! isset($retenus[$l->blId])) {
+                continue;
+            }
+
+            $r = $resumes[$l->blId] ?? [
+                'lignes' => 0, 'boites' => 0, 'horsConteneur' => false,
+                'montant' => null, 'aQualifier' => 0, 'types' => [],
+            ];
+
+            $r['lignes']++;
+
+            if ($l->conteneur === null) {
+                $r['horsConteneur'] = true;
+            } else {
+                $r['boites']++;
+            }
+
+            if ($l->liquidation !== null) {
+                $r['montant'] = ($r['montant'] ?? 0) + $l->liquidation->montant;
+            } elseif (! $l->porteeAilleurs) {
+                $r['aQualifier']++;
+            }
+
+            if ($l->type !== null && ! in_array($l->type->value, $r['types'], true)) {
+                $r['types'][] = $l->type->value;
+            }
+
+            $resumes[$l->blId] = $r;
+        }
+
+        return $resumes;
+    }
+
+    /**
      * Une ligne du tableau. Le montant s'accompagne de l'article de barème
      * retenu : quand deux unités s'affrontent, le consignataire doit pouvoir
      * lire laquelle a gagné.
@@ -436,6 +498,7 @@ class ManifesteEscaleController extends Controller
             'ajoute' => isset($corrections['ajoutes'][$l->blId]),
             'doublon' => $doublons[$l->blId] ?? null,
             'colis' => $l->colis,
+            'colisConteneur' => $l->colisConteneur,
             'vehicules' => $l->vehicules,
             'assiettes' => [
                 'poidsKg' => $bl?->poids_brut_kg,

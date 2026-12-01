@@ -31,6 +31,11 @@ type LigneProps = {
     types: TypeRef[];
     /** Le champ cliqué dans le tableau : la fiche s'ouvre le curseur dedans. */
     champ: string | null;
+    /**
+     * Ouverte depuis l'en-tête d'un connaissement à plusieurs lignes : la
+     * fiche corrige le BL, sans boîte ; son montant est celui du BL entier.
+     */
+    entete?: boolean;
     onFermer: () => void;
 };
 
@@ -65,11 +70,15 @@ export default function ManifesteLigne({
     ligne,
     types,
     champ,
+    entete = false,
     onFermer,
 }: LigneProps) {
-    const boite = ligne.cle.startsWith('c:')
-        ? Number(ligne.cle.slice(2))
-        : null;
+    const boite =
+        !entete && ligne.cle.startsWith('c:')
+            ? Number(ligne.cle.slice(2))
+            : null;
+    // Le compte des châssis ne parle qu'à une part hors conteneur.
+    const horsConteneur = !entete && ligne.cle.startsWith('v:');
 
     const [depart] = useState<Record<string, string>>(() => ({
         reference: ligne.bl,
@@ -324,7 +333,9 @@ export default function ManifesteLigne({
                                 color: '#1A1F2E',
                             }}
                         >
-                            Ligne {ligne.numero} — connaissement {ligne.bl}
+                            {entete
+                                ? `Connaissement ${ligne.bl}`
+                                : `Ligne ${ligne.numero} — connaissement ${ligne.bl}`}
                             {ligne.conteneur
                                 ? ` · conteneur ${ligne.conteneur}`
                                 : ''}
@@ -336,15 +347,22 @@ export default function ManifesteLigne({
                                 color: '#5A6478',
                             }}
                         >
-                            Catégorie :{' '}
-                            <strong
-                                style={{
-                                    color: categorie ? '#1A1F2E' : '#C0392B',
-                                }}
-                            >
-                                {categorie ?? 'à qualifier'}
-                            </strong>
-                            {' · '}Montant :{' '}
+                            {entete ? null : (
+                                <>
+                                    Catégorie :{' '}
+                                    <strong
+                                        style={{
+                                            color: categorie
+                                                ? '#1A1F2E'
+                                                : '#C0392B',
+                                        }}
+                                    >
+                                        {categorie ?? 'à qualifier'}
+                                    </strong>
+                                    {' · '}
+                                </>
+                            )}
+                            Montant{entete ? ' du connaissement' : ''} :{' '}
                             <strong style={{ color: '#1A1F2E' }}>
                                 {ligne.montant === null
                                     ? '—'
@@ -429,7 +447,7 @@ export default function ManifesteLigne({
                     <div style={SECTION}>Quantités du connaissement</div>
                     <div
                         style={GRILLE(
-                            boite === null ? '1fr 1fr 1fr 1fr' : '1fr 1fr 1fr',
+                            horsConteneur ? '1fr 1fr 1fr 1fr' : '1fr 1fr 1fr',
                         )}
                     >
                         {champSaisi('poids_brut_kg', 'Poids brut', {
@@ -444,7 +462,7 @@ export default function ManifesteLigne({
                                     : null,
                         })}
                         {champSaisi('colis', 'Colis')}
-                        {boite === null
+                        {horsConteneur
                             ? champSaisi('vehicules', 'Véhicules', {
                                   suffixe: 'châssis',
                               })

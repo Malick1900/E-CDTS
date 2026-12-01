@@ -20,6 +20,20 @@
 
 ---
 
+## ADR-0056 — Le tableau de dépouillement se lit par connaissement : un en-tête de BL, ses boîtes en retrait — 2026-12-01
+**Statut :** Acceptée — arbitrage du porteur du 2026-12-01. Précise la règle de totaux n° 1 de MANIFESTE-XML.md.
+**Contexte :** poids et volume n'existent qu'au connaissement (`Goods_segment`) ; le tableau, à plat, les posait sur la première boîte du BL et laissait les autres vides. Le porteur : « mettre une ligne avec le volume et le poids global des autres lignes peut porter à confusion » — on lisait « cette boîte fait 151,8 m³ ». Sur les 12 manifestes réels, 255 BL sur 705 ont plusieurs lignes, soit environ 70 % des lignes du tableau.
+**Décision :**
+1. **Un connaissement à plusieurs lignes prend un en-tête** : n° de BL, parties, ports, désignation, poids, volume et colis du BL, catégorie résumée (celle de ses lignes, ou « N lignes à qualifier »), et montant = somme de ses lignes. Le résumé porte sur TOUTES ses lignes, même quand un filtre n'en montre qu'une.
+2. **Ses boîtes, en retrait, ne montrent que ce qui leur est propre** : n°, taille, **colis de la boîte** (le seul chiffre que le `ctn_segment` donne par conteneur ; leur somme est celle du BL, vérifié sur 599 BL sur 599), catégorie, forfait ou « compris au BL ». Aucune quantité globale ne peut plus se lire comme celle d'une boîte. Un BL mixte le dit dans son en-tête : « 2 conteneurs + hors conteneur ⚠ ».
+3. **Un connaissement d'une seule ligne reste sur une ligne**, comme avant.
+4. **La page se compte en connaissements** (« Connaissements 1–25 sur 33 ») : un BL n'est jamais coupé entre deux pages. Chaque en-tête se replie (▾/▸) ; « Tout replier » donne une vue d'un BL par ligne.
+5. **Clic sur l'en-tête** : la fiche du connaissement, sans section Conteneur ; clic sur une boîte : la fiche avec sa section Conteneur (ADR-0055).
+**Alternatives écartées :** *fusionner verticalement les cellules du BL (rowspan)*, comme dans un tableur — la fusion se casse quand un BL chevauche deux pages, et chaque ligne devient plus difficile à cliquer ; *répéter les quantités du BL sur chaque boîte, grisées* — la confusion demeure, et le total visuel de la colonne devient faux.
+**Conséquences :** le payload du tableau gagne `totalConnaissements`, `connaissements` (résumé par BL de la page) et, par ligne, `colisConteneur` ; `total` et `totalLignes` restent des comptes de lignes (barre d'outils, filtres).
+
+---
+
 ## ADR-0055 — Un manifeste importé se corrige ligne par ligne, depuis une fiche, et chaque correction se trace face au fichier — 2026-11-30, révisée 2026-12-01
 **Statut :** Acceptée — **remplace ADR-0045** sur un point (« une ligne importée se corrige en redéposant le fichier ») et **ADR-0054 §1** (« le volume est le seul champ d'un BL importé qui se touche ») ; le marqueur `volume_saisi` disparaît dans l'historique général. Arbitrages du porteur du 2026-11-30 ; **§1 révisé le 2026-12-01** : la saisie dans la cellule cède la place à la fiche de la ligne.
 **Contexte :** le porteur veut pouvoir cliquer sur une cellule — désignation, n° de BL… — et la corriger quand le fichier est mal écrit, ajouter un connaissement oublié, supprimer un doublon, et que la machine repère seule les doublons. Or le XML est la pièce probante (ADR-0045 §9) : l'agent CGC rejoue le dépouillement dessus. Ce que le tableau affiche est exactement le contenu du fichier ; une erreur vient du transporteur ou du déclarant, et la corriger revient à corriger sa déclaration.

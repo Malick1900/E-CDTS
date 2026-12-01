@@ -210,6 +210,7 @@ final class LiquideLeManifeste
             // l'assiette du BL, si.
             volumeManquant: $porte && ! $auForfait && $this->volumeAttendu($bl, $type, $sens),
             porteAssiette: $porte,
+            colisConteneur: $conteneur->colis,
         );
     }
 

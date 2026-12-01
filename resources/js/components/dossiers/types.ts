@@ -237,6 +237,11 @@ export type LigneManifeste = {
      */
     porteeAilleurs: boolean;
     colis: number | null;
+    /**
+     * Les colis de la boîte, tels que son `ctn_segment` les déclare — la seule
+     * quantité que le fichier donne par conteneur ; leur somme est celle du BL.
+     */
+    colisConteneur: number | null;
     /** Véhicules comptés sur les châssis de la désignation — le roulier annonce zéro colis. */
     vehicules: number | null;
     /** La qualification, nulle tant que personne n'a dit ce que c'était. */
@@ -247,6 +252,21 @@ export type LigneManifeste = {
     reference: string | null;
     /** L'assiette qui l'a emporté : « t », « m³ », « TC », « unité ». */
     unite: string | null;
+};
+
+/**
+ * Ce que l'en-tête d'un connaissement résume de toutes ses lignes, filtrées
+ * ou non : ses boîtes, sa part hors conteneur, ce qu'il doit, ce qui lui
+ * reste à qualifier.
+ */
+export type ResumeConnaissement = {
+    lignes: number;
+    boites: number;
+    horsConteneur: boolean;
+    montant: number | null;
+    aQualifier: number;
+    /** Les catégories posées sur ses lignes, sans doublon. */
+    types: string[];
 };
 
 /** Une cellule corrigée : ce que disait le fichier, et la dernière main qui l'a touchée. */
@@ -306,6 +326,10 @@ export type ManifesteTableau = {
     total: number;
     /** Lignes du manifeste entier — sépare « aucune ligne » de « aucun résultat ». */
     totalLignes: number;
+    /** Connaissements du filtrage courant — l'unité de la page, un BL jamais coupé. */
+    totalConnaissements: number;
+    /** Le résumé de chaque connaissement de la page, sur TOUTES ses lignes. */
+    connaissements: Record<number, ResumeConnaissement>;
     filtres: { q: string; type: string };
     totaux: TotauxManifeste;
     /** Les connaissements retirés d'un manifeste importé — la trace reste (ADR-0055). */

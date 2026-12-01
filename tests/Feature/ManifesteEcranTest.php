@@ -186,6 +186,45 @@ class ManifesteEcranTest extends TestCase
                     ->doesntContain('autres_emballages')));
     }
 
+    /**
+     * La page se compte en connaissements, et chaque BL de la page arrive avec
+     * le résumé de TOUTES ses lignes : l'en-tête porte le montant et les
+     * quantités du BL, ses boîtes leurs propres colis.
+     */
+    public function test_le_tableau_se_pagine_au_connaissement_et_resume_chaque_bl(): void
+    {
+        $societe = Consignataire::factory()->create();
+        $escale = $this->escale($societe);
+        $manifeste = $this->manifeste($escale);
+        $conteneurise = $manifeste->bls()->where('reference', 'GABX-260001')->sole();
+        $conteneurise->conteneurs()->update(['colis' => 960]);
+
+        $this->actingAs($this->agentDe($societe))
+            ->get($this->url($escale))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->where('manifeste.totalConnaissements', 2)
+                ->where("manifeste.connaissements.{$conteneurise->id}.lignes", 2)
+                ->where("manifeste.connaissements.{$conteneurise->id}.boites", 2)
+                ->where("manifeste.connaissements.{$conteneurise->id}.horsConteneur", false)
+                // Deux forfaits 40′ import à 30 016,59.
+                ->where("manifeste.connaissements.{$conteneurise->id}.montant", 60_034)
+                ->where("manifeste.connaissements.{$conteneurise->id}.types", [TypeMarchandise::Conteneur40S->value])
+                ->where('manifeste.lignes.0.colisConteneur', 960)
+                ->where('manifeste.lignes.0.assiettes.poidsKg', 48_000));
+
+        // Filtrer une seule boîte garde le résumé du BL entier.
+        $boite = $conteneurise->conteneurs()->firstOrFail();
+
+        $this->actingAs($this->agentDe($societe))
+            ->get($this->url($escale).'?q='.$boite->reference)
+            ->assertInertia(fn ($page) => $page
+                ->where('manifeste.total', 1)
+                ->where('manifeste.totalConnaissements', 1)
+                ->where("manifeste.connaissements.{$conteneurise->id}.lignes", 2)
+                ->where("manifeste.connaissements.{$conteneurise->id}.montant", 60_034));
+    }
+
     public function test_le_filtre_a_qualifier_ne_garde_que_les_lignes_en_l_air(): void
     {
         $societe = Consignataire::factory()->create();
