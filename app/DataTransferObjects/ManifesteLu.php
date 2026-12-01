@@ -61,19 +61,21 @@ final readonly class ManifesteLu
      * boîte, plus une par part hors conteneur — et il applique l'arbitre de
      * l'import lui-même : une boîte dont la taille est lisible se pré-qualifie,
      * les autres attendent l'opérateur. Une part hors conteneur se pré-qualifie
-     * quand `connaissementDepuis()` sait la nommer (ADR-0052).
+     * quand `pourLeConnaissement()` sait la nommer (ADR-0052) — jamais sur un BL
+     * mixte.
      */
     public function aQualifier(SensTrafic $sens): int
     {
         $reste = 0;
 
         foreach ($this->bls as $bl) {
-            if ($bl->horsConteneur && TypeMarchandise::connaissementDepuis(
+            if ($bl->horsConteneur && TypeMarchandise::pourLeConnaissement(
                 $bl->description,
                 $sens,
                 $bl->conteneurs !== [],
-                $bl->poidsBrutKg,
-                $bl->vehicules,
+                horsConteneur: true,
+                poidsKg: $bl->poidsBrutKg,
+                vehicules: $bl->vehicules,
             ) === null) {
                 $reste++;
             }

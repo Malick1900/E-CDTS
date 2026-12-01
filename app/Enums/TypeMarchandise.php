@@ -269,6 +269,12 @@ enum TypeMarchandise: string
      * Sa part hors conteneur passe par l'arbitre commun ; un connaissement
      * tout en boîtes ne porte que le bois, qui se facture à son mètre cube et
      * non au forfait des boîtes (ADR-0047).
+     *
+     * **Un BL mixte ne se propose jamais** — des boîtes ET une part hors
+     * conteneur. Le fichier ne donne qu'un poids et un volume pour tout le
+     * connaissement : facturer la part hors conteneur dessus compterait une
+     * seconde fois ce que les boîtes paient déjà au forfait. On ne devine pas
+     * la répartition ; la part reste à l'humain (MANIFESTE-XML.md, règle d'or).
      */
     public static function pourLeConnaissement(
         ?string $description,
@@ -279,7 +285,7 @@ enum TypeMarchandise: string
         ?int $vehicules,
     ): ?self {
         if ($horsConteneur) {
-            return self::connaissementDepuis($description, $sens, $conteneurise, $poidsKg, $vehicules);
+            return $conteneurise ? null : self::connaissementDepuis($description, $sens, false, $poidsKg, $vehicules);
         }
 
         return $sens === SensTrafic::Export ? self::boisDepuis($description, $conteneurise) : null;

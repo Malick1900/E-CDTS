@@ -601,6 +601,16 @@ final class LitUnManifesteAwmds
      * en tonnes dans un champ en kilos — un facteur mille sur le montant. On
      * ne la multiplie pas d'office : on ne devine pas, on montre.
      *
+     * **Le volume que les boîtes ne peuvent pas contenir.** Le volume est
+     * celui de tout le connaissement : il ne peut pas dépasser la contenance
+     * de ses boîtes — 33 m³ un 20′, 76 m³ un 40′ high cube, 86 m³ un 45′, plus
+     * 10 % de marge pour l'emballage arrondi. Le MSC du WG528A annonce
+     * 879,37 m³ pour un 20′ et un 40′ : une virgule déplacée, multipliée par
+     * dix sur un bois au mètre cube.
+     *
+     * **Le BL mixte** — des boîtes et une part hors conteneur. Son poids et
+     * son volume couvrent les deux : la part hors conteneur reste à qualifier.
+     *
      * @param  list<BlLu>  $bls
      * @return list<string>
      */
@@ -608,6 +618,9 @@ final class LitUnManifesteAwmds
     {
         $boisSansVolume = 0;
         $vracLeger = 0;
+        $mixtes = 0;
+        /** @var list<string> $volumesImpossibles */
+        $volumesImpossibles = [];
 
         foreach ($bls as $bl) {
             $type = TypeMarchandise::connaissementDepuis(
@@ -628,6 +641,14 @@ final class LitUnManifesteAwmds
                 && $bl->poidsBrutKg !== null
                 && $bl->poidsBrutKg < self::VRAC_MINIMUM_KG) {
                 $vracLeger++;
+            }
+
+            if ($bl->horsConteneur && $bl->conteneurs !== []) {
+                $mixtes++;
+            }
+
+            if (($bl->volumeM3 ?? 0.0) > $this->contenance($bl->conteneurs) * 1.1 && $bl->conteneurs !== []) {
+                $volumesImpossibles[] = $bl->reference;
             }
         }
 
@@ -651,7 +672,47 @@ final class LitUnManifesteAwmds
             );
         }
 
+        if ($volumesImpossibles !== []) {
+            $signaux[] = trans_choice(
+                '{1}Le connaissement :liste annonce plus de volume que ses conteneurs ne peuvent en contenir : virgule déplacée ?'
+                    .'|[2,*]Les connaissements :liste annoncent plus de volume que leurs conteneurs ne peuvent en contenir : virgule déplacée ?',
+                count($volumesImpossibles),
+                ['liste' => implode(', ', $volumesImpossibles)],
+            );
+        }
+
+        if ($mixtes > 0) {
+            $signaux[] = trans_choice(
+                '{1}Un connaissement mêle conteneurs et marchandise hors conteneur : son poids et son volume couvrent les deux, la part hors conteneur reste à qualifier.'
+                    .'|[2,*]:count connaissements mêlent conteneurs et marchandise hors conteneur : leur poids et leur volume couvrent les deux, la part hors conteneur reste à qualifier.',
+                $mixtes,
+                ['count' => $mixtes],
+            );
+        }
+
         return $signaux;
+    }
+
+    /**
+     * Ce que les boîtes d'un connaissement peuvent contenir, en m³ — chacune
+     * comptée une fois. Une taille illisible prend la plus grande : le signal
+     * ne doit jamais crier à tort.
+     *
+     * @param  list<ConteneurLu>  $conteneurs
+     */
+    private function contenance(array $conteneurs): float
+    {
+        $parBoite = [];
+
+        foreach ($conteneurs as $c) {
+            $parBoite[$c->reference] = match ($c->taille) {
+                20 => 33.0,
+                40 => 76.0,
+                default => 86.0,
+            };
+        }
+
+        return array_sum($parBoite);
     }
 
     /**

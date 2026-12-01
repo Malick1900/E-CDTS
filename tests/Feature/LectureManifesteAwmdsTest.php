@@ -615,6 +615,28 @@ it('signale un vrac qui pèse moins de 100 t', function () {
     );
 });
 
+it('signale le volume que les conteneurs ne peuvent pas contenir', function () {
+    // MSCUAB223344 : un 40′ — 76 m³ au plus. 524 m³, c'est une virgule déplacée.
+    $deborde = str_replace('<Volume_in_cubic_meters>52.400', '<Volume_in_cubic_meters>524.00', manifesteXml());
+
+    expect(lire($deborde)->anomalies)->toContain(
+        'Le connaissement MSCUAB223344 annonce plus de volume que ses conteneurs ne peuvent en contenir : virgule déplacée ?',
+    );
+    expect(implode(' ', lire()->anomalies))->not->toContain('virgule');
+});
+
+it('laisse à l’humain la part hors conteneur d’un BL mixte, et le dit', function () {
+    // MSCUAB123456 : 800 colis dans ses deux boîtes ; le BL en annonce 900.
+    $mixte = str_replace('<Number_of_packages>800</Number_of_packages>', '<Number_of_packages>900</Number_of_packages>', manifesteXml());
+
+    $lu = lire($mixte);
+
+    expect($lu->anomalies)->toContain(
+        'Un connaissement mêle conteneurs et marchandise hors conteneur : son poids et son volume couvrent les deux, la part hors conteneur reste à qualifier.',
+    );
+    expect($lu->aQualifier(SensTrafic::Import))->toBe(lire()->aQualifier(SensTrafic::Import) + 1);
+});
+
 it('laisse en paix un vrac de masse vraisemblable', function () {
     $lourd = str_replace('<Gross_mass>1000.00', '<Gross_mass>2500000.00', manifesteXml());
 

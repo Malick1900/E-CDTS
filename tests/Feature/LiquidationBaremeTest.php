@@ -589,6 +589,15 @@ class LiquidationBaremeTest extends TestCase
             TypeMarchandise::Conventionnel,
             TypeMarchandise::connaissementDepuis('STEEL BOMB BASES', $import, false, 8964, null),
         );
+
+        // Un BL mixte, quelle que soit la marchandise : son poids et son volume
+        // couvrent aussi ses boîtes, déjà payées au forfait.
+        $this->assertNull(TypeMarchandise::pourLeConnaissement('BITUMEN BULK', $import, true, true, 20000, null));
+        $this->assertNull(TypeMarchandise::pourLeConnaissement('TOYOTA HILUX CHASSIS: MR0HA3CD100123456', $import, true, true, 2100, 1));
+        $this->assertSame(
+            TypeMarchandise::VracLiquide,
+            TypeMarchandise::pourLeConnaissement('BITUMEN BULK', $import, false, true, 20000, null),
+        );
     }
 
     public function test_un_conteneur_refrigere_coute_bien_plus_qu_un_sec(): void
