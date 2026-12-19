@@ -59,8 +59,9 @@ final readonly class ManifesteLu
      *
      * Le compte se fait à la maille du tableau de dépouillement — une ligne par
      * boîte, plus une par part hors conteneur — et il applique l'arbitre de
-     * l'import lui-même : une boîte dont la taille est lisible se pré-qualifie,
-     * les autres attendent l'opérateur. Une part hors conteneur se pré-qualifie
+     * l'import lui-même : une boîte se pré-qualifie en bois à l'export, sinon
+     * par sa taille lisible ; les autres attendent l'opérateur. Une part hors
+     * conteneur se pré-qualifie
      * quand `pourLeConnaissement()` sait la nommer (ADR-0052) — jamais sur un BL
      * mixte.
      */
@@ -81,7 +82,7 @@ final readonly class ManifesteLu
             }
 
             foreach ($bl->conteneurs as $conteneur) {
-                if (TypeMarchandise::conteneurDepuis($conteneur->taille, $bl->description) === null) {
+                if (TypeMarchandise::pourLaBoite($bl->description, $sens, $conteneur->taille) === null) {
                     $reste++;
                 }
             }

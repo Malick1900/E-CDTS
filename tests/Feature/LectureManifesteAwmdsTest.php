@@ -637,6 +637,29 @@ it('laisse à l’humain la part hors conteneur d’un BL mixte, et le dit', fun
     expect($lu->aQualifier(SensTrafic::Import))->toBe(lire()->aQualifier(SensTrafic::Import) + 1);
 });
 
+it('compte à l’aperçu la boîte de bois comme l’import la qualifie', function () {
+    // MSCUAB123456 devient des grumes, et sa boîte MSCU1234567 perd une taille
+    // que le barème connaisse. À l'export, l'import la pré-qualifie pourtant
+    // en bois conteneurisé (`pourLaBoite`) : l'aperçu ne doit pas l'annoncer à
+    // qualifier. À l'import, le bois ne court pas — elle y reste à l'humain.
+    $bois = str_replace(
+        [
+            'FROZEN CHICKEN QUARTERS -18C BIETC NO.: 0632858',
+            "<Ctn_reference>MSCU1234567</Ctn_reference>\n            <Number_of_packages>500</Number_of_packages>\n            <Type_of_container>40</Type_of_container>",
+        ],
+        [
+            'GRUMES OKOUME',
+            "<Ctn_reference>MSCU1234567</Ctn_reference>\n            <Number_of_packages>500</Number_of_packages>\n            <Type_of_container>30</Type_of_container>",
+        ],
+        manifesteXml(),
+    );
+    expect($bois)->toContain('<Type_of_container>30</Type_of_container>');
+
+    $lu = lire($bois);
+
+    expect($lu->aQualifier(SensTrafic::Export))->toBe($lu->aQualifier(SensTrafic::Import) - 1);
+});
+
 it('laisse en paix un vrac de masse vraisemblable', function () {
     $lourd = str_replace('<Gross_mass>1000.00', '<Gross_mass>2500000.00', manifesteXml());
 
