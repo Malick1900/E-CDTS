@@ -335,7 +335,7 @@ class MonEspaceTest extends TestCase
         // Un compte validé a pu déclarer : il se suspend, il ne s'efface pas.
         $this->actingAs($societe->titulaire)
             ->delete(route('mon-espace.agents.destroy', $valide))
-            ->assertSessionHasErrors('statut_validation');
+            ->assertSessionHas('inertia.flash_data.toast.message', 'Ce compte a déjà été examiné par le CGC : il se suspend, il ne se supprime pas.');
         $this->assertModelExists($valide);
 
         $this->actingAs($societe->titulaire)
@@ -358,7 +358,7 @@ class MonEspaceTest extends TestCase
         // Rien à suspendre sur un accès qui n'a pas encore été accordé.
         $this->actingAs($societe->titulaire)
             ->patch(route('mon-espace.agents.activation', $enAttente))
-            ->assertSessionHasErrors('statut_validation');
+            ->assertSessionHas('inertia.flash_data.toast.message', 'Seul un compte validé par le CGC peut être suspendu ou repris.');
     }
 
     /** Anti-auto-blocage (ADR-0012) : il se retirerait l'accès qui sert à le rendre. */
@@ -368,7 +368,7 @@ class MonEspaceTest extends TestCase
 
         $this->actingAs($societe->titulaire)
             ->patch(route('mon-espace.agents.activation', $societe->titulaire))
-            ->assertForbidden();
+            ->assertSessionHas('inertia.flash_data.toast.message', 'Cette action ne s’applique pas à votre propre compte.');
 
         $this->assertTrue($societe->titulaire->refresh()->is_active);
     }
@@ -451,13 +451,13 @@ class MonEspaceTest extends TestCase
 
         $this->actingAs($societe->titulaire)
             ->patch(route('mon-espace.affectations.toggle', [$enAttente, $armement]))
-            ->assertSessionHasErrors('agent');
+            ->assertSessionHas('inertia.flash_data.toast.message', 'Seul un agent dont l’accès est ouvert reçoit une affectation.');
 
         $suspendu = $this->agentDe($societe);
         $suspendu->update(['is_active' => false]);
 
         $this->actingAs($societe->titulaire)
             ->patch(route('mon-espace.affectations.toggle', [$suspendu, $armement]))
-            ->assertSessionHasErrors('agent');
+            ->assertSessionHas('inertia.flash_data.toast.message', 'Seul un agent dont l’accès est ouvert reçoit une affectation.');
     }
 }

@@ -6,6 +6,7 @@ use App\Enums\Permission;
 use App\Enums\Profil;
 use App\Enums\RoleClient;
 use App\Enums\StatutValidation;
+use App\Exceptions\ActionSurSonPropreCompte;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\UserStoreRequest;
 use App\Http\Requests\Admin\UserUpdateRequest;
@@ -390,9 +391,7 @@ class UserController extends Controller
 
         // Seule la désactivation est bridée ; réactiver est toujours permis.
         if ($utilisateur->is_active && $request->user()->is($utilisateur)) {
-            throw ValidationException::withMessages([
-                'is_active' => __('Vous ne pouvez pas désactiver votre propre compte.'),
-            ]);
+            throw new ActionSurSonPropreCompte(__('Vous ne pouvez pas désactiver votre propre compte.'));
         }
 
         $utilisateur->is_active = ! $utilisateur->is_active;

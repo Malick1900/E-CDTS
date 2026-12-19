@@ -5,6 +5,8 @@ namespace App\Http\Controllers\MonEspace;
 use App\Concerns\BorneASaSociete;
 use App\Enums\RoleClient;
 use App\Enums\StatutValidation;
+use App\Exceptions\ActionSurSonPropreCompte;
+use App\Exceptions\StatutAgentIncompatible;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\MonEspace\AgentStoreRequest;
 use App\Http\Requests\MonEspace\AgentUpdateRequest;
@@ -13,9 +15,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
-use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Les comptes agents, du côté de la société qui les emploie (ADR-0013).
@@ -138,9 +138,7 @@ class AgentController extends Controller
         $this->garantirPasSoiMeme($request, $agent);
 
         if ($agent->valide_le !== null || $agent->statut_validation !== StatutValidation::EnAttente) {
-            throw ValidationException::withMessages([
-                'statut_validation' => __('Ce compte a déjà été examiné par le CGC : il se suspend, il ne se supprime pas.'),
-            ]);
+            throw new StatutAgentIncompatible(__('Ce compte a déjà été examiné par le CGC : il se suspend, il ne se supprime pas.'));
         }
 
         $agent->delete();
@@ -159,13 +157,15 @@ class AgentController extends Controller
      */
     private function garantirPasSoiMeme(Request $request, User $agent): void
     {
-        abort_if($request->user()?->is($agent) ?? false, Response::HTTP_FORBIDDEN, 'Cette action ne s’applique pas à votre propre compte.');
+        if ($request->user()?->is($agent) ?? false) {
+            throw new ActionSurSonPropreCompte(__('Cette action ne s’applique pas à votre propre compte.'));
+        }
     }
 
     private function garantirStatut(User $agent, StatutValidation $attendu, string $message): void
     {
         if ($agent->statut_validation !== $attendu) {
-            throw ValidationException::withMessages(['statut_validation' => $message]);
+            throw new StatutAgentIncompatible($message);
         }
     }
 }

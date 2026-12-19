@@ -74,7 +74,7 @@ class AgentValidationTest extends TestCase
 
         $this->actingAs($admin)
             ->patch(route('admin.utilisateurs.agents.validation', $agent))
-            ->assertSessionHasErrors('statut_validation');
+            ->assertSessionHas('inertia.flash_data.toast.message', 'Ce compte est déjà validé.');
     }
 
     public function test_deciding_on_a_client_account_requires_the_client_accounts_permission(): void
@@ -137,7 +137,7 @@ class AgentValidationTest extends TestCase
 
         $this->actingAs($this->admin())
             ->patch(route('admin.utilisateurs.agents.refus', $agent), ['motif_refus' => 'Trop tard.'])
-            ->assertSessionHasErrors('statut_validation');
+            ->assertSessionHas('inertia.flash_data.toast.message', 'Seule une demande en attente peut être refusée.');
     }
 
     // ── Nouvelle soumission ───────────────────────────────────────
@@ -179,7 +179,7 @@ class AgentValidationTest extends TestCase
     {
         $this->actingAs($this->admin())
             ->patch(route('admin.utilisateurs.agents.reexamen', $this->agent()))
-            ->assertSessionHasErrors('statut_validation');
+            ->assertSessionHas('inertia.flash_data.toast.message', 'Seul un compte refusé peut être réexaminé.');
     }
 
     // ── Suspension ────────────────────────────────────────────────
@@ -203,7 +203,7 @@ class AgentValidationTest extends TestCase
 
         $this->actingAs($this->admin())
             ->patch(route('admin.utilisateurs.agents.activation', $agent))
-            ->assertSessionHasErrors('statut_validation');
+            ->assertSessionHas('inertia.flash_data.toast.message', 'Seul un compte validé peut être activé ou désactivé.');
 
         $this->assertFalse($agent->refresh()->is_active, "L'activation passe par la validation du CGC, jamais par un raccourci.");
     }

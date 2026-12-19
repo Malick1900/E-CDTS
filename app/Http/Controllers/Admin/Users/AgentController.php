@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin\Users;
 
 use App\Enums\StatutValidation;
+use App\Exceptions\StatutAgentIncompatible;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Users\AgentRefuseRequest;
 use App\Models\User;
@@ -13,7 +14,6 @@ use Illuminate\Http\Request;
 use Illuminate\Notifications\Notification;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification as NotificationFacade;
-use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -162,7 +162,7 @@ class AgentController extends Controller
     private function garantirStatut(User $agent, array $attendus, string $message): void
     {
         if (! in_array($agent->statut_validation, $attendus, strict: true)) {
-            throw ValidationException::withMessages(['statut_validation' => $message]);
+            throw new StatutAgentIncompatible($message);
         }
     }
 }

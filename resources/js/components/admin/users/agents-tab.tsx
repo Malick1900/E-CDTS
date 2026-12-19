@@ -90,8 +90,10 @@ export default function AgentsTab({
             onStart: () => setEnCours(true),
             onFinish: () => setEnCours(false),
             onSuccess: () => onOk?.(),
+            // Un refus de statut arrive en notification ; seul le motif, champ
+            // de la modale, revient ici.
             onError: (e: Record<string, string>) =>
-                setErreurRefus(e.motif_refus ?? e.statut_validation),
+                setErreurRefus(e.motif_refus),
         });
     };
 

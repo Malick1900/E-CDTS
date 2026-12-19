@@ -150,7 +150,7 @@ class UserManagementTest extends TestCase
 
         $this->actingAs($admin)
             ->patch(route('admin.utilisateurs.activation', $admin))
-            ->assertSessionHasErrors('is_active');
+            ->assertSessionHas('inertia.flash_data.toast.message', 'Vous ne pouvez pas désactiver votre propre compte.');
 
         $this->assertTrue($admin->refresh()->is_active);
     }

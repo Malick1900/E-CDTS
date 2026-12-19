@@ -4,12 +4,12 @@ namespace App\Http\Controllers\MonEspace;
 
 use App\Concerns\BorneASaSociete;
 use App\Enums\StatutValidation;
+use App\Exceptions\StatutAgentIncompatible;
 use App\Http\Controllers\Controller;
 use App\Models\Armement;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -50,9 +50,7 @@ class AffectationController extends Controller
         );
 
         if ($agent->statut_validation !== StatutValidation::Valide || ! $agent->is_active) {
-            throw ValidationException::withMessages([
-                'agent' => __('Seul un agent dont l’accès est ouvert reçoit une affectation.'),
-            ]);
+            throw new StatutAgentIncompatible(__('Seul un agent dont l’accès est ouvert reçoit une affectation.'));
         }
 
         $bascule = $agent->armements()->toggle($armement->id);
