@@ -20,6 +20,27 @@
 
 ---
 
+## ADR-0058 — Saisie manuelle, aperçu et correction appliquent la règle de l'import — 2026-12-19
+**Statut :** Acceptée — arbitrage du porteur du 2026-12-19. Précise ADR-0052 et ADR-0055.
+**Contexte :** la pré-qualification était codée en plusieurs variantes selon le point d'entrée, et elles divergeaient déjà. La saisie manuelle et l'aperçu d'import passaient par `conteneurDepuis`, qui ignore le bois, là où l'import passe par `pourLaBoite` : des grumes à l'export saisies à la main prenaient le forfait d'un 40'. Un BL saisi à la main ne recevait aucune proposition pour sa part hors conteneur. Et `hors_conteneur`, figé à l'import, laissait une part fantôme « à qualifier » — bloquant la transmission — sur un BL dont on corrigeait les colis. Le porteur : « la seule différence entre la saisie manuelle et l'import XML, c'est que le consignataire saisit lui-même, parce qu'il n'a pas le XML ».
+**Décision :**
+1. **Une règle, quelle que soit la voie d'entrée.** Import, saisie manuelle, aperçu et correction passent par les deux mêmes arbitres : `TypeMarchandise::pourLaBoite` pour une boîte, `pourLeConnaissement` pour le connaissement. Un écart entre deux voies est un bug, pas un choix.
+2. **En saisie manuelle, la proposition se pose à la création** — boîte nouvelle, connaissement nouveau. La modification du formulaire garde ensuite la qualification acquise.
+3. **`hors_conteneur` se recalcule quand les colis d'un BL importé sont corrigés**, par la règle même du parseur (`LitUnManifesteAwmds::porteUnResidu`, sur le nombre de boîtes, les colis du BL et ceux des boîtes), avant que le type soit reproposé. En saisie manuelle, la case cochée par le consignataire fait foi : il déclare ce que l'import doit déduire.
+**Alternatives écartées :** *tenir le compte de l'aperçu pour une estimation* — il annonçait un chiffre que l'import démentait aussitôt ; *recalculer aussi la case de la saisie manuelle* — c'est une déclaration, pas une déduction.
+**Conséquences :** l'aperçu se trompe encore sur deux cas qu'il ne voit pas sans lancer la liquidation (bois sans volume, type absent du barème) — limite assumée. Les briques `conteneurDepuis` et `connaissementDepuis` restent publiques (signaux du parseur, seeders de démo) : dette connue, chaque nouvel appelant doit passer par les deux arbitres.
+
+---
+
+## ADR-0057 — Le manifeste s'écrit au consignataire seul : une garde pour tout le groupe de routes — 2026-12-19
+**Statut :** Acceptée — arbitrage du porteur du 2026-12-19. Applique ADR-0007 et ADR-0055 §7.
+**Contexte :** « seul un compte client écrit le manifeste » se vérifiait geste par geste — `authorize()` de quatre form requests, `abort_if` dans trois controllers. Trois routes l'avaient oublié (corriger une ligne, supprimer un connaissement, retirer la pièce probante), et le périmètre (`Escale::estVisiblePar`) laisse passer tout interne : un Agent dépouilleur pouvait modifier le brouillon d'un client. Le porteur : « à ce stade, un agent CGC ne peut pas modifier, vu que c'est encore au niveau du consignataire ».
+**Décision :** le middleware `ReserveAuConsignataire` est posé **une fois** sur le groupe de toutes les routes d'écriture du manifeste (`routes/web.php`) ; les copies sont retirées. Les lectures — l'écran, le téléchargement de la pièce — restent hors du groupe : le CGC contrôle sur pièce (WF5). Une nouvelle route d'écriture du manifeste se déclare **dans** ce groupe.
+**Alternatives écartées :** *une Gate* — le super-admin passe toutes les Gates (`Gate::before`, ADR-0012) et aurait pu écrire dans le brouillon d'un client ; *une permission spatie* — être un compte client n'est pas une habilitation mais la nature du compte (ADR-0041 §5) ; *compléter les trois oublis* — la dispersion qui les avait produits restait en place.
+**Conséquences :** le refus rend un 403, affiché par la page explicative (ADR-0025). L'ouverture d'un dossier garde sa double vérification (ADR-0041 §5), hors de ce groupe. Quand le CGC corrigera un manifeste transmis au dépouillement, ce sera par des routes à lui, hors de ce groupe.
+
+---
+
 ## ADR-0056 — Le tableau de dépouillement se lit par connaissement : un en-tête de BL, ses boîtes en retrait — 2026-12-01
 **Statut :** Acceptée — arbitrage du porteur du 2026-12-01. Précise la règle de totaux n° 1 de MANIFESTE-XML.md.
 **Contexte :** poids et volume n'existent qu'au connaissement (`Goods_segment`) ; le tableau, à plat, les posait sur la première boîte du BL et laissait les autres vides. Le porteur : « mettre une ligne avec le volume et le poids global des autres lignes peut porter à confusion » — on lisait « cette boîte fait 151,8 m³ ». Sur les 12 manifestes réels, 255 BL sur 705 ont plusieurs lignes, soit environ 70 % des lignes du tableau.
