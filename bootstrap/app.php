@@ -1,5 +1,6 @@
 <?php
 
+use App\Exceptions\RefusMetier;
 use App\Http\Middleware\HandleAppearance;
 use App\Http\Middleware\HandleInertiaRequests;
 use Illuminate\Foundation\Application;
@@ -8,6 +9,7 @@ use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
+use Psr\Log\LogLevel;
 use Symfony\Component\HttpFoundation\Response;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -29,6 +31,23 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+
+        /*
+         * Un refus métier n'est pas une panne : il se journalise en
+         * avertissement, et l'utilisateur revient sur sa page avec la raison
+         * sous les yeux, dans la notification que toutes les pages affichent.
+         */
+        $exceptions->level(RefusMetier::class, LogLevel::WARNING);
+
+        $exceptions->render(function (RefusMetier $refus, Request $request) {
+            if ($request->expectsJson()) {
+                return response()->json(['message' => $refus->getMessage()], $refus->httpStatus());
+            }
+
+            Inertia::flash('toast', ['type' => 'error', 'message' => $refus->getMessage()]);
+
+            return back();
+        });
 
         /*
          * Un refus d'autorisation doit s'expliquer, pas seulement se constater :
