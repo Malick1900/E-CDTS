@@ -267,6 +267,12 @@ export type ResumeConnaissement = {
     aQualifier: number;
     /** Les catégories posées sur ses lignes, sans doublon. */
     types: string[];
+    /**
+     * Le volume que le fichier tait et que le type attend : `obligatoire` si
+     * la ligne qui le porte reste sans montant, `facultatif` si elle est déjà
+     * chiffrée autrement.
+     */
+    volumeManquant: 'obligatoire' | 'facultatif' | null;
 };
 
 /** Une cellule corrigée : ce que disait le fichier, et la dernière main qui l'a touchée. */

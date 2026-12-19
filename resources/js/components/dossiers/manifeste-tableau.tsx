@@ -739,12 +739,14 @@ export default function ManifesteTableauEcran({
                         disabled={!peutQualifier || !manifeste.modifiable}
                         onChange={(e) => qualifier(l, e.target.value)}
                         aria-label={`Catégorie CDTS de la ligne ${l.numero}`}
+                        // Vide plutôt qu'absent : sinon le menu hérite de
+                        // « Ouvrir la ligne… », que son clic ne fait pas.
                         title={
-                            l.type !== null && aQualifier && !sous
+                            l.type !== null && aQualifier
                                 ? l.volumeManquant
                                     ? 'Volume à saisir : le fichier ne donne pas de volume, la ligne ne se chiffre pas sans lui.'
                                     : 'Aucune assiette pour ce type sur cette ligne.'
-                                : undefined
+                                : ''
                         }
                         style={{
                             width: '100%',
@@ -803,7 +805,7 @@ export default function ManifesteTableauEcran({
                                 style={{
                                     fontSize: 9.5,
                                     fontWeight: 600,
-                                    color: '#A6AFC0',
+                                    color: '#5A6478',
                                     marginRight: 6,
                                 }}
                             >
@@ -827,7 +829,6 @@ export default function ManifesteTableauEcran({
         const p = membres[0];
         const a = p.assiettes;
         const replie = replies.has(p.blId);
-        const porteuse = membres.find((m) => m.porteAssiette);
         const mixte = resume.boites > 0 && resume.horsConteneur;
         const categorie =
             resume.aQualifier > 0
@@ -1057,16 +1058,13 @@ export default function ManifesteTableauEcran({
                         champ="volume_m3"
                         correction={p.corrections.volume_m3}
                         ajoute={p.ajoute}
-                        // Le bois sans volume n'a pas de montant : l'en-tête le dit.
-                        obligatoire={
-                            porteuse !== undefined &&
-                            porteuse.volumeManquant &&
-                            porteuse.montant === null
-                        }
+                        // Le bois sans volume n'a pas de montant : l'en-tête le
+                        // dit, même quand un filtre cache la ligne qui le porte.
+                        obligatoire={resume.volumeManquant === 'obligatoire'}
                     >
                         {a.volumeM3 !== null && a.volumeM3 > 0
                             ? formatNombre(a.volumeM3)
-                            : porteuse?.volumeManquant
+                            : resume.volumeManquant !== null
                               ? 'm³ ?'
                               : '—'}
                     </Cellule>
@@ -1312,7 +1310,7 @@ export default function ManifesteTableauEcran({
                                 #
                             </th>
                             <th style={styleEnTete(150)}>N° BL</th>
-                            <th style={styleEnTete(80, 'center')}>Type BL</th>
+                            <th style={styleEnTete(92, 'center')}>Type BL</th>
                             <th style={styleEnTete(120)}>Port chargement</th>
                             <th style={styleEnTete(120)}>Port déchargement</th>
                             <th style={styleEnTete(148)}>Expéditeur</th>
@@ -1344,7 +1342,7 @@ export default function ManifesteTableauEcran({
                             <th
                                 style={{
                                     ...styleEnTete(168, 'right'),
-                                    padding: '6px 14px',
+                                    padding: '6px 12px',
                                 }}
                             >
                                 Montant (FCFA)

@@ -225,6 +225,37 @@ class ManifesteEcranTest extends TestCase
                 ->where("manifeste.connaissements.{$conteneurise->id}.montant", 60_034));
     }
 
+    /**
+     * Le bois conteneurisé sans volume : seule sa première boîte porte
+     * l'assiette. Filtrer sur la seconde ne doit pas effacer de l'en-tête le
+     * volume qui bloque le montant.
+     */
+    public function test_le_volume_manquant_du_bl_survit_au_filtre_qui_cache_sa_ligne_porteuse(): void
+    {
+        $societe = Consignataire::factory()->create();
+        $escale = $this->escale($societe, SensTrafic::Export);
+        $manifeste = Manifeste::factory()->create(['escale_id' => $escale->id]);
+        $bl = ManifesteBl::factory()->create([
+            'manifeste_id' => $manifeste->id,
+            'volume_m3' => null,
+        ]);
+
+        foreach (['BOIS0000001', 'BOIS0000002'] as $reference) {
+            ManifesteConteneur::factory()->create([
+                'manifeste_bl_id' => $bl->id,
+                'reference' => $reference,
+                'type_marchandise' => TypeMarchandise::BoisConventionnel,
+            ]);
+        }
+
+        $this->actingAs($this->agentDe($societe))
+            ->get($this->url($escale).'?q=BOIS0000002')
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->where('manifeste.total', 1)
+                ->where("manifeste.connaissements.{$bl->id}.volumeManquant", 'obligatoire'));
+    }
+
     public function test_le_filtre_a_qualifier_ne_garde_que_les_lignes_en_l_air(): void
     {
         $societe = Consignataire::factory()->create();

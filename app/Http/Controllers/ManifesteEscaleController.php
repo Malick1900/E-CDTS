@@ -412,11 +412,12 @@ class ManifesteEscaleController extends Controller
     /**
      * Ce que l'en-tête d'un connaissement résume de TOUTES ses lignes — pas
      * des seules lignes filtrées : combien de boîtes, s'il a une part hors
-     * conteneur, ce qu'il doit, ce qui lui reste à qualifier.
+     * conteneur, ce qu'il doit, ce qui lui reste à qualifier, et si son volume
+     * manque — obligatoire quand la ligne qui l'attend reste sans montant.
      *
      * @param  list<LigneManifeste>  $lignes
      * @param  array<int, int>  $retenus  les connaissements de la page
-     * @return array<int, array{lignes: int, boites: int, horsConteneur: bool, montant: int|null, aQualifier: int, types: list<string>}>
+     * @return array<int, array{lignes: int, boites: int, horsConteneur: bool, montant: int|null, aQualifier: int, types: list<string>, volumeManquant: 'obligatoire'|'facultatif'|null}>
      */
     private function resumes(array $lignes, array $retenus): array
     {
@@ -430,6 +431,7 @@ class ManifesteEscaleController extends Controller
             $r = $resumes[$l->blId] ?? [
                 'lignes' => 0, 'boites' => 0, 'horsConteneur' => false,
                 'montant' => null, 'aQualifier' => 0, 'types' => [],
+                'volumeManquant' => null,
             ];
 
             $r['lignes']++;
@@ -448,6 +450,10 @@ class ManifesteEscaleController extends Controller
 
             if ($l->type !== null && ! in_array($l->type->value, $r['types'], true)) {
                 $r['types'][] = $l->type->value;
+            }
+
+            if ($l->volumeManquant && $r['volumeManquant'] !== 'obligatoire') {
+                $r['volumeManquant'] = $l->liquidation === null ? 'obligatoire' : 'facultatif';
             }
 
             $resumes[$l->blId] = $r;
