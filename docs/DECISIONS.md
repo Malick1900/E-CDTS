@@ -20,6 +20,47 @@
 
 ---
 
+## ADR-0059 — Un refus métier est une exception nommée de `app/Exceptions`, dite en notification sur la page d'où il vient — 2026-12-19
+**Statut :** Acceptée. Le porteur a décidé de créer `app/Exceptions` le 2026-12-18 (« c'est juste la structure du code »). Le plan et l'affichage en notification rouge ont été validés le 2026-12-19.
+
+**Contexte :** l'inventaire a relevé cinq façons de refuser.
+- Une `ValidationException` rangée sous des clés qui ne sont pas des champs (`statut_validation`, `agent`, `is_active`, `transmission`). Aucun écran ne les lisait, sauf une modale. Les refus sur les comptes agents restaient donc muets.
+- Des `abort` sans message. Un manifeste transmis affichait « Accès non autorisé », et un second dépôt renvoyait un 409 nu.
+- Un flash d'erreur (la publication de la situation portuaire).
+- Deux échecs d'écriture sur le disque, avalés : le disque `local` est réglé avec `'throw' => false`, donc `store()` rend `false`. Ce `false` devenait `null` et l'écran annonçait « joint au dossier ». En mode XML, le manifeste restait ensuite à jamais intransmissible.
+
+L'exemple d'ARCHITECTURE.md décrivait un `Handler.php`, que Laravel 13 n'a plus, et une clé `errors.metier` qu'aucun écran n'affiche.
+
+**Décision :**
+1. **Trois familles d'échec, trois traitements.**
+   - Une saisie fautive reste une `ValidationException`, sous un vrai champ.
+   - Un accès interdit reste un 403 ou un 404 (périmètre, `ReserveAuConsignataire`).
+   - Un refus métier lève une sous-classe de `App\Exceptions\RefusMetier`. Il y en a une par cas réel, et chacune porte la phrase à montrer.
+2. **Le branchement vit dans `bootstrap/app.php`** (`withExceptions`). Le refus est journalisé en avertissement. L'utilisateur revient sur sa page avec une notification rouge (flash `toast` de type `error`). Un appel JSON reçoit `{message}` et le code de `httpStatus()`, 409 par défaut.
+3. **Une panne qui touche l'utilisateur se dit de la même façon.** C'est le cas de `PieceNonEnregistree`, qui garde le journal en erreur de Laravel. Rien ne s'écrit en base tant que le fichier n'est pas sur le disque.
+4. **Les exceptions à ce jour** :
+   - `ManifesteVerrouille` : manifeste transmis, connaissement importé, pièce d'un import XML ;
+   - `ManifesteDejaDepose` ;
+   - `TransmissionRefusee` : porte la liste des obstacles ;
+   - `StatutAgentIncompatible` ;
+   - `ActionSurSonPropreCompte` : 403 ;
+   - `PieceNonEnregistree`.
+
+**Alternatives écartées :**
+- *Une clé d'erreur `metier` lue écran par écran* : c'est ce qui laissait les refus muets, puisque chaque écran devait penser à la lire.
+- *Passer le disque `local` à `'throw' => true`* : l'effet toucherait tout le disque, avec une page 500 nue tant que l'exception n'est pas mappée.
+- *Convertir les six refus du lecteur XML* : ils portent sur le fichier déposé et s'affichent sous ce champ. Ce sont des erreurs de saisie.
+- *Convertir le refus de publication de la situation portuaire* : il s'affiche déjà en rouge, rien ne changerait pour l'utilisateur.
+
+**Conséquences :**
+- Un refus revient sous forme de redirection. Côté Inertia, c'est donc `onSuccess` qui se déclenche, et non `onError`. Un écran n'annonce jamais une réussite de lui-même : la notification du serveur fait foi.
+- Les tests vérifient `inertia.flash_data.toast.message` au lieu d'un statut 403 ou 409.
+- Le dépôt de la pièce probante a reçu la garde de mode du retrait. Avant, un POST sur un import XML remplaçait le XML probant par un PDF et l'effaçait du disque.
+- La notification maison porte un « ! » pour une erreur, et non plus la coche verte.
+- Dette connue (lot 6 de l'audit) : deux systèmes de notification affichent chaque flash en double sur les pages d'activité et d'administration.
+
+---
+
 ## ADR-0058 — Saisie manuelle, aperçu et correction appliquent la règle de l'import — 2026-12-19
 **Statut :** Acceptée — arbitrage du porteur du 2026-12-19. Précise ADR-0052 et ADR-0055.
 **Contexte :** la pré-qualification était codée en plusieurs variantes selon le point d'entrée, et elles divergeaient déjà. La saisie manuelle et l'aperçu d'import passaient par `conteneurDepuis`, qui ignore le bois, là où l'import passe par `pourLaBoite` : des grumes à l'export saisies à la main prenaient le forfait d'un 40'. Un BL saisi à la main ne recevait aucune proposition pour sa part hors conteneur. Et `hors_conteneur`, figé à l'import, laissait une part fantôme « à qualifier » — bloquant la transmission — sur un BL dont on corrigeait les colis. Le porteur : « la seule différence entre la saisie manuelle et l'import XML, c'est que le consignataire saisit lui-même, parce qu'il n'a pas le XML ».

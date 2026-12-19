@@ -85,52 +85,61 @@ Principe fondateur : **toute action mène à un résultat déterminé.** Soit el
 
 ### Règles
 1. **Une action réussit ou lève une exception nommée.** Pas d'entre-deux.
-2. **Exceptions métier dédiées** dans `app/Exceptions`, une par cas réel : `InvoiceAlreadyPaidException`, `InsufficientStockException`, `PaymentDeclinedException`.
+2. **Exceptions métier dédiées** dans `app/Exceptions`, une par cas réel, sous-classes de `RefusMetier` : `ManifesteVerrouille`, `TransmissionRefusee`, `StatutAgentIncompatible`… Des cas proches partagent une classe à constructeurs nommés (`ManifesteVerrouille::dejaTransmis()`, `::pieceDeLImport()`).
 3. **Message clair et humain obligatoire.** L'exception porte un message qui explique *ce qui s'est passé* et *pourquoi*, pas un code technique.
-4. **Jamais de code HTTP brut renvoyé nu.** Un `500`, `419`, `409` sans message est interdit. Chaque exception est mappée dans le Handler vers une réponse explicite : message utilisateur + code HTTP *approprié au sens métier*.
+4. **Jamais de code HTTP brut renvoyé nu.** Un `500`, `419`, `409` sans message est interdit. Chaque exception est mappée dans `bootstrap/app.php` (`withExceptions` : Laravel 13 n'a plus de `Handler.php`) vers une réponse explicite : message utilisateur + code HTTP *approprié au sens métier*.
 5. **Log technique + message utilisateur séparés.** On log la stack et le contexte pour le debug ; on renvoie à l'utilisateur un message compréhensible.
+6. **Trois familles d'échec, trois traitements** (ADR-0059) :
+
+| Échec | Mécanisme | Ce que voit l'utilisateur |
+|---|---|---|
+| **Saisie fautive** : champ vide, fichier XML illisible, voyage en doublon | `ValidationException`, règles de FormRequest, **sous le nom d'un vrai champ** | le message sous le champ |
+| **Accès interdit** : dossier hors périmètre, interne CGC sur un brouillon | `abort(404)`, 403, middleware | 404, ou la page 403 explicative |
+| **Refus métier** : l'état du dossier ou du compte empêche le geste | sous-classe de `RefusMetier`, journal en avertissement | une notification rouge, sur la page d'où il vient |
+| **Panne qui touche l'utilisateur** : le disque refuse la pièce | exception nommée (`PieceNonEnregistree`), journal en erreur | une notification rouge : rien n'a été modifié |
+
+7. **Un refus revient en redirection** : côté Inertia, c'est `onSuccess` qui se déclenche, pas `onError`. Un écran n'annonce jamais une réussite de lui-même ; la notification du serveur fait foi.
 
 ```
-// app/Exceptions/PaymentDeclinedException.php
-final class PaymentDeclinedException extends DomainException
+// app/Exceptions/TransmissionRefusee.php
+final class TransmissionRefusee extends RefusMetier
 {
-    public static function forOrder(Order $order, string $reason): self
+    /** @param  non-empty-list<string>  $obstacles */
+    public function __construct(public readonly array $obstacles)
     {
-        return new self("Le paiement de la commande #{$order->reference} a été refusé : {$reason}.");
+        parent::__construct(__('Transmission impossible : :obstacles', ['obstacles' => implode(' ', $obstacles)]));
     }
 }
 ```
 
 ```
-// app/Actions/Billing/ChargePayment.php
-public function handle(Order $order): Payment
-{
-    $result = $this->gateway->charge($order->total());
-
-    if ($result->declined()) {
-        // message clair, contexte tracé — pas un simple "return false"
-        throw PaymentDeclinedException::forOrder($order, $result->reason());
-    }
-
-    return Payment::createFromGateway($order, $result);
+// app/Http/Controllers/ManifesteTransmissionController.php
+if ($obstacles !== []) {
+    throw new TransmissionRefusee($obstacles); // pas un return, pas un 409 nu
 }
 ```
 
 ```
-// app/Exceptions/Handler.php — chaque exception métier a une réponse claire
-$this->renderable(function (DomainException $e, Request $request) {
-    Log::warning($e->getMessage(), ['exception' => $e]); // trace pour le debug
-    return $request->expectsJson()
-        ? response()->json(['message' => $e->getMessage()], $e->httpStatus())
-        : back()->withErrors(['metier' => $e->getMessage()]); // message lisible, pas un 419 nu
+// bootstrap/app.php — un seul branchement pour tous les refus métier (simplifié)
+$exceptions->level(RefusMetier::class, LogLevel::WARNING);
+$exceptions->render(function (RefusMetier $refus, Request $request) {
+    if ($request->expectsJson()) {
+        return response()->json(['message' => $refus->getMessage()], $refus->httpStatus());
+    }
+
+    Inertia::flash('toast', ['type' => 'error', 'message' => $refus->getMessage()]);
+
+    return back();
 });
 ```
 
 ### Anti-patterns exceptions à refuser
-- `abort(500)` / `abort(419)` sans message métier.
+- `abort(500)` / `abort(419)` / `abort(409)` sans message métier.
 - `try { ... } catch (\Exception $e) {}` qui avale l'erreur en silence.
-- Retourner `null`/`false` pour signaler un échec métier.
+- Retourner `null`/`false` pour signaler un échec métier — et convertir en `null` le `false` d'un `store()` : le disque `local` ne lève pas (`'throw' => false`), on teste son retour.
 - Exposer un message technique (SQL, stack, classe) à l'utilisateur final.
+- Une `ValidationException` sous une clé qui n'est pas un champ du formulaire (`statut_validation`, `transmission`) : aucun écran ne la lit, le refus reste muet.
+- Un refus métier déguisé en 403 : l'utilisateur lit « Accès non autorisé » au lieu de la raison.
 
 ---
 
