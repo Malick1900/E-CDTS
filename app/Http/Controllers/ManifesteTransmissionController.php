@@ -6,11 +6,11 @@ use App\Actions\Liquidation\LiquideLeManifeste;
 use App\Concerns\GardeLeManifeste;
 use App\Enums\EtapeDossier;
 use App\Enums\EtatManifeste;
+use App\Exceptions\TransmissionRefusee;
 use App\Models\Escale;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 
 /**
@@ -53,7 +53,7 @@ class ManifesteTransmissionController extends Controller
         $obstacles = $manifeste->obstaclesALaTransmission($totaux->aQualifier, $totaux->lignes);
 
         if ($obstacles !== []) {
-            throw ValidationException::withMessages(['transmission' => $obstacles]);
+            throw new TransmissionRefusee($obstacles);
         }
 
         DB::transaction(function () use ($manifeste, $escale): void {

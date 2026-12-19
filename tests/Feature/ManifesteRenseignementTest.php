@@ -1150,7 +1150,7 @@ class ManifesteRenseignementTest extends TestCase
 
         $this->actingAs($this->agent)
             ->post("/dossiers/{$escale->id}/manifeste/transmission")
-            ->assertSessionHasErrors('transmission');
+            ->assertSessionHas('inertia.flash_data.toast.message', 'Transmission impossible : Une ligne reste à qualifier.');
 
         $this->assertSame(EtatManifeste::Brouillon, $manifeste->fresh()->etat);
     }
@@ -1167,7 +1167,7 @@ class ManifesteRenseignementTest extends TestCase
 
         $this->actingAs($this->agent)
             ->post("/dossiers/{$escale->id}/manifeste/transmission")
-            ->assertSessionHasErrors('transmission');
+            ->assertSessionHas('inertia.flash_data.toast.message', 'Transmission impossible : Le manifeste PDF justificatif n’est pas joint.');
     }
 
     public function test_la_transmission_est_fermee_tant_que_la_situation_portuaire_n_a_rien_constate(): void
@@ -1179,7 +1179,7 @@ class ManifesteRenseignementTest extends TestCase
 
         $this->actingAs($this->agent)
             ->post("/dossiers/{$escale->id}/manifeste/transmission")
-            ->assertSessionHasErrors('transmission');
+            ->assertSessionHas('inertia.flash_data.toast.message', 'Transmission impossible : La situation portuaire n’a pas encore publié l’accostage du navire.');
 
         $this->assertSame(EtapeDossier::Manifeste, $escale->fresh()->etape);
     }
@@ -1212,7 +1212,7 @@ class ManifesteRenseignementTest extends TestCase
 
         $this->actingAs($this->agent)
             ->post("/dossiers/{$escale->id}/manifeste/transmission")
-            ->assertSessionHasErrors('transmission');
+            ->assertSessionHas('inertia.flash_data.toast.message', 'Transmission impossible : La situation portuaire n’a pas encore publié l’accostage du navire.');
     }
 
     public function test_le_verrou_est_directionnel(): void
@@ -1242,7 +1242,7 @@ class ManifesteRenseignementTest extends TestCase
 
         $this->actingAs($this->agent)
             ->post("/dossiers/{$escale->id}/manifeste/transmission")
-            ->assertSessionHasErrors('transmission');
+            ->assertSessionHas('inertia.flash_data.toast.message', 'Transmission impossible : La situation portuaire n’a pas encore publié la sortie du navire.');
     }
 
     public function test_un_manifeste_transmis_ne_se_corrige_plus(): void
