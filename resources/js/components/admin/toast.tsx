@@ -34,7 +34,8 @@ export default function Toast() {
 
     const erreur = toast.type === 'error';
     // Un simple constat n'est pas une réussite : il porte un « i » bleu et non
-    // la coche verte, qui promettrait une écriture qui n'a pas eu lieu.
+    // la coche verte, qui promettrait une écriture qui n'a pas eu lieu. Un
+    // refus, pour la même raison, porte un « ! ».
     const constat = toast.type === 'info';
 
     return (
@@ -76,17 +77,17 @@ export default function Toast() {
                     flex: 'none',
                 }}
             >
-                {constat ? (
+                {constat || erreur ? (
                     <span
                         aria-hidden="true"
                         style={{
                             fontSize: 11,
                             fontWeight: 800,
-                            color: '#142C73',
+                            color: erreur ? '#fff' : '#142C73',
                             lineHeight: 1,
                         }}
                     >
-                        i
+                        {erreur ? '!' : 'i'}
                     </span>
                 ) : (
                     <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
