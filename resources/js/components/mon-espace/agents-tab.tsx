@@ -94,8 +94,9 @@ export default function AgentsTab({ agents }: { agents: MonAgentRow[] }) {
         setForm((precedent) => ({ ...precedent, [cle]: valeur }));
 
     // L'adresse ne se corrige plus une fois le compte validé : elle désigne la
-    // personne à qui l'accès a été accordé (règle tenue par le serveur).
-    const emailFige = mode === 'edition' && edite?.statut !== 'en_attente';
+    // personne à qui l'accès a été accordé. Le serveur le dit pour chaque
+    // agent ; l'écran ne rejoue pas la règle.
+    const emailFige = mode === 'edition' && !edite?.email_modifiable;
 
     const peutValider =
         form.first_name.trim() !== '' &&

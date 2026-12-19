@@ -165,6 +165,7 @@ class MonEspaceController extends Controller
                 // dès qu'il a statué, elle se suspend (ADR-0024).
                 'peut_supprimer' => $agent->valide_le === null
                     && $agent->statut_validation === StatutValidation::EnAttente,
+                'email_modifiable' => $agent->emailModifiable(),
             ])
             ->all());
     }

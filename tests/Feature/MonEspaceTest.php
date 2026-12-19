@@ -279,6 +279,34 @@ class MonEspaceTest extends TestCase
         $this->assertSame('corrige@societe.ga', $agent->refresh()->email);
     }
 
+    /**
+     * Un compte refusé garde son adresse corrigible — c'est souvent pour elle
+     * qu'il l'a été —, et l'écran le tient du serveur au lieu de rejouer la
+     * règle : il la figeait.
+     */
+    public function test_l_adresse_d_un_compte_refuse_se_corrige_et_l_ecran_le_sait(): void
+    {
+        $societe = $this->societe();
+        $valide = $this->agentDe($societe);
+        $refuse = User::factory()
+            ->agentDe($societe)
+            ->refuse($this->interne(Profil::Administrateur))
+            ->create();
+
+        $agents = collect(
+            $this->actingAs($societe->titulaire)->get(route('mon-espace'))->inertiaProps('agents'),
+        )->keyBy('id');
+
+        $this->assertFalse($agents[$valide->id]['email_modifiable']);
+        $this->assertTrue($agents[$refuse->id]['email_modifiable']);
+
+        $this->actingAs($societe->titulaire)
+            ->patch(route('mon-espace.agents.update', $refuse), $this->fiche('corrige@societe.ga'))
+            ->assertRedirect(route('mon-espace'));
+
+        $this->assertSame('corrige@societe.ga', $refuse->refresh()->email);
+    }
+
     public function test_une_demande_refusee_se_soumet_a_nouveau_sans_effacer_le_motif(): void
     {
         $societe = $this->societe();

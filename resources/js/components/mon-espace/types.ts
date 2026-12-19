@@ -31,6 +31,8 @@ export type MonAgentRow = {
     est_moi: boolean;
     /** Vrai tant que le CGC n'a jamais statué sur cette demande. */
     peut_supprimer: boolean;
+    /** L'adresse se corrige-t-elle encore ? Décidé par le serveur. */
+    email_modifiable: boolean;
 };
 
 /**

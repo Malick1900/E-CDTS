@@ -4,7 +4,6 @@ namespace App\Http\Requests\MonEspace;
 
 use App\Concerns\ProfileValidationRules;
 use App\Enums\Permission;
-use App\Enums\StatutValidation;
 use App\Models\User;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -41,7 +40,7 @@ class AgentUpdateRequest extends FormRequest
 
         $agent = $this->route('agent');
 
-        if ($agent instanceof User && $agent->statut_validation !== StatutValidation::Valide) {
+        if ($agent instanceof User && $agent->emailModifiable()) {
             $rules['email'] = $this->emailRules($agent->id);
         }
 

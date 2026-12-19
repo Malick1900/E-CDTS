@@ -188,4 +188,18 @@ class User extends Authenticatable
 
         return $this->is_active ? 'actif' : 'desactive';
     }
+
+    /**
+     * L'adresse d'un agent se corrige-t-elle encore ? Tant que le CGC ne l'a
+     * pas validée, qu'elle soit en attente ou refusée : une fois l'accès
+     * accordé, elle désigne la personne à qui il l'a été.
+     *
+     * Une seule règle pour la validation de la fiche et pour l'écran qui la
+     * présente : rejouée côté front, elle y figeait l'adresse d'un compte
+     * refusé que le serveur laissait corriger.
+     */
+    public function emailModifiable(): bool
+    {
+        return $this->statut_validation !== StatutValidation::Valide;
+    }
 }
