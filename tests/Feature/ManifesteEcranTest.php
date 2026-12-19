@@ -384,7 +384,7 @@ class ManifesteEcranTest extends TestCase
                 'cle' => "v:{$vrac->id}",
                 'type' => TypeMarchandise::VracSolide->value,
             ])
-            ->assertForbidden();
+            ->assertSessionHas('inertia.flash_data.toast.type', 'error');
 
         $this->assertNull($vrac->fresh()?->type_marchandise);
     }

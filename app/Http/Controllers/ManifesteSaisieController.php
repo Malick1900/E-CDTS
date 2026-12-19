@@ -7,6 +7,7 @@ use App\Concerns\GardeLeManifeste;
 use App\Enums\ModeSaisieManifeste;
 use App\Enums\SensTrafic;
 use App\Enums\TypeMarchandise;
+use App\Exceptions\ManifesteVerrouille;
 use App\Http\Requests\Manifeste\ConnaissementRequest;
 use App\Models\Escale;
 use App\Models\Manifeste;
@@ -128,7 +129,10 @@ class ManifesteSaisieController extends Controller
         $this->assureLeDossier($request, $escale);
         $manifeste = $this->manifesteModifiable($escale);
         $this->assureQueLeBlEstDeCeManifeste($connaissement, $manifeste);
-        abort_if($manifeste->mode_saisie === ModeSaisieManifeste::Xml, 403);
+
+        if ($manifeste->mode_saisie === ModeSaisieManifeste::Xml) {
+            throw ManifesteVerrouille::connaissementImporte();
+        }
 
         DB::transaction(function () use ($request, $escale, $connaissement): void {
             $connaissement->update($this->attributs($request));

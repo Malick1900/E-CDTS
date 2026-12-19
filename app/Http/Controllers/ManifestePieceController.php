@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Actions\Manifeste\ImporteUnManifesteAwmds;
 use App\Concerns\GardeLeManifeste;
+use App\Exceptions\ManifesteVerrouille;
 use App\Http\Requests\Manifeste\PieceProbanteRequest;
 use App\Models\Escale;
 use App\Models\User;
@@ -37,6 +38,12 @@ class ManifestePieceController extends Controller
     {
         $this->assureLeDossier($request, $escale);
         $manifeste = $this->manifesteModifiable($escale);
+
+        // En mode XML, la pièce EST le fichier importé : la remplacer par un
+        // PDF effacerait ce qui fait foi, comme la retirer (voir destroy()).
+        if (! $manifeste->mode_saisie->exigeUnePieceJointe()) {
+            throw ManifesteVerrouille::pieceDeLImport();
+        }
 
         /** @var User $user */
         $user = $request->user();
@@ -108,7 +115,10 @@ class ManifestePieceController extends Controller
         $this->assureLeDossier($request, $escale);
         $manifeste = $this->manifesteModifiable($escale);
 
-        abort_unless($manifeste->mode_saisie->exigeUnePieceJointe(), 403);
+        if (! $manifeste->mode_saisie->exigeUnePieceJointe()) {
+            throw ManifesteVerrouille::pieceDeLImport();
+        }
+
         abort_if($manifeste->piece_jointe_chemin === null, 404);
 
         Storage::disk(ImporteUnManifesteAwmds::DISQUE)->delete($manifeste->piece_jointe_chemin);

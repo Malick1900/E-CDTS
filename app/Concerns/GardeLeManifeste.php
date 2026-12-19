@@ -2,6 +2,8 @@
 
 namespace App\Concerns;
 
+use App\Exceptions\ManifesteDejaDepose;
+use App\Exceptions\ManifesteVerrouille;
 use App\Models\Escale;
 use App\Models\Manifeste;
 use App\Models\User;
@@ -48,7 +50,10 @@ trait GardeLeManifeste
         $manifeste = $escale->manifeste;
 
         abort_if($manifeste === null, 404);
-        abort_unless($manifeste->modifiable(), 403);
+
+        if (! $manifeste->modifiable()) {
+            throw ManifesteVerrouille::dejaTransmis();
+        }
 
         return $manifeste;
     }
@@ -56,6 +61,8 @@ trait GardeLeManifeste
     /** Le dossier ne doit pas déjà porter un manifeste : il n'en a qu'un (ADR-0008). */
     protected function assureAucunManifeste(Escale $escale): void
     {
-        abort_unless($escale->manifeste === null, 409);
+        if ($escale->manifeste !== null) {
+            throw new ManifesteDejaDepose;
+        }
     }
 }

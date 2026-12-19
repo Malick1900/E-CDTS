@@ -544,7 +544,9 @@ class ManifesteRenseignementTest extends TestCase
         $url = "/dossiers/{$escale->id}/manifeste/connaissements";
         $doublon = $escale->fresh()->manifeste->bls->first();
 
-        $this->actingAs($this->agent)->put("{$url}/{$doublon->id}", $this->connaissement())->assertForbidden();
+        $this->actingAs($this->agent)->put("{$url}/{$doublon->id}", $this->connaissement())
+            ->assertSessionHas('inertia.flash_data.toast.type', 'error');
+        $this->assertSame($doublon->poids_brut_kg, $doublon->fresh()->poids_brut_kg);
 
         $this->actingAs($this->agent)->delete("{$url}/{$doublon->id}")->assertRedirect();
         $suppression = ManifesteCorrection::query()->where('champ', ManifesteCorrection::SUPPRESSION)->sole();
@@ -765,10 +767,18 @@ class ManifesteRenseignementTest extends TestCase
         Manifeste::factory()->create(['escale_id' => $escale->id]);
 
         $this->actingAs($this->agent)
+            ->from("/dossiers/{$escale->id}/manifeste")
             ->post("/dossiers/{$escale->id}/manifeste/xml", [
                 'fichier' => $this->fichierXml($escale),
             ])
-            ->assertStatus(409);
+            ->assertRedirect("/dossiers/{$escale->id}/manifeste")
+            ->assertSessionHas('inertia.flash_data.toast.type', 'error')
+            ->assertSessionHas(
+                'inertia.flash_data.toast.message',
+                "Ce dossier a déjà son manifeste : un dossier n'en porte qu'un. Tant qu'il n'est pas transmis, « Reprendre à zéro » permet d'en déposer un autre.",
+            );
+
+        $this->assertSame(1, Manifeste::query()->where('escale_id', $escale->id)->count());
     }
 
     public function test_un_interne_cgc_ne_depose_pas_de_manifeste(): void
@@ -1015,8 +1025,38 @@ class ManifesteRenseignementTest extends TestCase
         // Elle EST le fichier qui a produit le tableau : la retirer laisserait
         // un manifeste déplié sans rien qui l'atteste.
         $this->actingAs($this->agent)
+            ->from("/dossiers/{$escale->id}/manifeste")
             ->delete("/dossiers/{$escale->id}/manifeste/piece")
-            ->assertForbidden();
+            ->assertRedirect("/dossiers/{$escale->id}/manifeste")
+            ->assertSessionHas('inertia.flash_data.toast.type', 'error');
+
+        $this->assertNotNull($escale->fresh()->manifeste->piece_jointe_chemin);
+    }
+
+    /**
+     * Ce que le retrait interdit, le remplacement ne doit pas le permettre :
+     * l'écran cache le bouton en mode XML, mais le serveur, lui, doit refuser.
+     * Sans quoi un PDF quelconque prend la place du fichier qui fait foi.
+     */
+    public function test_la_piece_d_un_import_xml_ne_se_remplace_pas(): void
+    {
+        $escale = $this->dossier();
+
+        $this->actingAs($this->agent)->post("/dossiers/{$escale->id}/manifeste/xml", [
+            'fichier' => $this->fichierXml($escale),
+        ]);
+        $xml = $escale->fresh()->manifeste->piece_jointe_chemin;
+
+        $this->actingAs($this->agent)
+            ->from("/dossiers/{$escale->id}/manifeste")
+            ->post("/dossiers/{$escale->id}/manifeste/piece", [
+                'fichier' => UploadedFile::fake()->create('Autre.pdf', 300, 'application/pdf'),
+            ])
+            ->assertRedirect("/dossiers/{$escale->id}/manifeste")
+            ->assertSessionHas('inertia.flash_data.toast.type', 'error');
+
+        $this->assertSame($xml, $escale->fresh()->manifeste->piece_jointe_chemin);
+        Storage::disk('local')->assertExists($xml);
     }
 
     /*
@@ -1212,13 +1252,23 @@ class ManifesteRenseignementTest extends TestCase
         $manifeste->update(['etat' => EtatManifeste::Transmis, 'transmis_le' => now()]);
         $escale->update(['etape' => EtapeDossier::Depouillement]);
 
+        $blsAvant = $manifeste->bls()->count();
+
         $this->actingAs($this->agent)
+            ->from("/dossiers/{$escale->id}/manifeste")
             ->post("/dossiers/{$escale->id}/manifeste/connaissements", $this->connaissement())
-            ->assertForbidden();
+            ->assertRedirect("/dossiers/{$escale->id}/manifeste")
+            ->assertSessionHas(
+                'inertia.flash_data.toast.message',
+                'Ce manifeste a déjà été transmis au CGC : il ne se modifie plus.',
+            );
 
         $this->actingAs($this->agent)
             ->delete("/dossiers/{$escale->id}/manifeste")
-            ->assertForbidden();
+            ->assertSessionHas('inertia.flash_data.toast.type', 'error');
+
+        $this->assertSame($blsAvant, $manifeste->bls()->count());
+        $this->assertNotNull($escale->fresh()->manifeste);
     }
 
     public function test_un_interne_cgc_ne_transmet_pas_a_la_place_du_consignataire(): void
