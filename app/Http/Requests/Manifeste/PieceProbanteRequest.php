@@ -15,12 +15,6 @@ use Illuminate\Foundation\Http\FormRequest;
  */
 class PieceProbanteRequest extends FormRequest
 {
-    /** Le consignataire dépose sa pièce ; le CGC la consulte (ADR-0007). */
-    public function authorize(): bool
-    {
-        return $this->user()?->consignataire_id !== null;
-    }
-
     /**
      * @return array<string, mixed>
      */

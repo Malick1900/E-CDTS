@@ -167,7 +167,6 @@ class ManifesteEscaleController extends Controller
     public function destroy(Request $request, Escale $escale): RedirectResponse
     {
         $this->assureLeDossier($request, $escale);
-        abort_if($request->user()?->consignataire_id === null, 403);
 
         $manifeste = $this->manifesteModifiable($escale);
         $piece = $manifeste->piece_jointe_chemin;

@@ -46,7 +46,6 @@ class ManifesteSaisieController extends Controller
     public function store(Request $request, Escale $escale): RedirectResponse
     {
         $this->assureLeDossier($request, $escale);
-        abort_if($request->user()?->consignataire_id === null, 403);
         $this->assureAucunManifeste($escale);
 
         /** @var User $user */

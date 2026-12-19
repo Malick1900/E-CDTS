@@ -46,9 +46,6 @@ class ManifesteTransmissionController extends Controller
     {
         $this->assureLeDossier($request, $escale);
 
-        // Le consignataire transmet ; l'interne CGC instruit ensuite (ADR-0007).
-        abort_if($request->user()?->consignataire_id === null, 403);
-
         $manifeste = $this->manifesteModifiable($escale);
         $escale->load('mouvementNavire');
 

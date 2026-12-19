@@ -21,12 +21,6 @@ use Illuminate\Foundation\Http\FormRequest;
  */
 class ConnaissementRequest extends FormRequest
 {
-    /** Le consignataire déclare ; l'interne CGC instruit ailleurs (ADR-0007). */
-    public function authorize(): bool
-    {
-        return $this->user()?->consignataire_id !== null;
-    }
-
     /**
      * @return array<string, mixed>
      */

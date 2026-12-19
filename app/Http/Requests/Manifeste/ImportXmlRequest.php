@@ -14,12 +14,6 @@ use Illuminate\Foundation\Http\FormRequest;
  */
 class ImportXmlRequest extends FormRequest
 {
-    /** Un manifeste n'entre que par son consignataire (ADR-0007). */
-    public function authorize(): bool
-    {
-        return $this->user()?->consignataire_id !== null;
-    }
-
     /**
      * @return array<string, mixed>
      */

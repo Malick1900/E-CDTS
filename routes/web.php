@@ -27,6 +27,7 @@ use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\SituationPortuaireController;
 use App\Http\Controllers\SituationPortuaireExportController;
 use App\Http\Controllers\SituationPortuairePubliqueController;
+use App\Http\Middleware\ReserveAuConsignataire;
 use Illuminate\Support\Facades\Route;
 
 // e-CDTS est un portail fermé (ADR-0021) : la racine n'a rien à montrer à un
@@ -102,57 +103,60 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // instruit.
         Route::get('dossiers/{escale}/manifeste', [ManifesteEscaleController::class, 'index'])->name('dossiers.manifeste');
 
-        // Qualifier une ligne du manifeste : dire ce qu'elle est, donc ce
-        // qu'elle coûte (WF4). Aucune permission propre — c'est d'avoir une
-        // société qui autorise le geste : le consignataire déclare, le CGC
-        // instruit (ADR-0007). La form request et le controller le vérifient
-        // tous deux, comme à l'ouverture.
-        Route::patch('dossiers/{escale}/manifeste/qualification', [ManifesteEscaleController::class, 'qualifier'])
-            ->name('dossiers.manifeste.qualification');
-
-        // Corriger une ligne du tableau depuis sa fiche — tous les champs sauf le montant,
-        // chaque correction tracée face à la pièce XML (ADR-0055).
-        Route::patch('dossiers/{escale}/manifeste/connaissements/{connaissement}/ligne', [ManifesteCorrectionController::class, 'ligne'])
-            ->name('dossiers.manifeste.connaissements.ligne');
-
-        // Les deux voies de renseignement (WF4). Même garde que la
-        // qualification : c'est d'avoir une société qui autorise le geste.
-        // Regarder avant d'écrire : le fichier est lu et résumé sans rien
-        // enregistrer, puis redéposé sur la route ci-dessus si le
-        // consignataire confirme.
-        Route::post('dossiers/{escale}/manifeste/xml/apercu', [ManifesteImportController::class, 'apercu'])
-            ->name('dossiers.manifeste.xml.apercu');
-        Route::post('dossiers/{escale}/manifeste/xml', [ManifesteImportController::class, 'store'])
-            ->name('dossiers.manifeste.xml');
-        Route::post('dossiers/{escale}/manifeste/saisie', [ManifesteSaisieController::class, 'store'])
-            ->name('dossiers.manifeste.saisie');
-
-        // La saisie au CONNAISSEMENT — jamais à la ligne du tableau : poids,
-        // volume et colis appartiennent au BL (MANIFESTE-XML.md).
-        Route::post('dossiers/{escale}/manifeste/connaissements', [ManifesteSaisieController::class, 'storeConnaissement'])
-            ->name('dossiers.manifeste.connaissements.store');
-        Route::put('dossiers/{escale}/manifeste/connaissements/{connaissement}', [ManifesteSaisieController::class, 'updateConnaissement'])
-            ->name('dossiers.manifeste.connaissements.update');
-        Route::delete('dossiers/{escale}/manifeste/connaissements/{connaissement}', [ManifesteSaisieController::class, 'destroyConnaissement'])
-            ->name('dossiers.manifeste.connaissements.destroy');
-
-        // La pièce probante. Le téléchargement est ouvert aux deux côtés — le
-        // CGC contrôle sur pièce (WF5) —, le dépôt au seul consignataire.
+        // La pièce probante se télécharge des deux côtés : le CGC contrôle sur
+        // pièce (WF5). Son dépôt, lui, est au consignataire (groupe ci-dessous).
         Route::get('dossiers/{escale}/manifeste/piece', [ManifestePieceController::class, 'show'])
             ->name('dossiers.manifeste.piece');
-        Route::post('dossiers/{escale}/manifeste/piece', [ManifestePieceController::class, 'store'])
-            ->name('dossiers.manifeste.piece.store');
-        Route::delete('dossiers/{escale}/manifeste/piece', [ManifestePieceController::class, 'destroy'])
-            ->name('dossiers.manifeste.piece.destroy');
 
-        // Reprendre le manifeste à zéro, tant qu'il n'est pas parti (WF4).
-        Route::delete('dossiers/{escale}/manifeste', [ManifesteEscaleController::class, 'destroy'])
-            ->name('dossiers.manifeste.destroy');
+        // Tout ce qui ÉCRIT le manifeste est au consignataire, et à lui seul.
+        // Aucune permission propre — c'est d'avoir une société qui autorise le
+        // geste : le consignataire déclare, le CGC instruit après transmission
+        // (ADR-0007, ADR-0055 §7). Une garde pour tout le groupe, qu'une
+        // nouvelle route ne peut pas oublier.
+        Route::middleware(ReserveAuConsignataire::class)->group(function () {
+            // Qualifier une ligne du manifeste : dire ce qu'elle est, donc ce
+            // qu'elle coûte (WF4).
+            Route::patch('dossiers/{escale}/manifeste/qualification', [ManifesteEscaleController::class, 'qualifier'])
+                ->name('dossiers.manifeste.qualification');
 
-        // La transmission au CGC : sans retour, et sous quatre verrous dont un
-        // ne dépend pas du consignataire (ADR-0009/0013).
-        Route::post('dossiers/{escale}/manifeste/transmission', [ManifesteTransmissionController::class, 'store'])
-            ->name('dossiers.manifeste.transmission');
+            // Corriger une ligne du tableau depuis sa fiche — tous les champs sauf le montant,
+            // chaque correction tracée face à la pièce XML (ADR-0055).
+            Route::patch('dossiers/{escale}/manifeste/connaissements/{connaissement}/ligne', [ManifesteCorrectionController::class, 'ligne'])
+                ->name('dossiers.manifeste.connaissements.ligne');
+
+            // Les deux voies de renseignement (WF4). Regarder avant d'écrire :
+            // le fichier est lu et résumé sans rien enregistrer, puis redéposé
+            // sur la route suivante si le consignataire confirme.
+            Route::post('dossiers/{escale}/manifeste/xml/apercu', [ManifesteImportController::class, 'apercu'])
+                ->name('dossiers.manifeste.xml.apercu');
+            Route::post('dossiers/{escale}/manifeste/xml', [ManifesteImportController::class, 'store'])
+                ->name('dossiers.manifeste.xml');
+            Route::post('dossiers/{escale}/manifeste/saisie', [ManifesteSaisieController::class, 'store'])
+                ->name('dossiers.manifeste.saisie');
+
+            // La saisie au CONNAISSEMENT — jamais à la ligne du tableau : poids,
+            // volume et colis appartiennent au BL (MANIFESTE-XML.md).
+            Route::post('dossiers/{escale}/manifeste/connaissements', [ManifesteSaisieController::class, 'storeConnaissement'])
+                ->name('dossiers.manifeste.connaissements.store');
+            Route::put('dossiers/{escale}/manifeste/connaissements/{connaissement}', [ManifesteSaisieController::class, 'updateConnaissement'])
+                ->name('dossiers.manifeste.connaissements.update');
+            Route::delete('dossiers/{escale}/manifeste/connaissements/{connaissement}', [ManifesteSaisieController::class, 'destroyConnaissement'])
+                ->name('dossiers.manifeste.connaissements.destroy');
+
+            Route::post('dossiers/{escale}/manifeste/piece', [ManifestePieceController::class, 'store'])
+                ->name('dossiers.manifeste.piece.store');
+            Route::delete('dossiers/{escale}/manifeste/piece', [ManifestePieceController::class, 'destroy'])
+                ->name('dossiers.manifeste.piece.destroy');
+
+            // Reprendre le manifeste à zéro, tant qu'il n'est pas parti (WF4).
+            Route::delete('dossiers/{escale}/manifeste', [ManifesteEscaleController::class, 'destroy'])
+                ->name('dossiers.manifeste.destroy');
+
+            // La transmission au CGC : sans retour, et sous quatre verrous dont un
+            // ne dépend pas du consignataire (ADR-0009/0013).
+            Route::post('dossiers/{escale}/manifeste/transmission', [ManifesteTransmissionController::class, 'store'])
+                ->name('dossiers.manifeste.transmission');
+        });
     });
 
     Route::inertia('devis', 'activite/devis')

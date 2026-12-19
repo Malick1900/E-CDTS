@@ -1160,6 +1160,54 @@ class ManifesteRenseignementTest extends TestCase
             ->assertForbidden();
     }
 
+    /**
+     * La main est au consignataire tant que le manifeste est en brouillon
+     * (ADR-0055 §7). Corriger une ligne et supprimer un connaissement
+     * n'étaient gardés que par le périmètre, qui laisse passer tout interne.
+     */
+    public function test_un_interne_cgc_ne_corrige_ni_ne_supprime_dans_le_brouillon(): void
+    {
+        $escale = $this->dossier();
+        $this->actingAs($this->agent)->post("/dossiers/{$escale->id}/manifeste/xml", [
+            'fichier' => $this->fichierXml($escale),
+        ]);
+        $bl = $escale->fresh()->manifeste->bls->first();
+        $interne = $this->interne(Profil::AgentDepouilleur);
+
+        $this->actingAs($interne)
+            ->patch("/dossiers/{$escale->id}/manifeste/connaissements/{$bl->id}/ligne", [
+                'connaissement' => ['expediteur' => 'MAIN DU CGC'],
+            ])
+            ->assertForbidden();
+
+        $this->actingAs($interne)
+            ->delete("/dossiers/{$escale->id}/manifeste/connaissements/{$bl->id}")
+            ->assertForbidden();
+
+        $this->assertNotNull($bl->fresh());
+        $this->assertNotSame('MAIN DU CGC', $bl->fresh()->expediteur);
+        $this->assertSame(0, ManifesteCorrection::query()->count());
+    }
+
+    /** Le CGC télécharge la pièce probante (WF5), il ne la retire pas. */
+    public function test_un_interne_cgc_ne_retire_pas_la_piece_probante(): void
+    {
+        $escale = $this->dossier();
+        $manifeste = Manifeste::factory()->manuel()->create(['escale_id' => $escale->id]);
+        $this->actingAs($this->agent)->post("/dossiers/{$escale->id}/manifeste/piece", [
+            'fichier' => UploadedFile::fake()->create('Manifeste.pdf', 120, 'application/pdf'),
+        ]);
+        $chemin = $manifeste->fresh()->piece_jointe_chemin;
+        $this->assertNotNull($chemin);
+
+        $this->actingAs($this->interne(Profil::AgentDepouilleur))
+            ->delete("/dossiers/{$escale->id}/manifeste/piece")
+            ->assertForbidden();
+
+        $this->assertSame($chemin, $manifeste->fresh()->piece_jointe_chemin);
+        Storage::disk('local')->assertExists($chemin);
+    }
+
     /*
      * ── La reprise à zéro ────────────────────────────────────────────────
      */
