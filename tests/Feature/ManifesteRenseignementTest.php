@@ -824,6 +824,44 @@ class ManifesteRenseignementTest extends TestCase
         $this->assertSame(0, $bl->conteneurs()->count());
     }
 
+    /**
+     * La saisie manuelle n'est qu'une autre voie d'entrée : la règle est celle
+     * de l'import. Une boîte de grumes à l'export se pré-qualifie en bois, et
+     * non au forfait de sa taille (ADR-0047).
+     */
+    public function test_la_saisie_manuelle_qualifie_le_bois_comme_l_import(): void
+    {
+        $escale = $this->dossier(SensTrafic::Export);
+        $manifeste = Manifeste::factory()->manuel()->create(['escale_id' => $escale->id]);
+
+        $this->actingAs($this->agent)
+            ->post("/dossiers/{$escale->id}/manifeste/connaissements", $this->connaissement([
+                'description' => 'GRUMES OKOUME',
+            ]))
+            ->assertSessionHasNoErrors();
+
+        $bl = $manifeste->bls()->with('conteneurs')->sole();
+
+        $this->assertSame(TypeMarchandise::BoisConteneurise, $bl->conteneurs->sole()->type_marchandise);
+        $this->assertSame(TypeMarchandise::BoisConteneurise, $bl->type_marchandise);
+    }
+
+    /** La part hors conteneur saisie à la main reçoit la proposition de l'import (ADR-0052). */
+    public function test_la_saisie_manuelle_propose_la_part_hors_conteneur_comme_l_import(): void
+    {
+        $escale = $this->dossier();
+        $manifeste = Manifeste::factory()->manuel()->create(['escale_id' => $escale->id]);
+
+        $this->actingAs($this->agent)
+            ->post("/dossiers/{$escale->id}/manifeste/connaissements", $this->connaissement([
+                'conteneurs' => [],
+                'hors_conteneur' => true,
+            ]))
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame(TypeMarchandise::Sacherie, $manifeste->bls()->sole()->type_marchandise);
+    }
+
     public function test_corriger_un_connaissement_preserve_les_qualifications_deja_posees(): void
     {
         $escale = $this->dossier();

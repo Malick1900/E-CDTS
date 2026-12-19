@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Actions\Manifeste\CorrigeLeManifeste;
 use App\Concerns\GardeLeManifeste;
 use App\Enums\ModeSaisieManifeste;
+use App\Enums\SensTrafic;
 use App\Enums\TypeMarchandise;
 use App\Http\Requests\Manifeste\ConnaissementRequest;
 use App\Models\Escale;
@@ -78,16 +79,27 @@ class ManifesteSaisieController extends Controller
         /** @var User $user */
         $user = $request->user();
 
-        $bl = DB::transaction(function () use ($request, $manifeste, $corrige, $user): ManifesteBl {
+        $bl = DB::transaction(function () use ($request, $escale, $manifeste, $corrige, $user): ManifesteBl {
             $bl = ManifesteBl::query()->create([
                 ...$this->attributs($request),
                 'manifeste_id' => $manifeste->id,
                 // Le rang de saisie : le tableau se lit dans l'ordre où le
                 // consignataire a recopié son manifeste papier.
                 'ligne_numero' => ($manifeste->bls()->max('ligne_numero') ?? 0) + 1,
+                // La même proposition qu'à l'import (ADR-0052) : seule la voie
+                // d'entrée change, pas la règle. Posée à la création seulement —
+                // la correction garde ensuite la qualification acquise.
+                'type_marchandise' => TypeMarchandise::pourLeConnaissement(
+                    $request->input('description'),
+                    $escale->sens,
+                    $request->input('conteneurs', []) !== [],
+                    $request->boolean('hors_conteneur'),
+                    $request->filled('poids_brut_kg') ? $request->integer('poids_brut_kg') : null,
+                    null,
+                )?->value,
             ]);
 
-            $this->remplacerLesConteneurs($bl, $request);
+            $this->remplacerLesConteneurs($bl, $request, $escale->sens);
             $corrige->ajout($bl, $user);
 
             return $bl;
@@ -118,9 +130,9 @@ class ManifesteSaisieController extends Controller
         $this->assureQueLeBlEstDeCeManifeste($connaissement, $manifeste);
         abort_if($manifeste->mode_saisie === ModeSaisieManifeste::Xml, 403);
 
-        DB::transaction(function () use ($request, $connaissement): void {
+        DB::transaction(function () use ($request, $escale, $connaissement): void {
             $connaissement->update($this->attributs($request));
-            $this->remplacerLesConteneurs($connaissement, $request);
+            $this->remplacerLesConteneurs($connaissement, $request, $escale->sens);
         });
 
         Inertia::flash('toast', [
@@ -213,7 +225,7 @@ class ManifesteSaisieController extends Controller
      * d'un BL ne doit pas faire retomber ses trois boîtes en « à qualifier ».
      * Une boîte dont la référence disparaît emporte évidemment la sienne.
      */
-    private function remplacerLesConteneurs(ManifesteBl $bl, ConnaissementRequest $request): void
+    private function remplacerLesConteneurs(ManifesteBl $bl, ConnaissementRequest $request, SensTrafic $sens): void
     {
         /** @var array<int, array<string, mixed>> $saisis */
         $saisis = $request->input('conteneurs', []);
@@ -233,7 +245,7 @@ class ManifesteSaisieController extends Controller
         $maintenant = now();
 
         $bl->conteneurs()->insert(array_map(
-            static function (array $c) use ($bl, $acquis, $request, $maintenant): array {
+            static function (array $c) use ($bl, $acquis, $request, $sens, $maintenant): array {
                 $reference = trim((string) $c['reference']);
                 $taille = isset($c['taille']) ? (int) $c['taille'] : null;
 
@@ -247,10 +259,11 @@ class ManifesteSaisieController extends Controller
                     // La qualification acquise d'abord — y compris quand elle
                     // est nulle : remettre une ligne « à qualifier » est un
                     // geste délibéré, pas une case vide à repeupler. Une boîte
-                    // nouvelle reçoit la même pré-qualification qu'à l'import.
+                    // nouvelle reçoit la même pré-qualification qu'à l'import :
+                    // le bois d'abord à l'export, puis la taille et le froid.
                     'type_marchandise' => array_key_exists($reference, $acquis)
                         ? $acquis[$reference]
-                        : TypeMarchandise::conteneurDepuis($taille, $request->input('description'))?->value,
+                        : TypeMarchandise::pourLaBoite($request->input('description'), $sens, $taille)?->value,
                     'created_at' => $maintenant,
                     'updated_at' => $maintenant,
                 ];
