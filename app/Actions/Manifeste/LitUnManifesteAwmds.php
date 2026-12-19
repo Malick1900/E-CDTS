@@ -343,7 +343,11 @@ final class LitUnManifesteAwmds
             colis: $colis,
             vehicules: $this->chassis($this->texte($bol->xpath('.//Goods_description'))),
             conteneursAnnonces: $annonces,
-            horsConteneur: $this->porteUnResidu($conteneurs, $colis, $annonces),
+            horsConteneur: self::porteUnResidu(
+                count($conteneurs),
+                $colis,
+                array_sum(array_map(static fn (ConteneurLu $c): int => $c->colis ?? 0, $conteneurs)),
+            ),
             conteneurs: $conteneurs,
         );
     }
@@ -379,34 +383,26 @@ final class LitUnManifesteAwmds
     /**
      * Le BL porte-t-il de la marchandise hors de toute boîte ?
      *
-     * Deux cas, et un seul est net. **Aucune boîte** : tout le connaissement est
-     * hors conteneur — vrac, citerne, roulier. **Un résidu** : les colis annoncés
-     * au BL dépassent ceux que les boîtes déclarent, donc quelque chose voyage à
-     * côté.
+     * Deux cas, et un seul est net. **Aucune boîte décrite** : tout le
+     * connaissement est hors conteneur — vrac, citerne, roulier ; et si le
+     * fichier en annonce sans en décrire aucune, il se contredit, et la part non
+     * décrite est de la marchandise dont on ne sait rien. **Un résidu** : les
+     * colis annoncés au BL dépassent ceux que les boîtes déclarent, donc
+     * quelque chose voyage à côté.
      *
      * Le second cas ne se déclenche que si les boîtes déclarent VRAIMENT leurs
      * colis. Une somme nulle n'est pas « zéro colis », c'est une donnée absente
      * — et la lire comme un résidu enverrait tout un manifeste en qualification
      * manuelle pour un champ que le transporteur ne remplit pas.
      *
-     * @param  list<ConteneurLu>  $conteneurs
+     * Publique et sur des valeurs simples : la correction d'un manifeste importé
+     * la rejoue quand les colis du connaissement changent (ADR-0055).
      */
-    private function porteUnResidu(array $conteneurs, ?int $colisDuBl, int $annonces): bool
+    public static function porteUnResidu(int $boites, ?int $colisDuBl, int $colisDesBoites): bool
     {
-        if ($conteneurs === [] && $annonces === 0) {
+        if ($boites === 0) {
             return true;
         }
-
-        if ($conteneurs === []) {
-            // Des boîtes annoncées mais aucune décrite : le fichier se contredit.
-            // La part non décrite est de la marchandise dont on ne sait rien.
-            return true;
-        }
-
-        $colisDesBoites = array_sum(array_map(
-            static fn (ConteneurLu $c): int => $c->colis ?? 0,
-            $conteneurs,
-        ));
 
         return $colisDesBoites > 0
             && $colisDuBl !== null

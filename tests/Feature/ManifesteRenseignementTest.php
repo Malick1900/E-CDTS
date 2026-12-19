@@ -606,6 +606,39 @@ class ManifesteRenseignementTest extends TestCase
                 ->where('manifeste.lignes.0.doublon', 'certain'));
     }
 
+    /**
+     * Les colis du connaissement disent s'il reste de la marchandise à côté
+     * des boîtes : la correction rejoue la règle de l'import. MSCUAB123456
+     * déclare 800 colis, tous dans ses deux boîtes.
+     */
+    public function test_corriger_les_colis_recalcule_la_part_hors_conteneur(): void
+    {
+        $escale = $this->dossier();
+        $this->actingAs($this->agent)->post("/dossiers/{$escale->id}/manifeste/xml", [
+            'fichier' => $this->fichierXml($escale),
+        ]);
+        $manifeste = $escale->fresh()->manifeste;
+        $bl = $manifeste->bls()->where('reference', 'MSCUAB123456')->sole();
+        $aQualifier = fn (): int => app(LiquideLeManifeste::class)->handle($manifeste->fresh())['totaux']->aQualifier;
+        $avant = $aQualifier();
+        $this->assertFalse($bl->hors_conteneur);
+
+        // 100 colis de plus que les boîtes : une part voyage à côté, à qualifier.
+        $this->corriger($escale, $bl, 'colis', 900)->assertSessionHasNoErrors();
+        $this->assertTrue($bl->fresh()->hors_conteneur);
+        $this->assertSame($avant + 1, $aQualifier());
+
+        // Ramenés au compte des boîtes : la part fantôme disparaît.
+        $this->corriger($escale, $bl, 'colis', 800)->assertSessionHasNoErrors();
+        $this->assertFalse($bl->fresh()->hors_conteneur);
+        $this->assertSame($avant, $aQualifier());
+
+        // Sans boîte, tout le connaissement reste hors conteneur.
+        $vrac = $manifeste->bls()->whereDoesntHave('conteneurs')->firstOrFail();
+        $this->corriger($escale, $vrac, 'colis', 1)->assertSessionHasNoErrors();
+        $this->assertTrue($vrac->fresh()->hors_conteneur);
+    }
+
     /** Corriger un champ d'un connaissement depuis la fiche de sa ligne — la route de l'écran. */
     private function corriger(Escale $escale, ManifesteBl $bl, string $champ, mixed $valeur): TestResponse
     {

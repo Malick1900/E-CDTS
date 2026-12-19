@@ -98,6 +98,18 @@ final class CorrigeLeManifeste
                 return;
             }
 
+            // Les colis du connaissement disent s'il reste de la marchandise à
+            // côté des boîtes : la règle de l'import se rejoue, sans quoi un BL
+            // corrigé garderait une part hors conteneur fantôme. En saisie
+            // manuelle, c'est la case cochée par le consignataire qui fait foi.
+            if ($bl->isDirty('colis') && $bl->manifeste->mode_saisie === ModeSaisieManifeste::Xml) {
+                $bl->hors_conteneur = LitUnManifesteAwmds::porteUnResidu(
+                    $bl->conteneurs->count(),
+                    $bl->colis,
+                    (int) $bl->conteneurs->sum('colis'),
+                );
+            }
+
             $bl->save();
             $boite?->save();
             $this->suivreLeClassement($bl->fresh(['conteneurs', 'manifeste.escale']) ?? $bl, $avant);
