@@ -7,6 +7,7 @@ use App\DataTransferObjects\ConteneurLu;
 use App\Enums\ModeSaisieManifeste;
 use App\Enums\SensTrafic;
 use App\Enums\TypeMarchandise;
+use App\Exceptions\PieceNonEnregistree;
 use App\Models\Escale;
 use App\Models\Manifeste;
 use App\Models\ManifesteBl;
@@ -51,11 +52,17 @@ final class ImporteUnManifesteAwmds
         // refusé ne laisse pas de trace sur le disque.
         $chemin = $fichier->store('manifestes/'.$escale->id, self::DISQUE);
 
+        // Sans sa pièce, un manifeste importé ne se transmettrait jamais, et
+        // l'écran n'offre pas d'en joindre une en mode XML : on n'ouvre rien.
+        if ($chemin === false) {
+            throw new PieceNonEnregistree($escale->id, $fichier->getClientOriginalName());
+        }
+
         return DB::transaction(function () use ($escale, $fichier, $par, $lu, $chemin): array {
             $manifeste = Manifeste::query()->create([
                 'escale_id' => $escale->id,
                 'mode_saisie' => ModeSaisieManifeste::Xml,
-                'piece_jointe_chemin' => $chemin === false ? null : $chemin,
+                'piece_jointe_chemin' => $chemin,
                 'piece_jointe_nom' => $fichier->getClientOriginalName(),
                 'piece_jointe_octets' => $fichier->getSize(),
                 'depose_par' => $par->id,

@@ -22,10 +22,12 @@ use App\Models\Port;
 use App\Models\User;
 use Database\Seeders\BaremeSeeder;
 use Database\Seeders\RolesAndPermissionsSeeder;
+use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Testing\TestResponse;
+use Mockery;
 use Tests\TestCase;
 
 /**
@@ -1057,6 +1059,71 @@ class ManifesteRenseignementTest extends TestCase
 
         $this->assertSame($xml, $escale->fresh()->manifeste->piece_jointe_chemin);
         Storage::disk('local')->assertExists($xml);
+    }
+
+    /**
+     * Le disque qui refuse d'écrire ne doit rien laisser croire : ni « joint
+     * au dossier », ni une pièce précédente dont la référence s'efface alors
+     * que le fichier reste sur le disque.
+     */
+    public function test_un_pdf_que_le_disque_refuse_ne_remplace_rien(): void
+    {
+        $escale = $this->dossier();
+        $disque = Storage::disk('local');
+        $disque->put('manifestes/ancienne.pdf', '%PDF-1.4');
+        $manifeste = Manifeste::factory()->create([
+            'escale_id' => $escale->id,
+            'mode_saisie' => ModeSaisieManifeste::Manuel,
+            'piece_jointe_chemin' => 'manifestes/ancienne.pdf',
+            'piece_jointe_nom' => 'Ancienne.pdf',
+            'piece_jointe_octets' => 8,
+        ]);
+        $this->leDisqueRefuseDEcrire();
+
+        $this->actingAs($this->agent)
+            ->from("/dossiers/{$escale->id}/manifeste")
+            ->post("/dossiers/{$escale->id}/manifeste/piece", [
+                'fichier' => UploadedFile::fake()->create('Nouvelle.pdf', 300, 'application/pdf'),
+            ])
+            ->assertRedirect("/dossiers/{$escale->id}/manifeste")
+            ->assertSessionHas('inertia.flash_data.toast.type', 'error')
+            ->assertSessionHas(
+                'inertia.flash_data.toast.message',
+                '« Nouvelle.pdf » n’a pas pu être enregistré : rien n’a été modifié. Réessayez dans un instant ; si l’échec persiste, signalez-le à l’administrateur.',
+            );
+
+        $manifeste->refresh();
+        $this->assertSame('manifestes/ancienne.pdf', $manifeste->piece_jointe_chemin);
+        $this->assertSame('Ancienne.pdf', $manifeste->piece_jointe_nom);
+        $disque->assertExists('manifestes/ancienne.pdf');
+    }
+
+    /**
+     * Sans le fichier qui fait foi, un manifeste importé ne pourrait plus
+     * jamais être transmis — et l'écran n'offre pas de joindre une pièce en
+     * mode XML. Mieux vaut ne pas l'ouvrir.
+     */
+    public function test_un_xml_que_le_disque_refuse_n_ouvre_pas_de_manifeste(): void
+    {
+        $escale = $this->dossier();
+        $this->leDisqueRefuseDEcrire();
+
+        $this->actingAs($this->agent)
+            ->from("/dossiers/{$escale->id}/manifeste")
+            ->post("/dossiers/{$escale->id}/manifeste/xml", ['fichier' => $this->fichierXml($escale)])
+            ->assertRedirect("/dossiers/{$escale->id}/manifeste")
+            ->assertSessionHas('inertia.flash_data.toast.type', 'error');
+
+        $this->assertNull($escale->fresh()->manifeste);
+    }
+
+    /** `store()` rend `false` quand le disque refuse : le disque `local` ne lève pas. */
+    private function leDisqueRefuseDEcrire(): void
+    {
+        $refuse = Mockery::mock(FilesystemAdapter::class);
+        $refuse->shouldReceive('putFileAs')->andReturnFalse();
+
+        Storage::set('local', $refuse);
     }
 
     /*

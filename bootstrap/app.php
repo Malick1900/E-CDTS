@@ -1,5 +1,6 @@
 <?php
 
+use App\Exceptions\PieceNonEnregistree;
 use App\Exceptions\RefusMetier;
 use App\Http\Middleware\HandleAppearance;
 use App\Http\Middleware\HandleInertiaRequests;
@@ -39,15 +40,28 @@ return Application::configure(basePath: dirname(__DIR__))
          */
         $exceptions->level(RefusMetier::class, LogLevel::WARNING);
 
-        $exceptions->render(function (RefusMetier $refus, Request $request) {
+        $expliquer = function (string $message, int $statut, Request $request) {
             if ($request->expectsJson()) {
-                return response()->json(['message' => $refus->getMessage()], $refus->httpStatus());
+                return response()->json(['message' => $message], $statut);
             }
 
-            Inertia::flash('toast', ['type' => 'error', 'message' => $refus->getMessage()]);
+            Inertia::flash('toast', ['type' => 'error', 'message' => $message]);
 
             return back();
-        });
+        };
+
+        $exceptions->render(
+            fn (RefusMetier $refus, Request $request) => $expliquer($refus->getMessage(), $refus->httpStatus(), $request),
+        );
+
+        /*
+         * Une pièce probante que le disque refuse est une panne : elle garde le
+         * journal en erreur de Laravel, mais l'utilisateur lit, comme pour un
+         * refus, ce qui s'est passé — et non une page 500.
+         */
+        $exceptions->render(
+            fn (PieceNonEnregistree $echec, Request $request) => $expliquer($echec->getMessage(), 500, $request),
+        );
 
         /*
          * Un refus d'autorisation doit s'expliquer, pas seulement se constater :

@@ -257,6 +257,18 @@ export default function ManifesteActions({
                                   ? 'Joindre le PDF'
                                   : 'Remplacer'}
                         </button>
+                        {piece.errors.fichier ? (
+                            <span
+                                role="alert"
+                                style={{
+                                    fontSize: 12,
+                                    color: '#B3261E',
+                                    fontWeight: 700,
+                                }}
+                            >
+                                {piece.errors.fichier}
+                            </span>
+                        ) : null}
                         {manifeste.pieceJointe !== null &&
                         manifeste.pieceRetirable ? (
                             <button

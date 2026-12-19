@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Actions\Manifeste\ImporteUnManifesteAwmds;
 use App\Concerns\GardeLeManifeste;
 use App\Exceptions\ManifesteVerrouille;
+use App\Exceptions\PieceNonEnregistree;
 use App\Http\Requests\Manifeste\PieceProbanteRequest;
 use App\Models\Escale;
 use App\Models\User;
@@ -50,17 +51,21 @@ class ManifestePieceController extends Controller
         $fichier = $request->file('fichier');
         $chemin = $fichier->store('manifestes/'.$escale->id, ImporteUnManifesteAwmds::DISQUE);
 
+        if ($chemin === false) {
+            throw new PieceNonEnregistree($escale->id, $fichier->getClientOriginalName());
+        }
+
         // La pièce précédente ne sert plus à rien : une seule fait foi.
         $ancienne = $manifeste->piece_jointe_chemin;
 
         $manifeste->update([
-            'piece_jointe_chemin' => $chemin === false ? null : $chemin,
+            'piece_jointe_chemin' => $chemin,
             'piece_jointe_nom' => $fichier->getClientOriginalName(),
             'piece_jointe_octets' => $fichier->getSize(),
             'depose_par' => $user->id,
         ]);
 
-        if ($ancienne !== null && $chemin !== false) {
+        if ($ancienne !== null) {
             Storage::disk(ImporteUnManifesteAwmds::DISQUE)->delete($ancienne);
         }
 
